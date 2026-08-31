@@ -9,11 +9,13 @@ use Fpl\Players\Domain\ValueObject\Price;
 use Fpl\Players\Domain\ValueObject\Position;
 use Fpl\Players\Domain\Event\PlayerTransferred;
 use Fpl\Players\Domain\Event\PlayerPriceChanged;
+use Fpl\SharedKernel\Domain\Event\DomainEventInterface;
 use Symfony\Component\Uid\Uuid;
 
 class Player
 {
     // Tablica przechowująca zdarzenia, które zaszły podczas cyklu życia obiektu
+    /** @var array<DomainEventInterface> */
     private array $recordedEvents = [];
 
     private function __construct(
@@ -71,14 +73,18 @@ class Player
     }
 
     // Pobieranie i czyszczenie zdrazeń przed zapisem w bazie (przez Repozytorium)
+    /**
+     * @return array<DomainEventInterface>
+     */
     public function pullDomainEvents(): array
     {
         $events = $this->recordedEvents;
         $this->recordedEvents = [];
+
         return $events;
     }
 
-    private function record(object $event): void
+    private function record(DomainEventInterface $event): void
     {
         $this->recordedEvents[] = $event;
     }
