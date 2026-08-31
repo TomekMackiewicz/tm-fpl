@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace Fpl;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
