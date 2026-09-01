@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Fpl\Players\Application\Command\RegisterPlayer;
+
+use Symfony\Component\Uid\Uuid;
+
+final readonly class RegisterPlayerCommand
+{
+    public function __construct(
+        public string $firstName,
+        public string $lastName,
+        public string $displayName,
+        public string $positionCode,
+        public int $initialPrice,
+        public Uuid $clubId,
+    ) {
+    }
+}

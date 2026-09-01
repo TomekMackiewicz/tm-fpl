@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Model;
+namespace Fpl\Players\Domain\Aggregate;
 
 use DomainException;
+use Fpl\Players\Domain\ValueObject\PlayerName;
 use Fpl\Players\Domain\ValueObject\Price;
 use Fpl\Players\Domain\ValueObject\Position;
 use Fpl\Players\Domain\Event\PlayerTransferred;
@@ -14,15 +15,17 @@ use Symfony\Component\Uid\Uuid;
 
 class Player
 {
+    private Uuid $id;
+
     // Tablica przechowująca zdarzenia, które zaszły podczas cyklu życia obiektu
     /** @var array<DomainEventInterface> */
     private array $recordedEvents = [];
 
     private function __construct(
-        private Uuid $id,
-        private string $name,
+        //private Uuid $id,
+        private PlayerName $name,
         private Position $position,
-        private string $clubId,
+        private Uuid $clubId,
         private Price $price
     ) {
         $this->id = Uuid::v7();
@@ -30,25 +33,26 @@ class Player
 
     // Factory method (Nazwany konstruktor)
     public static function register(
-        Uuid $id,
-        string $name,
+        //Uuid $id,
+        PlayerName $name,
         Position $position,
-        string $clubId,
+        Uuid $clubId,
         Price $initialPrice
     ): self {
-        if (empty(trim($name))) {
-            throw new DomainException('Imię i nazwisko piłkarza nie mogą być puste.');
-        }
+        // Validation in VO
+        // if (empty(trim($name->toFull()))) {
+        //     throw new DomainException('Imię i nazwisko piłkarza nie mogą być puste.');
+        // }
 
-        return new self($id, $name, $position, $clubId, $initialPrice);
+        return new self($name, $position, $clubId, $initialPrice);
     }
 
     // Biznesowa metoda zmiany klubu (Niezmiennik: nie można przejść do tego samego klubu)
-    public function transferToClub(string $newClubId): void
+    public function transferToClub(Uuid $newClubId): void
     {
         if ($this->clubId === $newClubId) {
             throw new DomainException(
-                sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name, $newClubId)
+                sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name->toFull(), $newClubId)
             );
         }
 
@@ -63,7 +67,7 @@ class Player
     public function updatePrice(Price $newPrice): void
     {
         if ($this->price->equals($newPrice)) {
-            return; // Brak zmiany, ignorujemy bez błędu
+            return;
         }
 
         $oldPrice = $this->price;
@@ -91,8 +95,8 @@ class Player
 
     // Gettery tylko do celów mapowania ORM / odczytu
     public function getId(): Uuid { return $this->id; }
-    public function getName(): string { return $this->name; }
+    public function getName(): string { return $this->name->toFull(); }
     public function getPosition(): Position { return $this->position; }
-    public function getClubId(): string { return $this->clubId; }
+    public function getClubId(): Uuid { return $this->clubId; }
     public function getPrice(): Price { return $this->price; }
 }
