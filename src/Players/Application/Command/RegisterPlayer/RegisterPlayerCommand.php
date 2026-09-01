@@ -11,9 +11,9 @@ final readonly class RegisterPlayerCommand
     public function __construct(
         public string $firstName,
         public string $lastName,
-        public string $displayName,
+        public ?string $displayName,
         public string $positionCode,
-        public int $initialPrice,
+        public float $initialPrice,
         public Uuid $clubId,
     ) {
     }

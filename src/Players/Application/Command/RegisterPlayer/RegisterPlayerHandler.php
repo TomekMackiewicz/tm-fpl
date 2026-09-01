@@ -11,8 +11,9 @@ use Fpl\Players\Domain\ValueObject\Price;
 use Fpl\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fpl\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
 use Fpl\Players\Domain\Exception\DuplicatePlayerException;
-use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
+#[AsMessageHandler]
 final readonly class RegisterPlayerHandler
 {
     public function __construct(
@@ -20,7 +21,7 @@ final readonly class RegisterPlayerHandler
         private PlayerIsUniqueSpecificationInterface $uniquenessSpecification
     ) {}
 
-    public function handle(RegisterPlayerCommand $command): void
+    public function __invoke(RegisterPlayerCommand $command): void
     {
         // 1. Budujemy obiekty wartości (w nich dzieje się podstawowa walidacja typów)
         $name = PlayerName::fromStrings($command->firstName, $command->lastName, $command->displayName);
