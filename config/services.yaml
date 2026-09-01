@@ -18,6 +18,13 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     Fpl\:
         resource: '../src/'
+        exclude:
+            - '../src/**/Domain/Aggregate/'
+            - '../src/**/Domain/ValueObject/'
+            - '../src/**/Domain/Event/'
+            - '../src/**/Domain/Exception/'
+
+    Fpl\Players\Domain\Repository\PlayerRepositoryInterface: '@Fpl\Players\Infrastructure\Repository\PlayerRepository'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

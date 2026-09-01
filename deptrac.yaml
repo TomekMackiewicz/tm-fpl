@@ -30,23 +30,37 @@ deptrac:
         - type: directory
           value: src/[^/]+/UserInterface/.*
 
+    - name: VendorSymfony
+      collectors:
+        - type: classNameRegex
+          value: '#^Symfony\\.*#'
+
+    - name: VendorDoctrine
+      collectors:
+        - type: classNameRegex
+          value: '#^Doctrine\\.*#'
+
   # 2. DEFINICJA REGUŁ DOSTĘPU (RULESET)
   # Reguła określa, jakich INNYCH warstw dana warstwa MOŻE używać.
   ruleset:
     # Domena jest odizolowana. Może używać tylko samej siebie i SharedKernel.
     Domain:
       - SharedKernel
+      - VendorSymfony
 
     # Warstwa aplikacji koordynuje procesy biznesowe: widzi Domenę i SharedKernel.
     Application:
       - Domain
       - SharedKernel
+      - VendorSymfony
 
     # Infrastruktura realizuje interfejsy: widzi Aplikację, Domenę i SharedKernel.
     Infrastructure:
       - Application
       - Domain
       - SharedKernel
+      - VendorSymfony # <-- Wymagane, aby wstrzyknąć MessageBusInterface
+      - VendorDoctrine
 
     # Interfejs użytkownika (Kontrolery, Komendy CLI) rozmawia z Aplikacją i SharedKernel.
     # Czasami dopuszcza się tu Domenę (np. dla obiektów Read Model / CQRS).
