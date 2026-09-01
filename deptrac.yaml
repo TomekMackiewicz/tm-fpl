@@ -1,30 +1,60 @@
-parameters:
-    paths:
-        - ./src
-    exclude_files:
-        - '#.*test.*#'
-    layers:
-        -
-            name: Controller
-            collectors:
-                -
-                    type: className
-                    regex: .*Controller.*
-        -
-            name: Repository
-            collectors:
-                -
-                    type: className
-                    regex: .*Repository.*
-        -
-            name: Service
-            collectors:
-                -
-                    type: className
-                    regex: .*Service.*
-    ruleset:
-        Controller:
-            - Service
-        Service:
-            - Repository
-        Repository:
+deptrac:
+  # Ścieżki do skanowania (zakładamy strukturę src/ContextName/...)
+  paths:
+    - src
+
+  # 1. DEFINICJA WARSTW (LAYERS)
+  layers:
+    - name: SharedKernel
+      collectors:
+        - type: directory
+          value: src/SharedKernel/.*
+
+    - name: Domain
+      collectors:
+        - type: directory
+          value: src/[^/]+/Domain/.*
+
+    - name: Application
+      collectors:
+        - type: directory
+          value: src/[^/]+/Application/.*
+
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: src/[^/]+/Infrastructure/.*
+
+    - name: UserInterface
+      collectors:
+        - type: directory
+          value: src/[^/]+/UserInterface/.*
+
+  # 2. DEFINICJA REGUŁ DOSTĘPU (RULESET)
+  # Reguła określa, jakich INNYCH warstw dana warstwa MOŻE używać.
+  ruleset:
+    # Domena jest odizolowana. Może używać tylko samej siebie i SharedKernel.
+    Domain:
+      - SharedKernel
+
+    # Warstwa aplikacji koordynuje procesy biznesowe: widzi Domenę i SharedKernel.
+    Application:
+      - Domain
+      - SharedKernel
+
+    # Infrastruktura realizuje interfejsy: widzi Aplikację, Domenę i SharedKernel.
+    Infrastructure:
+      - Application
+      - Domain
+      - SharedKernel
+
+    # Interfejs użytkownika (Kontrolery, Komendy CLI) rozmawia z Aplikacją i SharedKernel.
+    # Czasami dopuszcza się tu Domenę (np. dla obiektów Read Model / CQRS).
+    UserInterface:
+      - Application
+      - Domain
+      - SharedKernel
+
+    # SharedKernel nie może zależeć od żadnego konkretnego kontekstu.
+    SharedKernel: []
+
