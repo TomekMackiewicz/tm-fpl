@@ -12,6 +12,7 @@ final readonly class PlayerTransferred implements DomainEventInterface
     public function __construct(
         public Uuid $playerId,
         public Uuid $oldClubId,
-        public Uuid $newClubId
-    ) {}
+        public Uuid $newClubId,
+    ) {
+    }
 }

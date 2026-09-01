@@ -15,7 +15,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private MessageBusInterface $eventBus
+        private MessageBusInterface $eventBus,
     ) {
     }
 
@@ -33,7 +33,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     public function save(Player $player): void
     {
         $this->entityManager->persist($player);
-        
+
         // Wykonujemy flush(), aby upewnić się, że dane trafiły do bazy przed publikacją zdarzeń
         $this->entityManager->flush();
 

@@ -13,6 +13,7 @@ final readonly class PlayerPriceChanged implements DomainEventInterface
     public function __construct(
         public Uuid $playerId,
         public Price $oldPrice,
-        public Price $newPrice
-    ) {}
+        public Price $newPrice,
+    ) {
+    }
 }

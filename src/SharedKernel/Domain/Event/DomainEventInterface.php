@@ -6,5 +6,4 @@ namespace Fpl\SharedKernel\Domain\Event;
 
 interface DomainEventInterface
 {
-
 }

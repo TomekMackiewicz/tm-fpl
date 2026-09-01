@@ -4,40 +4,39 @@ declare(strict_types=1);
 
 namespace Fpl\Players\Domain\Aggregate;
 
-use DomainException;
-use Fpl\Players\Domain\ValueObject\PlayerName;
-use Fpl\Players\Domain\ValueObject\Price;
-use Fpl\Players\Domain\ValueObject\Position;
-use Fpl\Players\Domain\Event\PlayerTransferred;
 use Fpl\Players\Domain\Event\PlayerPriceChanged;
+use Fpl\Players\Domain\Event\PlayerTransferred;
+use Fpl\Players\Domain\ValueObject\PlayerName;
+use Fpl\Players\Domain\ValueObject\Position;
+use Fpl\Players\Domain\ValueObject\Price;
 use Fpl\SharedKernel\Domain\Event\DomainEventInterface;
 use Symfony\Component\Uid\Uuid;
 
 class Player
 {
-    private Uuid $id;
+    private readonly Uuid $id;
 
     // Tablica przechowująca zdarzenia, które zaszły podczas cyklu życia obiektu
     /** @var array<DomainEventInterface> */
     private array $recordedEvents = [];
 
     private function __construct(
-        //private Uuid $id,
-        private PlayerName $name,
-        private Position $position,
+        // private Uuid $id,
+        private readonly PlayerName $name,
+        private readonly Position $position,
         private Uuid $clubId,
-        private Price $price
+        private Price $price,
     ) {
         $this->id = Uuid::v7();
     }
 
     // Factory method (Nazwany konstruktor)
     public static function register(
-        //Uuid $id,
+        // Uuid $id,
         PlayerName $name,
         Position $position,
         Uuid $clubId,
-        Price $initialPrice
+        Price $initialPrice,
     ): self {
         // Validation in VO
         // if (empty(trim($name->toFull()))) {
@@ -51,9 +50,7 @@ class Player
     public function transferToClub(Uuid $newClubId): void
     {
         if ($this->clubId === $newClubId) {
-            throw new DomainException(
-                sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name->toFull(), $newClubId)
-            );
+            throw new \DomainException(sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name->toFull(), $newClubId));
         }
 
         $oldClubId = $this->clubId;
@@ -94,9 +91,28 @@ class Player
     }
 
     // Gettery tylko do celów mapowania ORM / odczytu
-    public function getId(): Uuid { return $this->id; }
-    public function getName(): string { return $this->name->toFull(); }
-    public function getPosition(): Position { return $this->position; }
-    public function getClubId(): Uuid { return $this->clubId; }
-    public function getPrice(): Price { return $this->price; }
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
+
+    public function getName(): string
+    {
+        return $this->name->toFull();
+    }
+
+    public function getPosition(): Position
+    {
+        return $this->position;
+    }
+
+    public function getClubId(): Uuid
+    {
+        return $this->clubId;
+    }
+
+    public function getPrice(): Price
+    {
+        return $this->price;
+    }
 }
