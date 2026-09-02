@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Fpl\Players\Domain\Aggregate;
 
+use Fpl\Players\Domain\Event\PlayerAvailabilityChanged;
 use Fpl\Players\Domain\Event\PlayerPriceChanged;
 use Fpl\Players\Domain\Event\PlayerTransferred;
+use Fpl\Players\Domain\ValueObject\AvailabilityStatus;
 use Fpl\Players\Domain\ValueObject\PlayerName;
 use Fpl\Players\Domain\ValueObject\Position;
 use Fpl\Players\Domain\ValueObject\Price;
@@ -26,6 +28,7 @@ class Player
         private readonly Position $position,
         private Uuid $clubId,
         private Price $price,
+        private AvailabilityStatus $availabilityStatus,
     ) {
         $this->id = Uuid::v7();
     }
@@ -37,13 +40,14 @@ class Player
         Position $position,
         Uuid $clubId,
         Price $initialPrice,
+        AvailabilityStatus $availabilityStatus,
     ): self {
         // Validation in VO
         // if (empty(trim($name->toFull()))) {
         //     throw new DomainException('Imię i nazwisko piłkarza nie mogą być puste.');
         // }
 
-        return new self($name, $position, $clubId, $initialPrice);
+        return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
     }
 
     // Biznesowa metoda zmiany klubu (Niezmiennik: nie można przejść do tego samego klubu)
@@ -71,6 +75,18 @@ class Player
         $this->price = $newPrice;
 
         $this->record(new PlayerPriceChanged($this->id, $oldPrice, $newPrice));
+    }
+
+    public function reportInjuryOrSuspension(AvailabilityStatus $newStatus): void
+    {
+        $this->availabilityStatus = $newStatus;
+
+        // Publikujemy zdarzenie domenowe – kluczowe dla modułu Zarządzania Składem!
+        $this->record(new PlayerAvailabilityChanged(
+            $this->id,
+            $newStatus->type(), 
+            $newStatus->chance()
+        ));
     }
 
     // Pobieranie i czyszczenie zdrazeń przed zapisem w bazie (przez Repozytorium)

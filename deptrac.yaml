@@ -68,6 +68,7 @@ deptrac:
       - Application
       - Domain
       - SharedKernel
+      - VendorSymfony
 
     # SharedKernel nie może zależeć od żadnego konkretnego kontekstu.
     SharedKernel: []

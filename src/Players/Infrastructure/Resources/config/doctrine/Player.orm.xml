@@ -26,4 +26,8 @@
                   class="Fpl\Players\Domain\ValueObject\Price" 
                   use-column-prefix="false" />
 
+        <embedded name="availabilityStatus" 
+                  class="Fpl\Players\Domain\ValueObject\AvailabilityStatus" 
+                  use-column-prefix="false" />
+
 </doctrine-mapping>
