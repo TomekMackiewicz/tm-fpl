@@ -120,4 +120,9 @@ class Player
     {
         return $this->price;
     }
+
+    public function getAvailabilityStatus(): AvailabilityStatus
+    {
+        return $this->availabilityStatus;
+    }
 }

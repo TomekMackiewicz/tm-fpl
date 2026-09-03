@@ -16,7 +16,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[AsCommand(
     name: 'fantasy:player:register',
-    description: 'Rejestruje nowego piłkarza.'
+    description: 'Register new player. Example: bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15 Available 100'
 )]
 final class RegisterPlayerCliCommand extends Command
 {
@@ -29,26 +29,44 @@ final class RegisterPlayerCliCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addArgument('firstName', InputArgument::REQUIRED, 'Imię piłkarza')
-            ->addArgument('lastName', InputArgument::REQUIRED, 'Nazwisko piłkarza')
-            ->addArgument('clubId', InputArgument::REQUIRED, 'ID Klubu')
-            ->addArgument('position', InputArgument::REQUIRED, 'Pozycja (GK, DEF, MID, FWD)')
-            ->addArgument('price', InputArgument::REQUIRED, 'Cena początkowa (np. 5.5)');
-            // TODO - availability status
+            ->addArgument('firstName', InputArgument::REQUIRED)
+            ->addArgument('lastName', InputArgument::REQUIRED)
+            ->addArgument('clubId', InputArgument::REQUIRED)
+            ->addArgument('position', InputArgument::REQUIRED)
+            ->addArgument('price', InputArgument::REQUIRED)
+            ->addArgument('availabilityStatus', InputArgument::REQUIRED)
+            ->addArgument('chanceOfPlaying', InputArgument::REQUIRED);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
 
+        /** @var string $firstName */
+        $firstName = $input->getArgument('firstName');
+        /** @var string $lastName */
+        $lastName = $input->getArgument('lastName');
+        /** @var string $positionCode */
+        $positionCode = $input->getArgument('position');
+        /** @var string $clubId */
+        $clubId = $input->getArgument('clubId');
+        /** @var float $initialPrice */
+        $initialPrice = $input->getArgument('price');
+        /** @var string $availabilityStatus */
+        $availabilityStatus = $input->getArgument('availabilityStatus');
+        /** @var int $chanceOfPlaying */
+        $chanceOfPlaying = $input->getArgument('chanceOfPlaying');
+
         try {
             $command = new ApplicationRegisterPlayerCommand(
-                firstName: $input->getArgument('firstName'),
-                lastName: $input->getArgument('lastName'),
+                firstName: $firstName,
+                lastName: $lastName,
                 displayName: null, // Optional
-                positionCode: $input->getArgument('position'),
-                clubId: Uuid::v7($input->getArgument('clubId')),
-                initialPrice: (float) $input->getArgument('price')
+                positionCode: $positionCode,
+                clubId: Uuid::fromString($clubId),
+                initialPrice: (float) $initialPrice,
+                availabilityStatus: $availabilityStatus,
+                chanceOfPlaying: (int) $chanceOfPlaying,
             );
 
             $this->commandBus->dispatch($command);

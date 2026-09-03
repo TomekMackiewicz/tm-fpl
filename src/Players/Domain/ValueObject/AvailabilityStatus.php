@@ -11,9 +11,9 @@ final readonly class AvailabilityStatus
     private const array ALLOWED_PERCENTAGES = [0, 25, 50, 75, 100];
 
     private function __construct(
-        private string $statusType, // np. 'Injured', 'Suspended', 'Available', 'Doubtful'
+        private string $statusType, // TODO - enum: 'Injured', 'Suspended', 'Available', 'Doubtful'
         private int $chanceOfPlayingPercentage,
-        private ?string $description = null // np. "Kontuzja uda - powrót za 2 tygodnie"
+        private ?string $description = null,
     ) {}
 
     public static function available(): self

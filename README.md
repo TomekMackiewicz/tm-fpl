@@ -1,8 +1,8 @@
 
 # TODO
 
-Fpl > Fantasy
-
+Zabezpieczyć w bazie unikalność gracza
+Event dispatcher + dlaczego nie ma eventów?
 
 Query/Command
 - UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny
@@ -18,7 +18,7 @@ Purchase / Current / Selling Price
 
 # COMMAND
 
-php bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15
+php bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15 Available 100
 
 # PHPSTAN
 

@@ -15,6 +15,8 @@ final readonly class RegisterPlayerCommand
         public string $positionCode,
         public float $initialPrice,
         public Uuid $clubId,
+        public string $availabilityStatus,
+        public int $chanceOfPlaying,
     ) {
     }
 }

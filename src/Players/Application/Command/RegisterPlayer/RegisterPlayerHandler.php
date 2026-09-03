@@ -28,7 +28,7 @@ final readonly class RegisterPlayerHandler
         $name = PlayerName::fromStrings($command->firstName, $command->lastName, $command->displayName);
         $position = Position::from($command->positionCode);
         $price = Price::fromFloat($command->initialPrice);
-        $availabilityStatus = AvailabilityStatus::available(); // TODO - add custom at the beginning?
+        $availabilityStatus = AvailabilityStatus::custom($command->availabilityStatus, $command->chanceOfPlaying);
 
         if (!$this->uniquenessSpecification->isSatisfiedBy($name, $command->clubId->toRfc4122())) {
             throw DuplicatePlayerException::forPlayer($name, $command->clubId->toRfc4122());
