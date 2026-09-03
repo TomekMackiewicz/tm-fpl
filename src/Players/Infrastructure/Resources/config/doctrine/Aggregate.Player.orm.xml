@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<doctrine-mapping xmlns="http://doctrine-project.org"
-                  xmlns:xsi="http://w3.org"
-                  xsi:schemaLocation="http://doctrine-project.org
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       https://doctrine-project.org">
 
-        <!-- Główny identyfikator agregatu (UUID) -->
-        <!-- Zakładamy użycie typu symfony_uuid zarejestrowanego w Doctrine -->
+    <entity name="Fpl\Players\Domain\Aggregate\Player" table="players">       
+
         <id name="id" type="symfony_uuid" column="id" />
 
-        <!-- Prosty string reprezentujący ID klubu (Kluby są w innym module) -->
         <field name="clubId" type="symfony_uuid" column="club_id" length="50" />
 
-        <!-- Mapowanie enuma Position jako string (w PHP 8.1+ Doctrine natywnie obsługuje enumy) -->
-        <field name="position" type="string" column="position" length="3">
+        <field name="position" type="string" column="position" length="3" enum-type="Fpl\Players\Domain\ValueObject\Position">
             <options>
                 <option name="comment">Position (GK, DEF, MID, FWD)</option>
             </options>
@@ -29,5 +27,7 @@
         <embedded name="availabilityStatus" 
                   class="Fpl\Players\Domain\ValueObject\AvailabilityStatus" 
                   use-column-prefix="false" />
+
+    </entity>
 
 </doctrine-mapping>

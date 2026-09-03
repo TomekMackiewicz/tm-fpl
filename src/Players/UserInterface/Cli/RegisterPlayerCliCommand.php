@@ -34,20 +34,15 @@ final class RegisterPlayerCliCommand extends Command
             ->addArgument('clubId', InputArgument::REQUIRED, 'ID Klubu')
             ->addArgument('position', InputArgument::REQUIRED, 'Pozycja (GK, DEF, MID, FWD)')
             ->addArgument('price', InputArgument::REQUIRED, 'Cena początkowa (np. 5.5)');
-            // TODO - availability status?
+            // TODO - availability status
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
-        
-        // Generujemy nowe ID dla piłkarza na poziomie wejścia do systemu
-        //$playerId = Uuid::v7()->toRfc4122();
 
         try {
-            // Tworzymy DTO aplikacji (Command)
             $command = new ApplicationRegisterPlayerCommand(
-                //id: $playerId,
                 firstName: $input->getArgument('firstName'),
                 lastName: $input->getArgument('lastName'),
                 displayName: null, // Optional
@@ -56,14 +51,15 @@ final class RegisterPlayerCliCommand extends Command
                 initialPrice: (float) $input->getArgument('price')
             );
 
-            // Wysyłamy na szynę komend aplikacji
             $this->commandBus->dispatch($command);
 
             $io->success('Piłkarz zarejestrowany pomyślnie');
+
             return Command::SUCCESS;
 
         } catch (\Throwable $e) {
             $io->error(sprintf('Błąd podczas rejestracji: %s', $e->getMessage()));
+
             return Command::FAILURE;
         }
     }

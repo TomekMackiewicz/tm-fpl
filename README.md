@@ -71,6 +71,10 @@ GRANT ALL PRIVILEGES ON DATABASE fpl TO tomek;
 
 php bin/console make:migration
 
+php bin/console doctrine:mapping:info
+
+php bin/console doctrine:migrations:migrate
+
 # XDEBUG
 
 Fn+F5 to start debugging

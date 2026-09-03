@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                                      https://doctrine-project.org">
+
+    <embeddable name="Fpl\Players\Domain\ValueObject\Price">
+        <field name="valueInTenths" type="integer" column="price_in_tenths" />
+    </embeddable>
+
+</doctrine-mapping>

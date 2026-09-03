@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<doctrine-mapping xmlns="http://doctrine-project.org">
-    <embeddable class="Fpl\Players\Domain\ValueObject\PlayerName">
-        <field name="firstName" type="string" column="first_name" length="100" />
-        <field name="lastName" type="string" column="last_name" length="100" />
-        <field name="displayName" type="string" column="display_name" length="150" />
-    </embeddable>
-</doctrine-mapping>

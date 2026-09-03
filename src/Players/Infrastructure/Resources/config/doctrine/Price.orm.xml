@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<doctrine-mapping xmlns="http://doctrine-project.org">
-    <embeddable class="Fantasy\PlayerCatalog\Domain\ValueObject\Price">
-        <!-- Zapisujemy wewnętrzną wartość int (np. 55 dla ceny 5.5) w kolumnie typu integer -->
-        <field name="valueInTenths" type="integer" column="price_in_tenths" />
-    </embeddable>
-</doctrine-mapping>
