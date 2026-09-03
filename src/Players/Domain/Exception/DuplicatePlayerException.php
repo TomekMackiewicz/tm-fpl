@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Exception;
+namespace Fantasy\Players\Domain\Exception;
 
-use Fpl\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
 
 final class DuplicatePlayerException extends \DomainException
 {

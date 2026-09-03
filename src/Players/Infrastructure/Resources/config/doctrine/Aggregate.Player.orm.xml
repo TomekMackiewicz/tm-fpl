@@ -4,28 +4,28 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       https://doctrine-project.org">
 
-    <entity name="Fpl\Players\Domain\Aggregate\Player" table="players">       
+    <entity name="Fantasy\Players\Domain\Aggregate\Player" table="players">       
 
         <id name="id" type="symfony_uuid" column="id" />
 
         <field name="clubId" type="symfony_uuid" column="club_id" length="50" />
 
-        <field name="position" type="string" column="position" length="3" enum-type="Fpl\Players\Domain\ValueObject\Position">
+        <field name="position" type="string" column="position" length="3" enum-type="Fantasy\Players\Domain\ValueObject\Position">
             <options>
                 <option name="comment">Position (GK, DEF, MID, FWD)</option>
             </options>
         </field>
 
         <embedded name="name" 
-                  class="Fpl\Players\Domain\ValueObject\PlayerName" 
+                  class="Fantasy\Players\Domain\ValueObject\PlayerName" 
                   use-column-prefix="false" />
 
         <embedded name="price" 
-                  class="Fpl\Players\Domain\ValueObject\Price" 
+                  class="Fantasy\Players\Domain\ValueObject\Price" 
                   use-column-prefix="false" />
 
         <embedded name="availabilityStatus" 
-                  class="Fpl\Players\Domain\ValueObject\AvailabilityStatus" 
+                  class="Fantasy\Players\Domain\ValueObject\AvailabilityStatus" 
                   use-column-prefix="false" />
 
     </entity>

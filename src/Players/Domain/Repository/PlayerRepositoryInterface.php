@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Repository;
+namespace Fantasy\Players\Domain\Repository;
 
-use Fpl\Players\Domain\Aggregate\Player;
-use Fpl\Players\Domain\Exception\PlayerNotFoundException;
+use Fantasy\Players\Domain\Aggregate\Player;
+use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Symfony\Component\Uid\Uuid;
 
 interface PlayerRepositoryInterface

@@ -4,7 +4,7 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       https://doctrine-project.org">
 
-    <embeddable name="Fpl\Players\Domain\ValueObject\PlayerName">
+    <embeddable name="Fantasy\Players\Domain\ValueObject\PlayerName">
         <field name="firstName" type="string" column="first_name" length="100" />
         <field name="lastName" type="string" column="last_name" length="100" />
         <field name="displayName" type="string" column="display_name" length="150" />

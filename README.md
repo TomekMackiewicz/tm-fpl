@@ -3,22 +3,12 @@
 
 Fpl > Fantasy
 
-Player:
-Dodać AvailabilityStatus 
-w katalogu src/PlayerCatalog/Domain/ValueObject/AvailabilityStatus.php
-0%, 25%, 50%, 75% lub 100%
-
-
-Specyfikacje:
-- inicjalna cena piłkarza - widełki
-- pozycja enum
-- piłkarz nie może być dostępny jeśli czerwona kartka
 
 Query/Command
 - UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny
 - SetInjuryChancePercentage (25, 50, 75)
 - ChangePlayerPosition
-- UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów
+- UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
 
 # TODO LATER

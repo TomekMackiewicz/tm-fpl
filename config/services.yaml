@@ -16,7 +16,7 @@ services:
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
-    Fpl\:
+    Fantasy\:
         resource: '../src/'
         exclude:
             - '../src/**/Domain/Aggregate/'
@@ -24,7 +24,7 @@ services:
             - '../src/**/Domain/Event/'
             - '../src/**/Domain/Exception/'
 
-    Fpl\Players\Domain\Repository\PlayerRepositoryInterface: '@Fpl\Players\Infrastructure\Repository\PlayerRepository'
+    Fantasy\Players\Domain\Repository\PlayerRepositoryInterface: '@Fantasy\Players\Infrastructure\Repository\PlayerRepository'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

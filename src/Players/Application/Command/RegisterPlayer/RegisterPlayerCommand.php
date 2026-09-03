@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Application\Command\RegisterPlayer;
+namespace Fantasy\Players\Application\Command\RegisterPlayer;
 
 use Symfony\Component\Uid\Uuid;
 

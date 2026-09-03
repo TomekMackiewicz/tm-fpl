@@ -4,7 +4,7 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       https://doctrine-project.org">
 
-    <embeddable name="Fpl\Players\Domain\ValueObject\Price">
+    <embeddable name="Fantasy\Players\Domain\ValueObject\Price">
         <field name="valueInTenths" type="integer" column="price_in_tenths" />
     </embeddable>
 

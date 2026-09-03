@@ -1,6 +1,6 @@
 <?php
 
-use Fpl\Kernel;
+use Fantasy\Kernel;
 
 require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 

@@ -30,12 +30,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Fpl\\": "src/"
+            "Fantasy\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Fpl\\Tests\\": "tests/"
+            "Fantasy\\Tests\\": "tests/"
         }
     },
     "replace": {

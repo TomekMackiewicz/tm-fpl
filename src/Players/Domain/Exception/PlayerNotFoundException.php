@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Exception;
+namespace Fantasy\Players\Domain\Exception;
 
 use Symfony\Component\Uid\Uuid;
 

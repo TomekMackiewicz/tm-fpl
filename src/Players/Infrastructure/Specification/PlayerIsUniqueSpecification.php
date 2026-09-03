@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Infrastructure\Specification;
+namespace Fantasy\Players\Infrastructure\Specification;
 
-use Fpl\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
-use Fpl\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
 
 final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecificationInterface
 {

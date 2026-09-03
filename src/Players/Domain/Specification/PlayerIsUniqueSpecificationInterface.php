@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Specification;
+namespace Fantasy\Players\Domain\Specification;
 
-use Fpl\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
 
 interface PlayerIsUniqueSpecificationInterface
 {

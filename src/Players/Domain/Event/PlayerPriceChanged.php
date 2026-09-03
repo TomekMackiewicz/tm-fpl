@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Event;
+namespace Fantasy\Players\Domain\Event;
 
-use Fpl\Players\Domain\ValueObject\Price;
-use Fpl\SharedKernel\Domain\Event\DomainEventInterface;
+use Fantasy\Players\Domain\ValueObject\Price;
+use Fantasy\SharedKernel\Domain\Event\DomainEventInterface;
 use Symfony\Component\Uid\Uuid;
 
 final readonly class PlayerPriceChanged implements DomainEventInterface

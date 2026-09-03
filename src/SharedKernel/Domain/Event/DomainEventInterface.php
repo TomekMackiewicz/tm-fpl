@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fpl\SharedKernel\Domain\Event;
+namespace Fantasy\SharedKernel\Domain\Event;
 
 interface DomainEventInterface
 {

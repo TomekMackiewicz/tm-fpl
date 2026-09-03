@@ -2,28 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\Aggregate;
+namespace Fantasy\Players\Domain\Aggregate;
 
-use Fpl\Players\Domain\Event\PlayerAvailabilityChanged;
-use Fpl\Players\Domain\Event\PlayerPriceChanged;
-use Fpl\Players\Domain\Event\PlayerTransferred;
-use Fpl\Players\Domain\ValueObject\AvailabilityStatus;
-use Fpl\Players\Domain\ValueObject\PlayerName;
-use Fpl\Players\Domain\ValueObject\Position;
-use Fpl\Players\Domain\ValueObject\Price;
-use Fpl\SharedKernel\Domain\Event\DomainEventInterface;
+use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
+use Fantasy\Players\Domain\Event\PlayerPriceChanged;
+use Fantasy\Players\Domain\Event\PlayerTransferred;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
+use Fantasy\SharedKernel\Domain\Event\DomainEventInterface;
 use Symfony\Component\Uid\Uuid;
 
 class Player
 {
     private readonly Uuid $id;
 
-    // Tablica przechowująca zdarzenia, które zaszły podczas cyklu życia obiektu
     /** @var array<DomainEventInterface> */
     private array $recordedEvents = [];
 
     private function __construct(
-        // private Uuid $id,
         private readonly PlayerName $name,
         private readonly Position $position,
         private Uuid $clubId,
@@ -33,24 +31,20 @@ class Player
         $this->id = Uuid::v7();
     }
 
-    // Factory method (Nazwany konstruktor)
     public static function register(
-        // Uuid $id,
         PlayerName $name,
         Position $position,
         Uuid $clubId,
         Price $initialPrice,
         AvailabilityStatus $availabilityStatus,
     ): self {
-        // Validation in VO
-        // if (empty(trim($name->toFull()))) {
-        //     throw new DomainException('Imię i nazwisko piłkarza nie mogą być puste.');
-        // }
+        $player = new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
 
-        return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
+        // Tu chain specyfikacji
+
+        return $player;
     }
 
-    // Biznesowa metoda zmiany klubu (Niezmiennik: nie można przejść do tego samego klubu)
     public function transferToClub(Uuid $newClubId): void
     {
         if ($this->clubId === $newClubId) {
@@ -60,11 +54,9 @@ class Player
         $oldClubId = $this->clubId;
         $this->clubId = $newClubId;
 
-        // Rejestrujemy zdarzenie dla reszty systemu
         $this->record(new PlayerTransferred($this->id, $oldClubId, $newClubId));
     }
 
-    // Biznesowa metoda zmiany ceny
     public function updatePrice(Price $newPrice): void
     {
         if ($this->price->equals($newPrice)) {
@@ -81,7 +73,6 @@ class Player
     {
         $this->availabilityStatus = $newStatus;
 
-        // Publikujemy zdarzenie domenowe – kluczowe dla modułu Zarządzania Składem!
         $this->record(new PlayerAvailabilityChanged(
             $this->id,
             $newStatus->type(), 
@@ -89,7 +80,6 @@ class Player
         ));
     }
 
-    // Pobieranie i czyszczenie zdrazeń przed zapisem w bazie (przez Repozytorium)
     /**
      * @return array<DomainEventInterface>
      */
@@ -106,7 +96,6 @@ class Player
         $this->recordedEvents[] = $event;
     }
 
-    // Gettery tylko do celów mapowania ORM / odczytu
     public function getId(): Uuid
     {
         return $this->id;

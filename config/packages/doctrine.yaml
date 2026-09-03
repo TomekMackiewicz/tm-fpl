@@ -20,7 +20,7 @@ doctrine:
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Players/Infrastructure/Resources/config/doctrine'
-                prefix: 'Fpl\Players\Domain'
+                prefix: 'Fantasy\Players\Domain'
                 alias: Players
 
 when@test:

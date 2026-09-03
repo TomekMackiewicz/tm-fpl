@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\Domain\ValueObject;
+namespace Fantasy\Players\Domain\ValueObject;
 
 final readonly class PlayerName
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Fpl\Players\UserInterface\Cli;
+namespace Fantasy\Players\UserInterface\Cli;
 
-use Fpl\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand AS ApplicationRegisterPlayerCommand;
+use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand AS ApplicationRegisterPlayerCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
