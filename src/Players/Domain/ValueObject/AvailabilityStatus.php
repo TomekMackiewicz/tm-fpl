@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Domain\ValueObject;
 
-use DomainException;
-
 final readonly class AvailabilityStatus
 {
-    private const array ALLOWED_PERCENTAGES = [0, 25, 50, 75, 100];
-
     private function __construct(
         private string $statusType, // TODO - enum: 'Injured', 'Suspended', 'Available', 'Doubtful'
         private int $chanceOfPlayingPercentage,
@@ -23,10 +19,6 @@ final readonly class AvailabilityStatus
 
     public static function custom(string $statusType, int $chance, ?string $description = null): self
     {
-        if (!in_array($chance, self::ALLOWED_PERCENTAGES, true)) {
-            throw new DomainException('Szansa na występ musi wynosić: 0, 25, 50, 75 lub 100 procent.');
-        }
-
         return new self(trim($statusType), $chance, $description);
     }
 

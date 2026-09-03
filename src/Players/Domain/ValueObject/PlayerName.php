@@ -17,17 +17,7 @@ final readonly class PlayerName
     {
         $cleanFirstName = trim($firstName);
         $cleanLastName = trim($lastName);
-
-        if (empty($cleanFirstName) || empty($cleanLastName)) {
-            throw new \DomainException('Imię oraz nazwisko piłkarza są wymagane i nie mogą być puste.');
-        }
-
-        // Jeśli nie podano nazwy wyświetlanej, domyślnie tworzymy ją jako "I. Nazwisko" lub samo "Nazwisko"
         $cleanDisplayName = $displayName ? trim($displayName) : sprintf('%s. %s', mb_substr($cleanFirstName, 0, 1), $cleanLastName);
-
-        if (empty($cleanDisplayName)) {
-            throw new \DomainException('Nazwa wyświetlana nie może być pusta.');
-        }
 
         return new self($cleanFirstName, $cleanLastName, $cleanDisplayName);
     }
@@ -42,17 +32,11 @@ final readonly class PlayerName
         return $this->lastName;
     }
 
-    /**
-     * Zwraca nazwę sformatowaną specjalnie pod interfejs gry (np. na koszulkę).
-     */
     public function toDisplay(): string
     {
         return $this->displayName;
     }
 
-    /**
-     * Zwraca pełne personalia (np. do protokołu meczowego lub wyszukiwarki).
-     */
     public function toFull(): string
     {
         return sprintf('%s %s', $this->firstName, $this->lastName);

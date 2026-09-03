@@ -7,6 +7,8 @@ namespace Fantasy\Players\Domain\Aggregate;
 use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
 use Fantasy\Players\Domain\Event\PlayerPriceChanged;
 use Fantasy\Players\Domain\Event\PlayerTransferred;
+use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
+use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChain;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
@@ -38,11 +40,14 @@ class Player
         Price $initialPrice,
         AvailabilityStatus $availabilityStatus,
     ): self {
-        $player = new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
+        return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
+    }
 
-        // Tu chain specyfikacji
-
-        return $player;
+    public function validateRegistration(RegisterPlayerSpecificationChain $specificationChain): void
+    {
+        if (!$specificationChain->isSatisfiedBy($this)) {
+            throw new PlayerRegistrationException("Zawodnik nie spełnia kryteriów rejestracji.");
+        }
     }
 
     public function transferToClub(Uuid $newClubId): void
@@ -101,9 +106,9 @@ class Player
         return $this->id;
     }
 
-    public function getName(): string
+    public function getName(): PlayerName
     {
-        return $this->name->toFull();
+        return $this->name;
     }
 
     public function getPosition(): Position
