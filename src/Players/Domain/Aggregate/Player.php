@@ -45,8 +45,12 @@ class Player
 
     public function validateRegistration(RegisterPlayerSpecificationChain $specificationChain): void
     {
-        if (!$specificationChain->isSatisfiedBy($this)) {
-            throw new PlayerRegistrationException("Zawodnik nie spełnia kryteriów rejestracji.");
+        try {
+            $specificationChain->isSatisfiedBy($this);
+        } catch(\Exception $e) {
+            throw new PlayerRegistrationException(
+                sprintf('player.register.error. Reason: %s', $e->getMessage()),
+            );
         }
     }
 

@@ -3,6 +3,7 @@
 
 Zabezpieczyć w bazie unikalność gracza
 Event dispatcher + dlaczego nie ma eventów?
+PlayerIsUniqueSpecificationInterface -> czy interfejs potrzebny?
 
 Query/Command
 - UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny

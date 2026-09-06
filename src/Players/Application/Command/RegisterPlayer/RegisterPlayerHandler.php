@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Fantasy\Players\Application\Command\RegisterPlayer;
 
 use Fantasy\Players\Domain\Aggregate\Player;
-use Fantasy\Players\Domain\Exception\DuplicatePlayerException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
-use Fantasy\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface; // todo dodać do chaina
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChain;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
@@ -20,7 +18,6 @@ final readonly class RegisterPlayerHandler
 {
     public function __construct(
         private PlayerRepositoryInterface $playerRepository,
-        private PlayerIsUniqueSpecificationInterface $uniquenessSpecification, // todo dodać do chaina
         private RegisterPlayerSpecificationChain $specificationChain,
     ) {
     }
@@ -31,11 +28,6 @@ final readonly class RegisterPlayerHandler
         $position = Position::from($command->positionCode);
         $price = Price::fromFloat($command->initialPrice);
         $availabilityStatus = AvailabilityStatus::custom($command->availabilityStatus, $command->chanceOfPlaying);
-
-        // todo dodać do chaina
-        if (!$this->uniquenessSpecification->isSatisfiedBy($name, $command->clubId->toRfc4122())) {
-            throw DuplicatePlayerException::forPlayer($name, $command->clubId->toRfc4122());
-        }
 
         $player = Player::register(
             $name,

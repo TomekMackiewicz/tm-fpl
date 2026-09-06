@@ -24,9 +24,7 @@ final readonly class RegisterPlayerSpecificationChain
     public function isSatisfiedBy(Player $player): bool
     {
         foreach ($this->specifications as $specification) {
-            if (!$specification->isSatisfiedBy($player)) {
-                return false;
-            }
+            $specification->isSatisfiedBy($player);
         }
 
         return true;

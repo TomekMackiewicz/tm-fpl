@@ -4,31 +4,48 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Infrastructure\Specification;
 
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception;
+use Fantasy\Players\Domain\Exception\DuplicatePlayerException;
 use Fantasy\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
-use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationInterface;
+use Fantasy\Players\Domain\Aggregate\Player;
 
-final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecificationInterface
+final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecificationInterface, RegisterPlayerSpecificationInterface
 {
+    public function __construct(
+        private Connection $connection
+    ) {
+    }
+
+    /**
+     * @throws \RuntimeException
+     */
     #[\Override]
-    public function isSatisfiedBy(PlayerName $name, string $clubId): bool
+    public function isSatisfiedBy(Player $player): bool
     {
+        $qB = $this->connection->createQueryBuilder();
+        $qB
+            ->select('id')
+            ->from('players', 'p')
+            ->where('p.first_name = :firstName')
+            ->andWhere('p.last_name = :lastName')
+            ->andWhere('p.club_id = :clubId')
+            ->setParameter('firstName', $player->getName()->firstName())
+            ->setParameter('lastName', $player->getName()->lastName())
+            ->setParameter('clubId', $player->getClubId());
+
+        try {
+            $result = $qB->executeQuery();
+            $count = (int) $result->rowCount();
+        } catch (Exception $e) {
+            throw new \RuntimeException('Error fetching user data: ' . $e->getMessage());
+        }
+
+        if ($count > 0) {
+            throw DuplicatePlayerException::forPlayer($player->getName(), $player->getClubId()->toRfc4122());
+        }
+
         return true;
-
-        // TODO
-        // entityManager->createQuery(
-        //     'SELECT COUNT(p.id) FROM Fantasy\PlayerCatalog\Infrastructure\Entity\PlayerEntity p
-        //      WHERE p.firstName = :firstName AND p.lastName = :lastName AND p.clubId = :clubId'
-        // );
-
-        // $query->setParameters([
-        //     'firstName' => $name->firstName(),
-        //     'lastName' => $name->lastName(),
-        //     'clubId' => $clubId,
-        // ]);
-
-        // $count = (int) $query->getSingleScalarResult();
-
-        // // Jeśli wynik to 0, kryterium unikalności jest spełnione (is satisfied)
-        // return $count === 0;
     }
 }

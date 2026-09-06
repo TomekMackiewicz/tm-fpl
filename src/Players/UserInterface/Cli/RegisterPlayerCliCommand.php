@@ -71,12 +71,12 @@ final class RegisterPlayerCliCommand extends Command
 
             $this->commandBus->dispatch($command);
 
-            $io->success('Piłkarz zarejestrowany pomyślnie');
+            $io->success('player.registration.success');
 
             return Command::SUCCESS;
 
         } catch (\Throwable $e) {
-            $io->error(sprintf('Błąd podczas rejestracji: %s', $e->getMessage()));
+            $io->error($e->getPrevious()?->getMessage() ?? $e->getMessage());
 
             return Command::FAILURE;
         }
