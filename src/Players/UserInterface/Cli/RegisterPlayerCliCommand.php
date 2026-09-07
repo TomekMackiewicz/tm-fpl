@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\UserInterface\Cli;
 
-use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand AS ApplicationRegisterPlayerCommand;
+use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand as ApplicationRegisterPlayerCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -21,7 +21,7 @@ use Symfony\Component\Uid\Uuid;
 final class RegisterPlayerCliCommand extends Command
 {
     public function __construct(
-        private MessageBusInterface $commandBus
+        private MessageBusInterface $commandBus,
     ) {
         parent::__construct();
     }
@@ -74,7 +74,6 @@ final class RegisterPlayerCliCommand extends Command
             $io->success('player.registration.success');
 
             return Command::SUCCESS;
-
         } catch (\Throwable $e) {
             $io->error($e->getPrevious()?->getMessage() ?? $e->getMessage());
 

@@ -13,8 +13,8 @@ final readonly class PriceRangeSpecification implements RegisterPlayerSpecificat
     public function isSatisfiedBy(Player $player): bool
     {
         if (
-            $player->getPrice()->inTenths() < PriceRange::MIN->value ||
-            $player->getPrice()->inTenths() > PriceRange::MAX->value
+            $player->getPrice()->inTenths() < PriceRange::MIN->value
+            || $player->getPrice()->inTenths() > PriceRange::MAX->value
         ) {
             throw new PlayerPriceOutOfRangeException('player.registration.price_out_of_range');
         }

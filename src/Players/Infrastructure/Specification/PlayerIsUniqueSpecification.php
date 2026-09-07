@@ -6,15 +6,15 @@ namespace Fantasy\Players\Infrastructure\Specification;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
+use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\DuplicatePlayerException;
 use Fantasy\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationInterface;
-use Fantasy\Players\Domain\Aggregate\Player;
 
 final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecificationInterface, RegisterPlayerSpecificationInterface
 {
     public function __construct(
-        private Connection $connection
+        private Connection $connection,
     ) {
     }
 
@@ -39,7 +39,7 @@ final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecif
             $result = $qB->executeQuery();
             $count = (int) $result->rowCount();
         } catch (Exception $e) {
-            throw new \RuntimeException('Error fetching user data: ' . $e->getMessage());
+            throw new \RuntimeException('Error fetching user data: '.$e->getMessage());
         }
 
         if ($count > 0) {

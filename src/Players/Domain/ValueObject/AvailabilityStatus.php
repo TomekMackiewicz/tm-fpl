@@ -10,7 +10,8 @@ final readonly class AvailabilityStatus
         private string $statusType, // TODO - enum: 'Injured', 'Suspended', 'Available', 'Doubtful'
         private int $chanceOfPlayingPercentage,
         private ?string $description = null,
-    ) {}
+    ) {
+    }
 
     public static function available(): self
     {
@@ -39,6 +40,6 @@ final readonly class AvailabilityStatus
 
     public function isFullyAvailable(): bool
     {
-        return $this->chanceOfPlayingPercentage === 100;
+        return 100 === $this->chanceOfPlayingPercentage;
     }
 }

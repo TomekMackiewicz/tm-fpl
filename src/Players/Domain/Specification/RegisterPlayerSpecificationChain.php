@@ -16,7 +16,7 @@ final readonly class RegisterPlayerSpecificationChain
      * @param iterable<RegisterPlayerSpecificationInterface> $specifications
      */
     public function __construct(
-        #[AutowireIterator('fantasy.register_player_specification')] iterable $specifications
+        #[AutowireIterator('fantasy.register_player_specification')] iterable $specifications,
     ) {
         $this->specifications = $specifications;
     }

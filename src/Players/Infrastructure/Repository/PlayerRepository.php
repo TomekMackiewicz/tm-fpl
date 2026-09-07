@@ -8,15 +8,14 @@ use Doctrine\ORM\EntityManagerInterface;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
-use Symfony\Component\Messenger\MessageBusInterface;
-// use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final readonly class PlayerRepository implements PlayerRepositoryInterface
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private MessageBusInterface $eventBus,
+        private EventDispatcherInterface $eventDispatcher,
     ) {
     }
 
@@ -40,7 +39,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
         $domainEvents = $player->pullDomainEvents();
 
         foreach ($domainEvents as $event) {
-            $this->eventBus->dispatch($event);
+            $this->eventDispatcher->dispatch($event);
         }
     }
 }

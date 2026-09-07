@@ -40,6 +40,8 @@ class Player
         Price $initialPrice,
         AvailabilityStatus $availabilityStatus,
     ): self {
+        // TODO - event?
+
         return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
     }
 
@@ -47,10 +49,8 @@ class Player
     {
         try {
             $specificationChain->isSatisfiedBy($this);
-        } catch(\Exception $e) {
-            throw new PlayerRegistrationException(
-                sprintf('player.register.error. Reason: %s', $e->getMessage()),
-            );
+        } catch (\Exception $e) {
+            throw new PlayerRegistrationException(sprintf('player.register.error. Reason: %s', $e->getMessage()));
         }
     }
 
@@ -84,7 +84,7 @@ class Player
 
         $this->record(new PlayerAvailabilityChanged(
             $this->id,
-            $newStatus->type(), 
+            $newStatus->type(),
             $newStatus->chance()
         ));
     }
