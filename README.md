@@ -2,7 +2,6 @@
 # TODO
 
 Zabezpieczyć w bazie unikalność gracza
-Event dispatcher + dlaczego nie ma eventów?
 PlayerIsUniqueSpecificationInterface -> czy interfejs potrzebny?
 Availability enum
 
@@ -70,3 +69,9 @@ php bin/console doctrine:migrations:migrate
 # XDEBUG
 
 Fn+F5 to start debugging
+
+# Register player
+
+curl -X POST http://localhost:8000/api/players \
+  -H "Content-Type: application/json" \
+  -d '{"firstName": "Erling", "lastName": "Haaland", "position": "FWD", "initialPrice": 14.0, "clubId": "MCI", "availabilityStatus": "Available", "chanceOfPlaying": 75}'
