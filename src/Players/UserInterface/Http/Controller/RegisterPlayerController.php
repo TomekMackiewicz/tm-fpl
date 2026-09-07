@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Fantasy\Players\UserInterface\Http\Controller;
 
 use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand;
+use OpenApi\Attributes as OA;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,6 +25,34 @@ final readonly class RegisterPlayerController
     }
 
     #[Route('/api/players', name: 'api_players_register', methods: ['POST'])]
+    #[OA\Post(
+        path: '/api/players',
+        summary: 'Register new player'
+    )]
+    #[OA\RequestBody(
+        required: true,
+        content: new OA\JsonContent(
+            required: ['firstName', 'lastName', 'positionCode', 'initialPrice', 'clubId', 'availabilityStatus', 'chanceOfPlaying'],
+            properties: [
+                new OA\Property(property: 'firstName', type: 'string', description: 'Player first name', example: 'Erling'),
+                new OA\Property(property: 'lastName', type: 'string', description: 'Player last name', example: 'Haaland'),
+                new OA\Property(property: 'displayName', type: 'string', description: 'Short display name', example: 'E. Halland', nullable: true),
+                new OA\Property(property: 'positionCode', type: 'string', enum: ['GK', 'DEF', 'MID', 'FWD'], example: 'FWD'),
+                new OA\Property(property: 'initialPrice', type: 'number', format: 'float', description: 'Initial price', example: 14.0),
+                new OA\Property(property: 'clubId', type: 'string', format: 'uuid', description: 'Club id (UUID v7)', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6'),
+                new OA\Property(property: 'availabilityStatus', type: 'string', enum: ['Available', 'Injured', 'Suspended'], example: 'Available'),
+                new OA\Property(property: 'chanceOfPlaying', type: 'integer', minimum: 0, maximum: 100, example: 75)
+            ]
+        )
+    )]
+    #[OA\Response(
+        response: Response::HTTP_CREATED,
+        description: 'Player successfully registered.'
+    )]
+    #[OA\Response(
+        response: Response::HTTP_BAD_REQUEST,
+        description: 'Invalid payload.'
+    )]
     public function __invoke(Request $request): JsonResponse
     {
         /**
@@ -63,6 +92,12 @@ final readonly class RegisterPlayerController
                     'reason' => $e->getPrevious()?->getMessage()
                 ]
             );
+
+            if ($e->getPrevious() instanceof \DomainException) {
+                return new JsonResponse([
+                    'error' => $e->getPrevious()->getMessage()
+                ], Response::HTTP_BAD_REQUEST);
+            }
 
             return new JsonResponse([
                 'error' => 'Internal server error.'
