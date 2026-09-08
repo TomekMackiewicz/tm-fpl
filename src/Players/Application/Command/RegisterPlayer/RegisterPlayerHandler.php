@@ -6,7 +6,7 @@ namespace Fantasy\Players\Application\Command\RegisterPlayer;
 
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
-use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChain;
+use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
@@ -18,7 +18,7 @@ final readonly class RegisterPlayerHandler
 {
     public function __construct(
         private PlayerRepositoryInterface $playerRepository,
-        private RegisterPlayerSpecificationChain $specificationChain,
+        private RegisterPlayerSpecificationChainInterface $specificationChain,
     ) {
     }
 

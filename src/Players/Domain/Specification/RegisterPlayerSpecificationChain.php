@@ -7,7 +7,7 @@ namespace Fantasy\Players\Domain\Specification;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-final readonly class RegisterPlayerSpecificationChain
+final readonly class RegisterPlayerSpecificationChain implements RegisterPlayerSpecificationChainInterface
 {
     /** @var iterable<RegisterPlayerSpecificationInterface> */
     private iterable $specifications;

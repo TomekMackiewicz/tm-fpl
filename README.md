@@ -4,6 +4,12 @@
 PlayerIsUniqueSpecificationInterface -> czy interfejs potrzebny?
 Availability enum
 
+testy:
+RegisterPlayerHandler
+agregat Player
+specyfikacje
+
+
 Query/Command
 - UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny
 - SetInjuryChancePercentage (25, 50, 75)
@@ -69,3 +75,16 @@ php bin/console doctrine:migrations:migrate
 
 Fn+F5 to start debugging
 
+# PHPUNIT
+
+Run all tests:
+php bin/phpunit
+
+Run all tests in directory: 
+php bin/phpunit tests/Players
+
+Run single test:
+php bin/phpunit tests/Players/SomeClass.php
+
+With issues:
+vendor/bin/phpunit --display-all-issues

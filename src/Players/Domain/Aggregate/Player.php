@@ -8,7 +8,7 @@ use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
 use Fantasy\Players\Domain\Event\PlayerPriceChanged;
 use Fantasy\Players\Domain\Event\PlayerTransferred;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
-use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChain;
+use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
@@ -45,7 +45,7 @@ class Player
         return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
     }
 
-    public function validateRegistration(RegisterPlayerSpecificationChain $specificationChain): void
+    public function validateRegistration(RegisterPlayerSpecificationChainInterface $specificationChain): void
     {
         try {
             $specificationChain->isSatisfiedBy($this);
