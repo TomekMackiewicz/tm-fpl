@@ -88,3 +88,6 @@ php bin/phpunit tests/Players/SomeClass.php
 
 With issues:
 vendor/bin/phpunit --display-all-issues
+
+With XDEBUG:
+XDEBUG_TRIGGER=1 vendor/bin/phpunit

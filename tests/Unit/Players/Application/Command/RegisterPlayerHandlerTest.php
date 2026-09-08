@@ -9,6 +9,7 @@ use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerHandler;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
+use Override;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
@@ -19,6 +20,7 @@ final class RegisterPlayerHandlerTest extends TestCase
     private RegisterPlayerSpecificationChainInterface&MockObject $specificationChainMock;
     private RegisterPlayerHandler $handler;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->playerRepositoryMock = $this->createMock(PlayerRepositoryInterface::class);
