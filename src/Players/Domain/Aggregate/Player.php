@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Fantasy\Players\Domain\Aggregate;
 
 use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
-use Fantasy\Players\Domain\Event\PlayerPriceChanged;
 use Fantasy\Players\Domain\Event\PlayerTransferred;
+use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
+use Fantasy\Players\Domain\Specification\PriceRangeSpecification;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
@@ -72,10 +73,19 @@ class Player
             return;
         }
 
-        $oldPrice = $this->price;
+        //$oldPrice = $this->price;
         $this->price = $newPrice;
 
-        $this->record(new PlayerPriceChanged($this->id, $oldPrice, $newPrice));
+        //$this->record(new PlayerPriceChanged($this->id, $oldPrice, $newPrice));
+    }
+
+    public function validateUpdatePrice(PriceRangeSpecification $specification): void
+    {
+        try {
+            $specification->isSatisfiedBy($this);
+        } catch (\Exception $e) {
+            throw new PlayerPriceOutOfRangeException(sprintf('player.update_price.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
+        }        
     }
 
     public function reportInjuryOrSuspension(AvailabilityStatus $newStatus): void

@@ -16,7 +16,7 @@ final readonly class PriceRangeSpecification implements RegisterPlayerSpecificat
             $player->getPrice()->inTenths() < PriceRange::MIN->value
             || $player->getPrice()->inTenths() > PriceRange::MAX->value
         ) {
-            throw new PlayerPriceOutOfRangeException('player.registration.price_out_of_range');
+            throw PlayerPriceOutOfRangeException::priceOutOfRange();
         }
 
         return true;

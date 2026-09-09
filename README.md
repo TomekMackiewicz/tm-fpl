@@ -1,20 +1,22 @@
 
 # TODO
 
-PlayerIsUniqueSpecificationInterface -> czy interfejs potrzebny?
-Availability enum
+Availability - enum
+Availability - expected return date
 
 testy:
 agregat Player
-specyfikacje
 
 
 Query/Command
-- UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny
-- SetInjuryChancePercentage (25, 50, 75)
+- UpdatePrice
+    P:updatePrice
+- UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny, poza ligą + SetInjuryChancePercentage (25, 50, 75)
+    P:reportInjuryOrSuspension
 - ChangePlayerPosition
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
+    P:transferToClub
 
 # TODO LATER
 

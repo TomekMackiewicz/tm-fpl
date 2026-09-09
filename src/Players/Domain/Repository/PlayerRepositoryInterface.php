@@ -13,7 +13,7 @@ interface PlayerRepositoryInterface
     /**
      * @throws PlayerNotFoundException
      */
-    public function get(Uuid $id): Player;
+    public function get(Uuid $id): ?Player;
 
     public function save(Player $player): void;
 }

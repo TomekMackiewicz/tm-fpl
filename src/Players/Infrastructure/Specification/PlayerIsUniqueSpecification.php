@@ -8,10 +8,9 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\DuplicatePlayerException;
-use Fantasy\Players\Domain\Specification\PlayerIsUniqueSpecificationInterface;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationInterface;
 
-final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecificationInterface, RegisterPlayerSpecificationInterface
+final readonly class PlayerIsUniqueSpecification implements RegisterPlayerSpecificationInterface
 {
     public function __construct(
         private Connection $connection,

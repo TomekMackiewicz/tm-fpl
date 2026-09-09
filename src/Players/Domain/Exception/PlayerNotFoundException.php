@@ -10,6 +10,6 @@ final class PlayerNotFoundException extends \DomainException
 {
     public static function forId(Uuid $id): self
     {
-        return new self(sprintf('Piłkarz o identyfikatorze "%s" nie został znaleziony.', $id->toRfc4122()));
+        return new self(sprintf('Player with id "%s" not found.', $id->toRfc4122()));
     }
 }
