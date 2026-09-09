@@ -7,11 +7,10 @@ namespace Fantasy\Tests\Unit\Players\Domain\Specification;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChain;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationInterface;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
 use Fantasy\Players\Domain\ValueObject\Price;
-use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
-use Override;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
@@ -23,7 +22,7 @@ final class RegisterPlayerSpecificationChainTest extends TestCase
     private Player $player;
     private RegisterPlayerSpecificationChain $registerPlayerSpecificationChain;
 
-    #[Override]
+    #[\Override]
     protected function setUp(): void
     {
         $this->specificationMock1 = $this->createMock(RegisterPlayerSpecificationInterface::class);

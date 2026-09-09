@@ -7,11 +7,10 @@ namespace Fantasy\Tests\Unit\Players\Domain\Specification;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Specification\PriceRangeSpecification;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
 use Fantasy\Players\Domain\ValueObject\Price;
-use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
-use Override;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
@@ -19,9 +18,9 @@ final class PriceRangeSpecificationTest extends TestCase
 {
     private Player $validPlayer;
     private Player $underpricedPlayer;
-    private Player $overpricedPlayer; 
+    private Player $overpricedPlayer;
 
-    #[Override]
+    #[\Override]
     protected function setUp(): void
     {
         $this->validPlayer = Player::register(

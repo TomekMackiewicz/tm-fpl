@@ -41,7 +41,7 @@ final readonly class RegisterPlayerController
                 new OA\Property(property: 'initialPrice', type: 'number', format: 'float', description: 'Initial price', example: 14.0),
                 new OA\Property(property: 'clubId', type: 'string', format: 'uuid', description: 'Club id (UUID v7)', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6'),
                 new OA\Property(property: 'availabilityStatus', type: 'string', enum: ['Available', 'Injured', 'Suspended'], example: 'Available'),
-                new OA\Property(property: 'chanceOfPlaying', type: 'integer', minimum: 0, maximum: 100, example: 75)
+                new OA\Property(property: 'chanceOfPlaying', type: 'integer', minimum: 0, maximum: 100, example: 75),
             ]
         )
     )]
@@ -84,23 +84,23 @@ final readonly class RegisterPlayerController
             $this->commandBus->dispatch($command);
 
             return new JsonResponse([
-                'message' => 'Player successfully registered.'
+                'message' => 'Player successfully registered.',
             ], Response::HTTP_CREATED);
         } catch (\Throwable $e) {
             $this->logger->critical(
                 'ERROR during player registration.', [
-                    'reason' => $e->getPrevious()?->getMessage()
+                    'reason' => $e->getPrevious()?->getMessage(),
                 ]
             );
 
             if ($e->getPrevious() instanceof \DomainException) {
                 return new JsonResponse([
-                    'error' => $e->getPrevious()->getMessage()
+                    'error' => $e->getPrevious()->getMessage(),
                 ], Response::HTTP_BAD_REQUEST);
             }
 
             return new JsonResponse([
-                'error' => 'Internal server error.'
+                'error' => 'Internal server error.',
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

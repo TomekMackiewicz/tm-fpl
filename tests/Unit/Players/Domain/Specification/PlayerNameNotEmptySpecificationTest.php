@@ -7,20 +7,19 @@ namespace Fantasy\Tests\Unit\Players\Domain\Specification;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNameEmptyException;
 use Fantasy\Players\Domain\Specification\PlayerNameNotEmptySpecification;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
 use Fantasy\Players\Domain\ValueObject\Price;
-use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
-use Override;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
 
 final class PlayerNameNotEmptySpecificationTest extends TestCase
 {
     private Player $validPlayer;
-    private Player $invalidPlayer; 
+    private Player $invalidPlayer;
 
-    #[Override]
+    #[\Override]
     protected function setUp(): void
     {
         $this->validPlayer = Player::register(

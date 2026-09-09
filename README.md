@@ -5,7 +5,6 @@ PlayerIsUniqueSpecificationInterface -> czy interfejs potrzebny?
 Availability enum
 
 testy:
-RegisterPlayerHandler
 agregat Player
 specyfikacje
 
