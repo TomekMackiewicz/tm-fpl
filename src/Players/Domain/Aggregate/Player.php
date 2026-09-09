@@ -50,7 +50,7 @@ class Player
         try {
             $specificationChain->isSatisfiedBy($this);
         } catch (\Exception $e) {
-            throw new PlayerRegistrationException(sprintf('player.register.error. Reason: %s', $e->getMessage()));
+            throw new PlayerRegistrationException(sprintf('player.register.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         }
     }
 

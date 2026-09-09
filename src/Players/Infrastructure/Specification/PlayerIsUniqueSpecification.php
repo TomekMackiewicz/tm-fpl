@@ -39,7 +39,7 @@ final readonly class PlayerIsUniqueSpecification implements PlayerIsUniqueSpecif
             $result = $qB->executeQuery();
             $count = (int) $result->rowCount();
         } catch (Exception $e) {
-            throw new \RuntimeException('Error fetching user data: '.$e->getMessage());
+            throw new \RuntimeException('Error fetching user data: '.$e->getMessage(), $e->getCode(), $e);
         }
 
         if ($count > 0) {

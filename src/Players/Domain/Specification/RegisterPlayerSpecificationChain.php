@@ -9,16 +9,12 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 final readonly class RegisterPlayerSpecificationChain implements RegisterPlayerSpecificationChainInterface
 {
-    /** @var iterable<RegisterPlayerSpecificationInterface> */
-    private iterable $specifications;
-
     /**
      * @param iterable<RegisterPlayerSpecificationInterface> $specifications
      */
     public function __construct(
-        #[AutowireIterator('fantasy.register_player_specification')] iterable $specifications,
+        #[AutowireIterator('fantasy.register_player_specification')] private iterable $specifications,
     ) {
-        $this->specifications = $specifications;
     }
 
     public function isSatisfiedBy(Player $player): bool

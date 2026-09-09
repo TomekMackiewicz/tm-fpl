@@ -21,7 +21,7 @@ use Symfony\Component\Uid\Uuid;
 final class RegisterPlayerCliCommand extends Command
 {
     public function __construct(
-        private MessageBusInterface $commandBus,
+        private readonly MessageBusInterface $commandBus,
     ) {
         parent::__construct();
     }
@@ -63,8 +63,8 @@ final class RegisterPlayerCliCommand extends Command
                 lastName: $lastName,
                 displayName: null, // Optional
                 positionCode: $positionCode,
-                clubId: Uuid::fromString($clubId),
                 initialPrice: (float) $initialPrice,
+                clubId: Uuid::fromString($clubId),
                 availabilityStatus: $availabilityStatus,
                 chanceOfPlaying: (int) $chanceOfPlaying,
             );
