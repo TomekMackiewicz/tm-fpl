@@ -1,0 +1,39 @@
+grumphp:
+    tasks:
+        phpcsfixer:
+            config: '.php-cs-fixer.dist.php'
+            #allow_risky: true
+            cache_file: ~
+            using_cache: ~
+            config_contains_finder: true
+            verbose: true
+            diff: true
+            triggered_by: ['php']
+            metadata:
+                priority: 100
+
+        rector:
+            config: 'rector.php'
+            triggered_by: [php]
+            metadata:
+                priority: 90
+
+        phpstan:
+            configuration: phpstan.dist.neon
+            triggered_by: ['php']
+            metadata:
+                priority: 80
+
+        deptrac:
+            depfile: 'deptrac.yaml'
+            cache_file: ~
+            formatter: ~
+            output: ~
+            metadata:
+                priority: 70
+
+        phpunit:
+            config_file: phpunit.dist.xml
+            always_execute: true
+            metadata:
+                priority: 60
