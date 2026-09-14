@@ -66,7 +66,7 @@ final readonly class UpdatePlayerPriceController
             $this->commandBus->dispatch($command);
 
             return new JsonResponse([
-                'message' => 'Price changed.',
+                'message' => 'Player price updated.',
             ], Response::HTTP_OK);
         } catch (\Throwable $e) {
             $this->logger->critical(

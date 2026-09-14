@@ -9,6 +9,7 @@ final readonly class AvailabilityStatus
     private function __construct(
         private string $statusType, // TODO - enum: 'Injured', 'Suspended', 'Available', 'Doubtful'
         private int $chanceOfPlayingPercentage,
+        // expected return GW
         private ?string $description = null,
     ) {
     }

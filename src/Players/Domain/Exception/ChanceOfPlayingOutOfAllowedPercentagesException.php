@@ -8,6 +8,6 @@ final class ChanceOfPlayingOutOfAllowedPercentagesException extends \DomainExcep
 {
     public static function outOfAllowedPercentages(): self
     {
-        return new self('player.registration.invalid_chance_of_playing');
+        return new self('invalid_chance_of_playing');
     }
 }

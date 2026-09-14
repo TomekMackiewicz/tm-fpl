@@ -22,14 +22,13 @@ final readonly class UpdatePlayerPriceHandler
 
     public function __invoke(UpdatePlayerPriceCommand $command): void
     {
-        $newPrice = Price::fromFloat($command->newPrice);
         $player = $this->playerRepository->get($command->playerId);
 
         if (!$player instanceof Player) {
             throw PlayerNotFoundException::forId($command->playerId);
         }
 
-        $player->updatePrice($newPrice);
+        $player->updatePrice(Price::fromFloat($command->newPrice));
 
         $player->validateUpdatePrice($this->specification);
 

@@ -6,8 +6,10 @@ namespace Fantasy\Players\Domain\Aggregate;
 
 use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
 use Fantasy\Players\Domain\Event\PlayerTransferred;
+use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesException;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
+use Fantasy\Players\Domain\Specification\ChanceOfPlayingWithinAllowedPercentagesSpecification;
 use Fantasy\Players\Domain\Specification\PriceRangeSpecification;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
@@ -88,15 +90,24 @@ class Player
         }
     }
 
-    public function reportInjuryOrSuspension(AvailabilityStatus $newStatus): void
+    public function updatePlayerAvailabilityStatus(AvailabilityStatus $newStatus): void
     {
         $this->availabilityStatus = $newStatus;
 
-        $this->record(new PlayerAvailabilityChanged(
-            $this->id,
-            $newStatus->type(),
-            $newStatus->chance()
-        ));
+        // $this->record(new PlayerAvailabilityChanged(
+        //     $this->id,
+        //     $newStatus->type(),
+        //     $newStatus->chance()
+        // ));
+    }
+
+    public function validatePlayerAvailabilityStatus(ChanceOfPlayingWithinAllowedPercentagesSpecification $specification): void
+    {
+        try {
+            $specification->isSatisfiedBy($this);
+        } catch (\Exception $e) {
+            throw new ChanceOfPlayingOutOfAllowedPercentagesException(sprintf('player.update_availability_status.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
+        }
     }
 
     /**
