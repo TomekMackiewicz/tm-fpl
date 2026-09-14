@@ -9,8 +9,6 @@ agregat Player
 
 
 Query/Command
-- UpdatePrice
-    P:updatePrice
 - UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny, poza ligą + SetInjuryChancePercentage (25, 50, 75)
     P:reportInjuryOrSuspension
 - ChangePlayerPosition

@@ -73,10 +73,10 @@ class Player
             return;
         }
 
-        //$oldPrice = $this->price;
+        // $oldPrice = $this->price;
         $this->price = $newPrice;
 
-        //$this->record(new PlayerPriceChanged($this->id, $oldPrice, $newPrice));
+        // $this->record(new PlayerPriceChanged($this->id, $oldPrice, $newPrice));
     }
 
     public function validateUpdatePrice(PriceRangeSpecification $specification): void
@@ -85,7 +85,7 @@ class Player
             $specification->isSatisfiedBy($this);
         } catch (\Exception $e) {
             throw new PlayerPriceOutOfRangeException(sprintf('player.update_price.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
-        }        
+        }
     }
 
     public function reportInjuryOrSuspension(AvailabilityStatus $newStatus): void

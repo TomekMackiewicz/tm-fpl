@@ -46,7 +46,7 @@ final readonly class UpdatePlayerPriceController
     #[OA\Response(
         response: Response::HTTP_BAD_REQUEST,
         description: 'Invalid payload.'
-    )]    
+    )]
     public function __invoke(Request $request): JsonResponse
     {
         /**
@@ -68,7 +68,7 @@ final readonly class UpdatePlayerPriceController
             return new JsonResponse([
                 'message' => 'Price changed.',
             ], Response::HTTP_OK);
-        } catch(\Throwable $e) {
+        } catch (\Throwable $e) {
             $this->logger->critical(
                 'ERROR during updating player price.', [
                     'reason' => $e->getPrevious()?->getMessage(),
@@ -85,6 +85,5 @@ final readonly class UpdatePlayerPriceController
                 'error' => 'Internal server error.',
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-
     }
 }
