@@ -31,7 +31,8 @@ final readonly class UpdatePlayerAvailabilityStatusHandler
         $player->updatePlayerAvailabilityStatus(
             AvailabilityStatus::custom(
                 $command->statusType,
-                $command->chanceOfPlayingPercentage,
+                $command->chanceOfPlaying,
+                $command->expectedReturnGW,
                 $command->description,
             )
         );

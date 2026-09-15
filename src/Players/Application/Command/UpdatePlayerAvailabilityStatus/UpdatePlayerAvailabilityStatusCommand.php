@@ -11,7 +11,8 @@ final readonly class UpdatePlayerAvailabilityStatusCommand
     public function __construct(
         public Uuid $playerId,
         public string $statusType,
-        public int $chanceOfPlayingPercentage,
+        public int $chanceOfPlaying,
+        public ?int $expectedReturnGW = null,
         public ?string $description = null,
     ) {
     }

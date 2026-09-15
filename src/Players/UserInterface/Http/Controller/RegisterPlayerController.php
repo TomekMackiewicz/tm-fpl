@@ -32,7 +32,7 @@ final readonly class RegisterPlayerController
     #[OA\RequestBody(
         required: true,
         content: new OA\JsonContent(
-            required: ['firstName', 'lastName', 'positionCode', 'initialPrice', 'clubId', 'availabilityStatus', 'chanceOfPlaying'],
+            required: ['firstName', 'lastName', 'positionCode', 'initialPrice', 'clubId', 'statusType', 'chanceOfPlaying'],
             properties: [
                 new OA\Property(property: 'firstName', description: 'Player first name', type: 'string', example: 'Erling'),
                 new OA\Property(property: 'lastName', description: 'Player last name', type: 'string', example: 'Haaland'),
@@ -40,8 +40,10 @@ final readonly class RegisterPlayerController
                 new OA\Property(property: 'positionCode', type: 'string', example: 'FWD', enum: ['GK', 'DEF', 'MID', 'FWD']),
                 new OA\Property(property: 'initialPrice', description: 'Initial price', type: 'number', format: 'float', example: 14.0),
                 new OA\Property(property: 'clubId', description: 'Club id (UUID v7)', type: 'string', format: 'uuid', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6'),
-                new OA\Property(property: 'availabilityStatus', type: 'string', example: 'Available', enum: ['Available', 'Injured', 'Suspended']),
+                new OA\Property(property: 'statusType', type: 'string', example: 'Available', enum: ['Available', 'Injured', 'Suspended']),
                 new OA\Property(property: 'chanceOfPlaying', type: 'integer', example: 75, maximum: 100, minimum: 0),
+                new OA\Property(property: 'expectedReturnGW', type: 'integer', example: 13),
+                new OA\Property(property: 'description', type: 'string'),
             ]
         )
     )]
@@ -63,8 +65,10 @@ final readonly class RegisterPlayerController
          *  positionCode: string,
          *  initialPrice: float,
          *  clubId: string,
-         *  availabilityStatus: string,
-         *  chanceOfPlaying: int
+         *  statusType: string,
+         *  chanceOfPlaying: int,
+         *  expectedReturnGW: ?int,
+         *  description: ?string
          * } $data
          */
         $data = json_decode($request->getContent(), true);
@@ -77,8 +81,10 @@ final readonly class RegisterPlayerController
                 positionCode: $data['positionCode'],
                 initialPrice: (float) $data['initialPrice'],
                 clubId: Uuid::fromString($data['clubId']),
-                availabilityStatus: $data['availabilityStatus'],
+                statusType: $data['statusType'],
                 chanceOfPlaying: (int) $data['chanceOfPlaying'],
+                expectedReturnGW: (int) $data['expectedReturnGW'],
+                description: (string) $data['description'],
             );
 
             $this->commandBus->dispatch($command);

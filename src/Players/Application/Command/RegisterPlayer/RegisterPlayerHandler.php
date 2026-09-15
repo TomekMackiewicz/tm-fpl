@@ -27,7 +27,12 @@ final readonly class RegisterPlayerHandler
         $name = PlayerName::fromStrings($command->firstName, $command->lastName, $command->displayName);
         $position = Position::from($command->positionCode);
         $price = Price::fromFloat($command->initialPrice);
-        $availabilityStatus = AvailabilityStatus::custom($command->availabilityStatus, $command->chanceOfPlaying);
+        $availabilityStatus = AvailabilityStatus::custom(
+            $command->statusType,
+            $command->chanceOfPlaying,
+            $command->expectedReturnGW,
+            $command->description,
+        );
 
         $player = Player::register(
             $name,

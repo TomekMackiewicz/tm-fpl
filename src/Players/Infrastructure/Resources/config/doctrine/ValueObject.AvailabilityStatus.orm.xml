@@ -6,7 +6,8 @@
 
     <embeddable name="Fantasy\Players\Domain\ValueObject\AvailabilityStatus">
         <field name="statusType" type="string" column="availability_status" length="30" />
-        <field name="chanceOfPlayingPercentage" type="integer" column="chance_of_playing" />
+        <field name="chanceOfPlaying" type="integer" column="chance_of_playing" />
+        <field name="expectedReturnGW" type="integer" column="expected_return_gw" nullable="true" />
         <field name="description" type="string" column="availability_description" length="255" nullable="true" />
     </embeddable>
 

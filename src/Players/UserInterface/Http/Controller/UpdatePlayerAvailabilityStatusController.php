@@ -35,9 +35,10 @@ final readonly class UpdatePlayerAvailabilityStatusController
             required: ['playerId', 'statusType', 'chanceOfPlayingPercentage'],
             properties: [
                 new OA\Property(property: 'playerId', description: 'Player id (UUID v7)', type: 'string', format: 'uuid', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6'),
-                new OA\Property(property: 'statusType', type: 'string', example: 'Available'),
-                new OA\Property(property: 'chanceOfPlayingPercentage', type: 'int', example: 75),
-                new OA\Property(property: 'description', type: 'string', example: 'Player on international duty'),
+                new OA\Property(property: 'statusType', type: 'string', example: 'Available', enum: ['Available', 'Injured', 'Suspended']),
+                new OA\Property(property: 'chanceOfPlaying', type: 'integer', example: 75, maximum: 100, minimum: 0),
+                new OA\Property(property: 'expectedReturnGW', type: 'integer', example: 13),
+                new OA\Property(property: 'description', type: 'string'),
             ]
         )
     )]
@@ -55,7 +56,8 @@ final readonly class UpdatePlayerAvailabilityStatusController
          * @var array{
          *  playerId: string,
          *  statusType: string,
-         *  chanceOfPlayingPercentage: int,
+         *  chanceOfPlaying: int,
+         *  expectedReturnGW: ?int,
          *  description: ?string
          * } $data
          */
@@ -65,7 +67,8 @@ final readonly class UpdatePlayerAvailabilityStatusController
             $command = new UpdatePlayerAvailabilityStatusCommand(
                 playerId: Uuid::fromString($data['playerId']),
                 statusType: $data['statusType'],
-                chanceOfPlayingPercentage: $data['chanceOfPlayingPercentage'],
+                chanceOfPlaying: $data['chanceOfPlaying'],
+                expectedReturnGW: $data['expectedReturnGW'],
                 description: $data['description'],
             );
 

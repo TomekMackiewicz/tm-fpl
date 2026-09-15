@@ -16,7 +16,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[AsCommand(
     name: 'fantasy:player:register',
-    description: 'Register new player. Example: bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15 Available 100'
+    description: 'Register new player. Example: bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15 Available 100 12 Desc'
 )]
 final class RegisterPlayerCliCommand extends Command
 {
@@ -34,8 +34,10 @@ final class RegisterPlayerCliCommand extends Command
             ->addArgument('clubId', InputArgument::REQUIRED)
             ->addArgument('position', InputArgument::REQUIRED)
             ->addArgument('price', InputArgument::REQUIRED)
-            ->addArgument('availabilityStatus', InputArgument::REQUIRED)
-            ->addArgument('chanceOfPlaying', InputArgument::REQUIRED);
+            ->addArgument('statusType', InputArgument::REQUIRED)
+            ->addArgument('chanceOfPlaying', InputArgument::REQUIRED)
+            ->addArgument('expectedReturnGW')
+            ->addArgument('description');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -52,10 +54,14 @@ final class RegisterPlayerCliCommand extends Command
         $clubId = $input->getArgument('clubId');
         /** @var float $initialPrice */
         $initialPrice = $input->getArgument('price');
-        /** @var string $availabilityStatus */
-        $availabilityStatus = $input->getArgument('availabilityStatus');
+        /** @var string $statusType */
+        $statusType = $input->getArgument('statusType');
         /** @var int $chanceOfPlaying */
         $chanceOfPlaying = $input->getArgument('chanceOfPlaying');
+        /** @var int $expectedReturnGW */
+        $expectedReturnGW = $input->getArgument('expectedReturnGW');
+        /** @var string $description */
+        $description = $input->getArgument('description');
 
         try {
             $command = new ApplicationRegisterPlayerCommand(
@@ -65,8 +71,10 @@ final class RegisterPlayerCliCommand extends Command
                 positionCode: $positionCode,
                 initialPrice: (float) $initialPrice,
                 clubId: Uuid::fromString($clubId),
-                availabilityStatus: $availabilityStatus,
-                chanceOfPlaying: (int) $chanceOfPlaying,
+                statusType: $statusType,
+                chanceOfPlaying: $chanceOfPlaying,
+                expectedReturnGW: $expectedReturnGW, // Optional
+                description: $description, // Optional
             );
 
             $this->commandBus->dispatch($command);

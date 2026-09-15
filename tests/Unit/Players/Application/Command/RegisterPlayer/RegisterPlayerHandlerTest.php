@@ -41,7 +41,7 @@ final class RegisterPlayerHandlerTest extends TestCase
             positionCode: 'FWD',
             initialPrice: 14.0,
             clubId: Uuid::v7(),
-            availabilityStatus: 'Available',
+            statusType: 'Available',
             chanceOfPlaying: 100
         );
 
@@ -69,7 +69,7 @@ final class RegisterPlayerHandlerTest extends TestCase
             positionCode: 'FWD',
             initialPrice: 14.0,
             clubId: Uuid::v7(),
-            availabilityStatus: 'Available',
+            statusType: 'Available',
             chanceOfPlaying: 100
         );
 

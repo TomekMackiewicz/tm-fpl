@@ -9,8 +9,7 @@ agregat Player
 
 
 Query/Command
-- UpdatePlayerAvailabilityStatus - kontuzjowany, chory, zawieszony, dostępny, poza ligą + SetInjuryChancePercentage (25, 50, 75)
-    P:reportInjuryOrSuspension
+
 - ChangePlayerPosition
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
