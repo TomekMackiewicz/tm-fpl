@@ -11,6 +11,7 @@ use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesExcep
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\ChanceOfPlayingWithinAllowedPercentagesSpecification;
+use Fantasy\Players\Domain\Specification\StatusTypeSpecification;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Uid\Uuid;
@@ -29,7 +30,8 @@ final class UpdatePlayerAvailabilityStatusHandlerTest extends TestCase
 
         $this->handler = new UpdatePlayerAvailabilityStatusHandler(
             $this->playerRepositoryMock,
-            new ChanceOfPlayingWithinAllowedPercentagesSpecification()
+            new ChanceOfPlayingWithinAllowedPercentagesSpecification(),
+            new StatusTypeSpecification(),
         );
     }
 
@@ -77,7 +79,10 @@ final class UpdatePlayerAvailabilityStatusHandlerTest extends TestCase
         $this->playerMock
             ->expects($this->once())
             ->method('validatePlayerAvailabilityStatus')
-            ->with(new ChanceOfPlayingWithinAllowedPercentagesSpecification())
+            ->with(
+                new StatusTypeSpecification(),
+                new ChanceOfPlayingWithinAllowedPercentagesSpecification()
+            )
             ->willThrowException(new ChanceOfPlayingOutOfAllowedPercentagesException());
 
         // Assert
@@ -105,7 +110,10 @@ final class UpdatePlayerAvailabilityStatusHandlerTest extends TestCase
         $this->playerMock
             ->expects($this->once())
             ->method('validatePlayerAvailabilityStatus')
-            ->with(new ChanceOfPlayingWithinAllowedPercentagesSpecification());
+            ->with(
+                new StatusTypeSpecification(),
+                new ChanceOfPlayingWithinAllowedPercentagesSpecification()
+            );
 
         // Assert
         $this->playerRepositoryMock

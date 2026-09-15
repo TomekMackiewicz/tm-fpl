@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Domain\Aggregate;
 
-use Fantasy\Players\Domain\Event\PlayerAvailabilityChanged;
 use Fantasy\Players\Domain\Event\PlayerTransferred;
 use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesException;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
@@ -12,6 +11,7 @@ use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
 use Fantasy\Players\Domain\Specification\ChanceOfPlayingWithinAllowedPercentagesSpecification;
 use Fantasy\Players\Domain\Specification\PriceRangeSpecification;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
+use Fantasy\Players\Domain\Specification\StatusTypeSpecification;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
@@ -60,6 +60,7 @@ class Player
     public function transferToClub(Uuid $newClubId): void
     {
         if ($this->clubId === $newClubId) {
+            // TODO - eng
             throw new \DomainException(sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name->toFull(), $newClubId));
         }
 
@@ -101,10 +102,13 @@ class Player
         // ));
     }
 
-    public function validatePlayerAvailabilityStatus(ChanceOfPlayingWithinAllowedPercentagesSpecification $specification): void
-    {
+    public function validatePlayerAvailabilityStatus(
+        StatusTypeSpecification $statusTypeSpecification,
+        ChanceOfPlayingWithinAllowedPercentagesSpecification $chanceOfPlayingSpecification,
+    ): void {
         try {
-            $specification->isSatisfiedBy($this);
+            $statusTypeSpecification->isSatisfiedBy($this);
+            $chanceOfPlayingSpecification->isSatisfiedBy($this);
         } catch (\Exception $e) {
             throw new ChanceOfPlayingOutOfAllowedPercentagesException(sprintf('player.update_availability_status.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         }

@@ -8,6 +8,7 @@ use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\ChanceOfPlayingWithinAllowedPercentagesSpecification;
+use Fantasy\Players\Domain\Specification\StatusTypeSpecification;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
@@ -16,7 +17,8 @@ final readonly class UpdatePlayerAvailabilityStatusHandler
 {
     public function __construct(
         private PlayerRepositoryInterface $playerRepository,
-        private ChanceOfPlayingWithinAllowedPercentagesSpecification $specification,
+        private ChanceOfPlayingWithinAllowedPercentagesSpecification $chanceOfPlayingSpecification,
+        private StatusTypeSpecification $statusTypeSpecification,
     ) {
     }
 
@@ -37,7 +39,10 @@ final readonly class UpdatePlayerAvailabilityStatusHandler
             )
         );
 
-        $player->validatePlayerAvailabilityStatus($this->specification);
+        $player->validatePlayerAvailabilityStatus(
+            $this->statusTypeSpecification,
+            $this->chanceOfPlayingSpecification,
+        );
 
         $this->playerRepository->save($player);
     }
