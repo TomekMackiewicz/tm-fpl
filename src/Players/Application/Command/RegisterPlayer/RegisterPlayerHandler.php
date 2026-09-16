@@ -25,7 +25,7 @@ final readonly class RegisterPlayerHandler
     public function __invoke(RegisterPlayerCommand $command): void
     {
         $name = PlayerName::fromStrings($command->firstName, $command->lastName, $command->displayName);
-        $position = Position::from($command->positionCode);
+        $position = Position::from($command->positionCode); // Throws 500
         $price = Price::fromFloat($command->initialPrice);
         $availabilityStatus = AvailabilityStatus::custom(
             $command->statusType,

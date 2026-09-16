@@ -25,6 +25,7 @@ final readonly class UpdatePlayerPriceController
     }
 
     #[Route('/api/players/update-price', name: 'api_players_update_price', methods: ['PUT'])]
+    #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/update-price',
         summary: 'Update player price'
@@ -40,7 +41,7 @@ final readonly class UpdatePlayerPriceController
         )
     )]
     #[OA\Response(
-        response: Response::HTTP_CREATED,
+        response: Response::HTTP_NO_CONTENT,
         description: 'Player price updated.'
     )]
     #[OA\Response(
@@ -67,7 +68,7 @@ final readonly class UpdatePlayerPriceController
 
             return new JsonResponse([
                 'message' => 'Player price updated.',
-            ], Response::HTTP_OK);
+            ], Response::HTTP_NO_CONTENT);
         } catch (\Throwable $e) {
             $this->logger->critical(
                 'ERROR during updating player price.', [

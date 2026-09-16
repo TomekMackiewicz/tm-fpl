@@ -25,6 +25,7 @@ final readonly class UpdatePlayerAvailabilityStatusController
     }
 
     #[Route('/api/players/update-availability-status', name: 'api_players_update_availability_status', methods: ['PUT'])]
+    #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/update-availability-status',
         summary: 'Update player availability status'
@@ -43,7 +44,7 @@ final readonly class UpdatePlayerAvailabilityStatusController
         )
     )]
     #[OA\Response(
-        response: Response::HTTP_CREATED,
+        response: Response::HTTP_NO_CONTENT,
         description: 'Player availability status updated.'
     )]
     #[OA\Response(
@@ -76,7 +77,7 @@ final readonly class UpdatePlayerAvailabilityStatusController
 
             return new JsonResponse([
                 'message' => 'Player availability status updated.',
-            ], Response::HTTP_OK);
+            ], Response::HTTP_NO_CONTENT);
         } catch (\Throwable $e) {
             $this->logger->critical(
                 'ERROR during updating player availability status.', [

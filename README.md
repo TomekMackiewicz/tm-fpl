@@ -1,12 +1,8 @@
 
 # TODO
 
-Availability - enum
-Availability - expected return date
-
 testy:
 agregat Player
-
 
 Query/Command
 
@@ -14,6 +10,7 @@ Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
     P:transferToClub
+- change player name? jak pomyłka
 
 # TODO LATER
 

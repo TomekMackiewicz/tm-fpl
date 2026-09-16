@@ -28,7 +28,7 @@ class Player
 
     private function __construct(
         private readonly PlayerName $name,
-        private readonly Position $position,
+        private Position $position,
         private Uuid $clubId,
         private Price $price,
         private AvailabilityStatus $availabilityStatus,
@@ -89,6 +89,17 @@ class Player
         } catch (\Exception $e) {
             throw new PlayerPriceOutOfRangeException(sprintf('player.update_price.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         }
+    }
+
+    public function changePosition(Position $newPosition): void
+    {
+        if ($this->position === $newPosition) {
+            return;
+        }
+
+        $this->position = $newPosition;
+
+        // $this->record(new PlayerPositionChanged($this->id, $oldPrice, $newPrice));
     }
 
     public function updatePlayerAvailabilityStatus(AvailabilityStatus $newStatus): void
