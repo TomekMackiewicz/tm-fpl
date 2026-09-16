@@ -6,7 +6,6 @@ agregat Player
 
 Query/Command
 
-- ChangePlayerPosition
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
     P:transferToClub
@@ -86,3 +85,7 @@ vendor/bin/phpunit --display-all-issues
 
 With XDEBUG:
 XDEBUG_TRIGGER=1 vendor/bin/phpunit
+
+# NPM
+
+Compile: npm run dev
