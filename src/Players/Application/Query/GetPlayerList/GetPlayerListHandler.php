@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Application\Query\GetPlayerList;
 
+use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -16,14 +17,12 @@ final readonly class GetPlayerListHandler
     ) {
     }
 
-    /**
-     * @return PlayerListItemDto[]
-     */
-    public function __invoke(GetPlayerListQuery $query): array
+    public function __invoke(GetPlayerListQuery $query): PaginatedPlayerListDto
     {
-        $rows = $this->repository->getAllForAdminPanel();
+        $rows = $this->repository->getListForAdminPanel($query->page, $query->limit);
+        $total = $this->repository->countForAdminPanel();
 
-        return array_map(fn (array $row): PlayerListItemDto => new PlayerListItemDto(
+        $items = array_map(fn (array $row): PlayerListItemDto => new PlayerListItemDto(
             id: $row['id'],
             firstName: $row['first_name'],
             lastName: $row['last_name'],
@@ -32,5 +31,7 @@ final readonly class GetPlayerListHandler
             availabilityStatus: $row['availability_status'],
             chanceOfPlaying: $row['chance_of_playing'],
         ), $rows);
+
+        return new PaginatedPlayerListDto($items, $total, $query->page, $query->limit);
     }
 }

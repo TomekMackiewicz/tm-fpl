@@ -26,7 +26,9 @@ interface PlayerRepositoryInterface
      *  chance_of_playing: int
      * }>
      */
-    public function getAllForAdminPanel(): array;
+    public function getListForAdminPanel(int $page, int $limit): array;
+
+    public function countForAdminPanel(): int;
 
     public function save(Player $player): void;
 }

@@ -6,6 +6,7 @@ namespace Fantasy\Admin\UserInterface\Http\Controller;
 
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -17,10 +18,11 @@ final class PlayersController extends AbstractController
     }
 
     #[Route('/admin/players', name: 'fpl_admin_players', methods: ['GET'])]
-    public function index(): Response
+    public function list(Request $request): Response
     {
-        $players = $this->playerProvider->getAllPlayers();
+        $page = $request->query->getInt('page', 1);
+        $paginatedPlayersList = $this->playerProvider->getAllPlayers($page);
 
-        return $this->render('admin/players.html.twig', ['players' => $players]);
+        return $this->render('admin/players.html.twig', ['paginatedPlayersList' => $paginatedPlayersList]);
     }
 }

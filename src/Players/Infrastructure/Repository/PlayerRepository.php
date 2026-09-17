@@ -41,8 +41,10 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
      *  chance_of_playing: int
      * }>
      */
-    public function getAllForAdminPanel(): array
+    public function getListForAdminPanel(int $page, int $limit): array
     {
+        $offset = ($page - 1) * $limit;
+
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
             'SELECT
@@ -53,8 +55,26 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
                 price_in_tenths,
                 availability_status,
                 chance_of_playing
-            FROM players'
+            FROM players
+            LIMIT :limit OFFSET :offset',
+            [
+                'limit' => $limit,
+                'offset' => $offset,
+            ],
+            [
+                'limit' => \Doctrine\DBAL\ParameterType::INTEGER,
+                'offset' => \Doctrine\DBAL\ParameterType::INTEGER,
+            ]
         );
+    }
+
+    public function countForAdminPanel(): int
+    {
+        $sql = 'SELECT COUNT(id) FROM players';
+        $stmt = $this->entityManager->getConnection()->prepare($sql);
+
+        // @phpstan-ignore-next-line
+        return (int) $stmt->executeQuery()->fetchOne();
     }
 
     public function save(Player $player): void

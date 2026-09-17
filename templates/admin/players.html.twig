@@ -6,25 +6,58 @@
 
     <h2>List of players</h2>
 
-    {# {{ dump(players) }} #}
-
-    <table class="table">
+    <table class="table table-hover">
         <thead>
             <tr>
-                <th scope="col">Id</th>
                 <th scope="col">First name</th>
                 <th scope="col">Last name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Price</th>
+                <th scope="col">Availability</th>
+                <th scope="col">Chance of playing</th>
             </tr>
         </thead>
-        <tbody>
-            {% for player in players %}
+        <tbody class="table-group-divider">
+            {% for player in paginatedPlayersList.items %}
             <tr>
-                <th scope="row">{{ player.id }}</th>
                 <td>{{ player.firstName }}</td>
                 <td>{{ player.lastName }}</td>
+                <td>{{ player.position }}</td>
+                <td>{{ player.priceInTenths }}</td>
+                <td>{{ player.availabilityStatus }}</td>
+                <td>{{ player.chanceOfPlaying }}</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    {# Komponent Paginacji Bootstrap 5 #}
+    {% if paginatedPlayersList.totalPages > 1 %}
+        <div class="card-footer d-flex justify-content-between align-items-center bg-white border-top-0 py-3">
+            <div class="text-muted small">
+                Page {{ paginatedPlayersList.currentPage }} z {{ paginatedPlayersList.totalPages }} (All records: {{ paginatedPlayersList.totalItems }})
+            </div>
+            <nav>
+                <ul class="pagination mb-0">
+                    {# Poprzednia strona #}
+                    <li class="page-item {{ paginatedPlayersList.currentPage == 1 ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('fpl_admin_players', { page: paginatedPlayersList.currentPage - 1 }) }}">Previous</a>
+                    </li>
+
+                    {# Numery stron #}
+                    {% for i in 1..paginatedPlayersList.totalPages %}
+                        <li class="page-item {{ paginatedPlayersList.currentPage == i ? 'active' }}">
+                            <a class="page-link" href="{{ path('fpl_admin_players', { page: i }) }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {# Następna strona #}
+                    <li class="page-item {{ paginatedPlayersList.currentPage == paginatedPlayersList.totalPages ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('fpl_admin_players', { page: paginatedPlayersList.currentPage + 1 }) }}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    {% endif %}
 
 {% endblock %}

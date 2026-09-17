@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Fantasy\Admin\Infrastructure\Adapter;
 
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
+use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
+use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
 use Symfony\Component\Messenger\HandleTrait;
@@ -20,14 +22,15 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         $this->messageBus = $queryBus;
     }
 
-    public function getAllPlayers(): array
+    public function getAllPlayers(int $page): PaginatedAdminPlayerDto
     {
-        /**
-         * @var PlayerListItemDto[]
-         */
-        $players = $this->handle(new GetPlayerListQuery());
+        /** @var PaginatedPlayerListDto $paginatedPlayerListDto */
+        $paginatedPlayerListDto = $this->handle(new GetPlayerListQuery(
+            page: max(1, $page),
+            limit: 3,
+        ));
 
-        return array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
+        $players = array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
             $player->id,
             $player->firstName,
             $player->lastName,
@@ -35,6 +38,13 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
             $player->priceInTenths,
             $player->availabilityStatus,
             $player->chanceOfPlaying,
-        ), $players);
+        ), $paginatedPlayerListDto->items);
+
+        return new PaginatedAdminPlayerDto(
+            $players,
+            $paginatedPlayerListDto->totalItems,
+            $paginatedPlayerListDto->currentPage,
+            $paginatedPlayerListDto->limit,
+        );
     }
 }

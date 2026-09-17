@@ -90,6 +90,9 @@
         "rector/rector": "^2.6",
         "symfony/browser-kit": "8.1.*",
         "symfony/css-selector": "8.1.*",
-        "symfony/maker-bundle": "*"
+        "symfony/debug-bundle": "8.1.*",
+        "symfony/maker-bundle": "*",
+        "symfony/var-dumper": "8.1.*",
+        "symfony/web-profiler-bundle": "8.1.*"
     }
 }

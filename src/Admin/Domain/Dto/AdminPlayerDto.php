@@ -11,9 +11,9 @@ final readonly class AdminPlayerDto
         public string $firstName,
         public string $lastName,
         public string $position,
-        public int $price_in_tenths,
-        public string $availability_status,
-        public int $chance_of_playing,
+        public int $priceInTenths,
+        public string $availabilityStatus,
+        public int $chanceOfPlaying,
     ) {
     }
 }
