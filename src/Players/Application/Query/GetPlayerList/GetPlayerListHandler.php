@@ -22,7 +22,7 @@ final readonly class GetPlayerListHandler
         $rows = $this->repository->getListForAdminPanel($query->page, $query->limit);
         $total = $this->repository->countForAdminPanel();
 
-        $items = array_map(fn (array $row): PlayerListItemDto => new PlayerListItemDto(
+        $players = array_map(fn (array $row): PlayerListItemDto => new PlayerListItemDto(
             id: $row['id'],
             firstName: $row['first_name'],
             lastName: $row['last_name'],
@@ -32,6 +32,6 @@ final readonly class GetPlayerListHandler
             chanceOfPlaying: $row['chance_of_playing'],
         ), $rows);
 
-        return new PaginatedPlayerListDto($items, $total, $query->page, $query->limit);
+        return new PaginatedPlayerListDto($players, $total, $query->page, $query->limit);
     }
 }

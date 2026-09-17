@@ -7,10 +7,10 @@ namespace Fantasy\Players\Application\Dto;
 final readonly class PaginatedPlayerListDto
 {
     /**
-     * @param PlayerListItemDto[] $items
+     * @param PlayerListItemDto[] $players
      */
     public function __construct(
-        public array $items,
+        public array $players,
         public int $totalItems,
         public int $currentPage,
         public int $limit,

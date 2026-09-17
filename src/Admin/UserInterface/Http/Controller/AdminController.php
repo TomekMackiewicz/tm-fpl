@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class AdminController extends AbstractController
 {
     #[Route('/admin/dashboard', name: 'fpl_admin_dashboard', methods: ['GET'])]
-    public function index(): Response
+    public function dashboard(): Response
     {
         return $this->render('admin/dashboard.html.twig');
     }

@@ -22,7 +22,7 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         $this->messageBus = $queryBus;
     }
 
-    public function getAllPlayers(int $page): PaginatedAdminPlayerDto
+    public function getListForAdminPanel(int $page): PaginatedAdminPlayerDto
     {
         /** @var PaginatedPlayerListDto $paginatedPlayerListDto */
         $paginatedPlayerListDto = $this->handle(new GetPlayerListQuery(
@@ -38,7 +38,7 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
             $player->priceInTenths,
             $player->availabilityStatus,
             $player->chanceOfPlaying,
-        ), $paginatedPlayerListDto->items);
+        ), $paginatedPlayerListDto->players);
 
         return new PaginatedAdminPlayerDto(
             $players,

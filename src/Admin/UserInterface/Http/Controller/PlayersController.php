@@ -21,7 +21,7 @@ final class PlayersController extends AbstractController
     public function list(Request $request): Response
     {
         $page = $request->query->getInt('page', 1);
-        $paginatedPlayersList = $this->playerProvider->getAllPlayers($page);
+        $paginatedPlayersList = $this->playerProvider->getListForAdminPanel($page);
 
         return $this->render('admin/players.html.twig', ['paginatedPlayersList' => $paginatedPlayersList]);
     }
