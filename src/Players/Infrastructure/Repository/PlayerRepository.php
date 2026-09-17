@@ -30,6 +30,33 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
         return $player;
     }
 
+    /**
+     * @return array<int, array{
+     *  id: string,
+     *  first_name: string,
+     *  last_name: string,
+     *  position: string,
+     *  price_in_tenths: int,
+     *  availability_status: string,
+     *  chance_of_playing: int
+     * }>
+     */
+    public function getAllForAdminPanel(): array
+    {
+        // @phpstan-ignore-next-line
+        return $this->entityManager->getConnection()->fetchAllAssociative(
+            'SELECT
+                id,
+                first_name,
+                last_name,
+                position,
+                price_in_tenths,
+                availability_status,
+                chance_of_playing
+            FROM players'
+        );
+    }
+
     public function save(Player $player): void
     {
         $this->entityManager->persist($player);

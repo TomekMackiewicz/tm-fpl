@@ -15,5 +15,18 @@ interface PlayerRepositoryInterface
      */
     public function get(Uuid $id): ?Player;
 
+    /**
+     * @return array<int, array{
+     *  id: string,
+     *  first_name: string,
+     *  last_name: string,
+     *  position: string,
+     *  price_in_tenths: int,
+     *  availability_status: string,
+     *  chance_of_playing: int
+     * }>
+     */
+    public function getAllForAdminPanel(): array;
+
     public function save(Player $player): void;
 }

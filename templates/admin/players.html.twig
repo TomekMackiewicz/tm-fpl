@@ -1,0 +1,30 @@
+{% extends 'admin_layout.html.twig' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block admin_content %}
+
+    <h2>List of players</h2>
+
+    {# {{ dump(players) }} #}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">First name</th>
+                <th scope="col">Last name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <th scope="row">{{ player.id }}</th>
+                <td>{{ player.firstName }}</td>
+                <td>{{ player.lastName }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

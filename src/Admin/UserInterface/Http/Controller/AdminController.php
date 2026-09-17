@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class AdminController extends AbstractController
 {
-    #[Route('/admin', name: 'fpl_admin_dashboard', methods: ['GET'])]
+    #[Route('/admin/dashboard', name: 'fpl_admin_dashboard', methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('admin/dashboard.html.twig');
