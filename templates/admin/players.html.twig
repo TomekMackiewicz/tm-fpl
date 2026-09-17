@@ -18,7 +18,7 @@
             </tr>
         </thead>
         <tbody class="table-group-divider">
-            {% for player in paginatedPlayersList.players %}
+            {% for player in paginated_players_list.players %}
             <tr>
                 <td>{{ player.firstName }}</td>
                 <td>{{ player.lastName }}</td>
@@ -31,33 +31,43 @@
         </tbody>
     </table>
 
-    {# Komponent Paginacji Bootstrap 5 #}
-    {% if paginatedPlayersList.totalPages > 1 %}
-        <div class="card-footer d-flex justify-content-between align-items-center bg-white border-top-0 py-3">
-            <div class="text-muted small">
-                Page {{ paginatedPlayersList.currentPage }} z {{ paginatedPlayersList.totalPages }} (All records: {{ paginatedPlayersList.totalItems }})
-            </div>
-            <nav>
-                <ul class="pagination mb-0">
-                    {# Poprzednia strona #}
-                    <li class="page-item {{ paginatedPlayersList.currentPage == 1 ? 'disabled' }}">
-                        <a class="page-link" href="{{ path('fpl_admin_players', { page: paginatedPlayersList.currentPage - 1 }) }}">Previous</a>
-                    </li>
+    <div class="d-flex align-items-center gap-3">
 
-                    {# Numery stron #}
-                    {% for i in 1..paginatedPlayersList.totalPages %}
-                        <li class="page-item {{ paginatedPlayersList.currentPage == i ? 'active' }}">
-                            <a class="page-link" href="{{ path('fpl_admin_players', { page: i }) }}">{{ i }}</a>
-                        </li>
-                    {% endfor %}
-
-                    {# Następna strona #}
-                    <li class="page-item {{ paginatedPlayersList.currentPage == paginatedPlayersList.totalPages ? 'disabled' }}">
-                        <a class="page-link" href="{{ path('fpl_admin_players', { page: paginatedPlayersList.currentPage + 1 }) }}">Next</a>
-                    </li>
-                </ul>
-            </nav>
+        <div class="d-flex align-items-center gap-2">
+            <label for="limitSelect" class="form-label small text-muted mb-0 text-nowrap">Rekordów na stronie:</label>
+            <select id="limitSelect" class="form-select form-select-sm" style="width: auto;" 
+                    onchange="location = this.value;">
+                {% for limit_option in allowed_limits %}
+                    <option value="{{ path('fpl_admin_players', { page: 1, limit: limit_option }) }}" 
+                            {{ paginated_players_list.limit == limit_option ? 'selected' }}>
+                        {{ limit_option }}
+                    </option>
+                {% endfor %}
+            </select>
         </div>
-    {% endif %}
+
+        {% if paginated_players_list.totalPages > 1 %}
+            <div class="card-footer d-flex justify-content-between align-items-center bg-white border-top-0 py-3">
+                <div class="text-muted small">
+                    Page {{ paginated_players_list.currentPage }} z {{ paginated_players_list.totalPages }} (All records: {{ paginated_players_list.totalItems }})
+                </div>
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item {{ paginated_players_list.currentPage == 1 ? 'disabled' }}">
+                            <a class="page-link" href="{{ path('fpl_admin_players', { page: paginated_players_list.currentPage - 1, limit: paginated_players_list.limit }) }}">Previous</a>
+                        </li>
+                        {% for i in 1..paginated_players_list.totalPages %}
+                            <li class="page-item {{ paginated_players_list.currentPage == i ? 'active' }}">
+                                <a class="page-link" href="{{ path('fpl_admin_players', { page: i, limit: paginated_players_list.limit }) }}">{{ i }}</a>
+                            </li>
+                        {% endfor %}
+                        <li class="page-item {{ paginated_players_list.currentPage == paginated_players_list.totalPages ? 'disabled' }}">
+                            <a class="page-link" href="{{ path('fpl_admin_players', { page: paginated_players_list.currentPage + 1, limit: paginated_players_list.limit }) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        {% endif %}
+    </div>
 
 {% endblock %}

@@ -12,6 +12,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PlayersController extends AbstractController
 {
+    private const array ALLOWED_LIMITS = [3, 10, 25, 50, 100];
+
     public function __construct(
         private readonly AdminPlayerProviderInterface $playerProvider,
     ) {
@@ -21,8 +23,15 @@ final class PlayersController extends AbstractController
     public function list(Request $request): Response
     {
         $page = $request->query->getInt('page', 1);
-        $paginatedPlayersList = $this->playerProvider->getListForAdminPanel($page);
+        $limit = $request->query->getInt('limit', 5);
+        if (!in_array($limit, self::ALLOWED_LIMITS, true)) {
+            $limit = 10;
+        }
+        $paginatedPlayersList = $this->playerProvider->getListForAdminPanel($page, $limit);
 
-        return $this->render('admin/players.html.twig', ['paginatedPlayersList' => $paginatedPlayersList]);
+        return $this->render('admin/players.html.twig', [
+            'paginated_players_list' => $paginatedPlayersList,
+            'allowed_limits' => self::ALLOWED_LIMITS,
+        ]);
     }
 }

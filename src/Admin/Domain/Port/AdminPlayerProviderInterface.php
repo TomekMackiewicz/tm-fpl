@@ -8,5 +8,5 @@ use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 
 interface AdminPlayerProviderInterface
 {
-    public function getListForAdminPanel(int $page): PaginatedAdminPlayerDto;
+    public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto;
 }

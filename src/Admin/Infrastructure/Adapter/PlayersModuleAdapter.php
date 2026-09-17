@@ -22,12 +22,12 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         $this->messageBus = $queryBus;
     }
 
-    public function getListForAdminPanel(int $page): PaginatedAdminPlayerDto
+    public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto
     {
         /** @var PaginatedPlayerListDto $paginatedPlayerListDto */
         $paginatedPlayerListDto = $this->handle(new GetPlayerListQuery(
             page: max(1, $page),
-            limit: 3,
+            limit: $limit,
         ));
 
         $players = array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
