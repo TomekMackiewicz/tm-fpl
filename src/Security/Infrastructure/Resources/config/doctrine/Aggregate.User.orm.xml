@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org"
+                  xmlns:xsi="http://w3.org"
+                  xsi:schemaLocation="http://doctrine-project.org
+                                      https://doctrine-project.org">
+
+        <unique-constraints>
+            <unique-constraint name="UNIQ_IDENTIFIER_EMAIL" columns="email" />
+        </unique-constraints>
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="email" type="string" length="180" />
+
+        <field name="roles" type="json" />
+
+        <field name="password" type="string" />
+
+</doctrine-mapping>

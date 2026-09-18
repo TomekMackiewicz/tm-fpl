@@ -10,8 +10,6 @@ use Rector\Symfony\Set\SymfonySetList;
 return RectorConfig::configure()
     // 1. Zdefiniuj ścieżki, które Rector ma analizować
     ->withPaths([
-        // __DIR__ . '/config',
-        // __DIR__ . '/public',
         __DIR__.'/src',
     ])
     // 2. Pomiń plik PHPStan oraz katalogi cache w analizie
