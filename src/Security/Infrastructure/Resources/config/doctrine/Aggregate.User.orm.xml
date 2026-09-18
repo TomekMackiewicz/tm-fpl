@@ -1,8 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<doctrine-mapping xmlns="http://doctrine-project.org"
-                  xmlns:xsi="http://w3.org"
-                  xsi:schemaLocation="http://doctrine-project.org
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       https://doctrine-project.org">
+
+    <entity name="Fantasy\Security\Domain\Aggregate\User" table="users">
 
         <unique-constraints>
             <unique-constraint name="UNIQ_IDENTIFIER_EMAIL" columns="email" />
@@ -17,5 +19,9 @@
         <field name="roles" type="json" />
 
         <field name="password" type="string" />
+
+        <field name="isVerified" type="boolean" column="is_verified" />
+
+    </entity>
 
 </doctrine-mapping>
