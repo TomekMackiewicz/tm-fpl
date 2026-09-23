@@ -5,6 +5,8 @@ testy:
 agregat Player
 src/Players/Application/Query/GetPlayerList/GetPlayerListHandler.php
 src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
+src/Security/Domain/Aggregate/User.php
+src/Security/EmailVerifier.php
 
 Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
