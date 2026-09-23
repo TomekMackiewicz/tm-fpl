@@ -59,15 +59,14 @@ class Player
 
     public function transferToClub(Uuid $newClubId): void
     {
-        if ($this->clubId === $newClubId) {
-            // TODO - eng
-            throw new \DomainException(sprintf('Piłkarz %s już reprezentuje klub %s.', $this->name->toFull(), $newClubId));
+        if ($this->clubId->toString() === $newClubId->toString()) {
+            throw new \DomainException(sprintf('Player %s already in club %s.', $this->name->toFull(), $newClubId));
         }
 
-        $oldClubId = $this->clubId;
+        //$oldClubId = $this->clubId;
         $this->clubId = $newClubId;
 
-        $this->record(new PlayerTransferred($this->id, $oldClubId, $newClubId));
+        // $this->record(new PlayerTransferred($this->id, $oldClubId, $newClubId));
     }
 
     public function updatePrice(Price $newPrice): void

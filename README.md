@@ -10,12 +10,14 @@ src/Security/EmailVerifier.php
 
 Niekonsekwencja w nazwach routingu (fpl / api)
 Forgot password
+HTTP_NO_CONTENT powoduje, że nie ma zwrotki - przemyśleć
 
 Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
     P:transferToClub
 - change player name? jak pomyłka
+- remove player
 
 deptrac:
 między modułami + czego brakuje
