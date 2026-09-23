@@ -8,6 +8,9 @@ src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
 src/Security/Domain/Aggregate/User.php
 src/Security/EmailVerifier.php
 
+Niekonsekwencja w nazwach routingu (fpl / api)
+Forgot password
+
 Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 - TransferPlayerToAnotherClub
