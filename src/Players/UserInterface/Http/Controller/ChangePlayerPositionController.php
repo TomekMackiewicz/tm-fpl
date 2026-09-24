@@ -42,7 +42,7 @@ final readonly class ChangePlayerPositionController
         )
     )]
     #[OA\Response(
-        response: Response::HTTP_NO_CONTENT,
+        response: Response::HTTP_OK,
         description: 'Player position updated.'
     )]
     #[OA\Response(
@@ -73,7 +73,7 @@ final readonly class ChangePlayerPositionController
 
             return new JsonResponse([
                 'message' => 'Player position updated.',
-            ], Response::HTTP_NO_CONTENT);
+            ], Response::HTTP_OK);
         } catch (\Throwable $e) {
             $this->logger->critical(
                 'ERROR during updating player position.', [
