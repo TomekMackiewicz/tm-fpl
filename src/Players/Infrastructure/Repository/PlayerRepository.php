@@ -80,7 +80,18 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     public function save(Player $player): void
     {
         $this->entityManager->persist($player);
+        $this->entityManager->flush();
 
+        $domainEvents = $player->pullDomainEvents();
+
+        foreach ($domainEvents as $event) {
+            $this->eventDispatcher->dispatch($event);
+        }
+    }
+
+    public function delete(Player $player): void
+    {
+        $this->entityManager->remove($player);
         $this->entityManager->flush();
 
         $domainEvents = $player->pullDomainEvents();

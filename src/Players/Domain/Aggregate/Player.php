@@ -63,7 +63,7 @@ class Player
             throw new \DomainException(sprintf('Player %s already in club %s.', $this->name->toFull(), $newClubId));
         }
 
-        //$oldClubId = $this->clubId;
+        // $oldClubId = $this->clubId;
         $this->clubId = $newClubId;
 
         // $this->record(new PlayerTransferred($this->id, $oldClubId, $newClubId));
@@ -112,6 +112,11 @@ class Player
         // ));
     }
 
+    public function delete(Uuid $id): void
+    {
+        // TODO - events? Business rules?
+    }
+
     public function validatePlayerAvailabilityStatus(
         StatusTypeSpecification $statusTypeSpecification,
         ChanceOfPlayingWithinAllowedPercentagesSpecification $chanceOfPlayingSpecification,
@@ -135,10 +140,10 @@ class Player
         return $events;
     }
 
-    private function record(DomainEventInterface $event): void
-    {
-        $this->recordedEvents[] = $event;
-    }
+    // private function record(DomainEventInterface $event): void
+    // {
+    //     $this->recordedEvents[] = $event;
+    // }
 
     public function getId(): Uuid
     {

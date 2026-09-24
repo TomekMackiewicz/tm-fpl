@@ -31,4 +31,6 @@ interface PlayerRepositoryInterface
     public function countForAdminPanel(): int;
 
     public function save(Player $player): void;
+
+    public function delete(Player $player): void;
 }

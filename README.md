@@ -7,17 +7,17 @@ src/Players/Application/Query/GetPlayerList/GetPlayerListHandler.php
 src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
 src/Security/Domain/Aggregate/User.php
 src/Security/EmailVerifier.php
+ChangePlayerClubHandler
 
 Niekonsekwencja w nazwach routingu (fpl / api)
 Forgot password
 HTTP_NO_CONTENT powoduje, że nie ma zwrotki - przemyśleć
+We wszystkich kontrolerach sprawdzić / dodać 404 ! Bo w hanlerach rzucamy PlayerNotFoundException !
+Oprócz kontrolerów api dodać kontroler w adminie do edycji i usuwania!
 
 Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
-- TransferPlayerToAnotherClub
-    P:transferToClub
 - change player name? jak pomyłka
-- remove player
 
 deptrac:
 między modułami + czego brakuje

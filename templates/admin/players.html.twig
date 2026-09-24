@@ -15,6 +15,7 @@
                 <th scope="col">Price</th>
                 <th scope="col">Availability</th>
                 <th scope="col">Chance of playing</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody class="table-group-divider">
@@ -26,6 +27,22 @@
                 <td>{{ player.priceInTenths }}</td>
                 <td>{{ player.availabilityStatus }}</td>
                 <td>{{ player.chanceOfPlaying }}</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Actions
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="#">Edit</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-menu-item p-2 d-block text-danger text-decoration-none" href="#">
+                                    <i class="bi bi-trash me-2"></i> Delete
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
