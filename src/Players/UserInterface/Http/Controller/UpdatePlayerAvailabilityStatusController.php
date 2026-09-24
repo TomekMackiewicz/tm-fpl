@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Fantasy\Players\UserInterface\Http\Controller;
 
 use Fantasy\Players\Application\Command\UpdatePlayerAvailabilityStatus\UpdatePlayerAvailabilityStatusCommand;
+use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use OpenApi\Attributes as OA;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -51,6 +52,10 @@ final readonly class UpdatePlayerAvailabilityStatusController
         response: Response::HTTP_BAD_REQUEST,
         description: 'Invalid payload.'
     )]
+    #[OA\Response(
+        response: Response::HTTP_NOT_FOUND,
+        description: 'Player not found.'
+    )]
     public function __invoke(Request $request): JsonResponse
     {
         /**
@@ -84,6 +89,12 @@ final readonly class UpdatePlayerAvailabilityStatusController
                     'reason' => $e->getPrevious()?->getMessage(),
                 ]
             );
+
+            if ($e->getPrevious() instanceof PlayerNotFoundException) {
+                return new JsonResponse([
+                    'error' => $e->getPrevious()->getMessage(),
+                ], Response::HTTP_NOT_FOUND);
+            }
 
             if ($e->getPrevious() instanceof \DomainException) {
                 return new JsonResponse([
