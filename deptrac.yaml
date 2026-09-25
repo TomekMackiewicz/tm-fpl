@@ -1,34 +1,63 @@
 deptrac:
-  # Ścieżki do skanowania (zakładamy strukturę src/ContextName/...)
+
   paths:
     - src
 
-  # 1. DEFINICJA WARSTW (LAYERS)
   layers:
     - name: SharedKernel
       collectors:
         - type: directory
           value: src/SharedKernel/.*
 
-    - name: Domain
+    - name: Players_Domain
       collectors:
         - type: directory
-          value: src/[^/]+/Domain/.*
+          value: src/Players/Domain/.*
 
-    - name: Application
+    - name: Players_Application
       collectors:
         - type: directory
-          value: src/[^/]+/Application/.*
+          value: src/Players/Application/.*
 
-    - name: Infrastructure
+    - name: Players_Infrastructure
       collectors:
         - type: directory
-          value: src/[^/]+/Infrastructure/.*
+          value: src/Players/Infrastructure/.*
 
-    - name: UserInterface
+    - name: Players_UserInterface
       collectors:
         - type: directory
-          value: src/[^/]+/UserInterface/.*
+          value: src/Players/UserInterface/.*
+
+    - name: Admin_Domain
+      collectors:
+        - type: directory
+          value: src/Admin/Domain/.*
+
+    - name: Admin_Application
+      collectors:
+        - type: directory
+          value: src/Admin/Application/.*
+
+    - name: Admin_Infrastructure_Adapter
+      collectors:
+        - type: directory
+          regex: src/Admin/Infrastructure/Adapter/.*
+
+    - name: Admin_Infrastructure
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              regex: src/Admin/Infrastructure/.*
+          mustNot:
+            - type: layer
+              value: Admin_Infrastructure_Adapter
+
+    - name: Admin_UserInterface
+      collectors:
+        - type: directory
+          value: src/Admin/UserInterface/.*
 
     - name: VendorSymfony
       collectors:
@@ -50,38 +79,63 @@ deptrac:
         - type: classNameRegex
           value: '#^OpenApi\\.*#'
 
-  # 2. DEFINICJA REGUŁ DOSTĘPU (RULESET)
-  # Reguła określa, jakich INNYCH warstw dana warstwa MOŻE używać.
   ruleset:
-    # Domena jest odizolowana. Może używać tylko samej siebie i SharedKernel.
-    Domain:
+    Players_Domain:
       - SharedKernel
       - VendorSymfony
 
-    # Warstwa aplikacji koordynuje procesy biznesowe: widzi Domenę i SharedKernel.
-    Application:
-      - Domain
+    Players_Application:
+      - Players_Domain
       - SharedKernel
       - VendorSymfony
 
-    # Infrastruktura realizuje interfejsy: widzi Aplikację, Domenę i SharedKernel.
-    Infrastructure:
-      - Application
-      - Domain
+    Players_Infrastructure:
+      - Players_Application
+      - Players_Domain
       - SharedKernel
-      - VendorSymfony # <-- Wymagane, aby wstrzyknąć MessageBusInterface
+      - VendorSymfony
       - VendorDoctrine
 
-    # Interfejs użytkownika (Kontrolery, Komendy CLI) rozmawia z Aplikacją i SharedKernel.
-    # Czasami dopuszcza się tu Domenę (np. dla obiektów Read Model / CQRS).
-    UserInterface:
-      - Application
-      - Domain
+    Players_UserInterface:
+      - Players_Application
+      - Players_Domain
       - SharedKernel
       - VendorSymfony
       - VendorOpenApi
       - VendorPsr
 
-    # SharedKernel nie może zależeć od żadnego konkretnego kontekstu.
+    Admin_Domain:
+      - SharedKernel
+      - VendorSymfony
+
+    Admin_Application:
+      - Admin_Domain
+      - SharedKernel
+      - VendorSymfony
+
+    Admin_Infrastructure:
+      - Admin_Application
+      - Admin_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorDoctrine
+
+    Admin_Infrastructure_Adapter:
+      - Admin_Application
+      - Admin_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorDoctrine
+      - Players_Application
+      - Players_Domain
+
+    Admin_UserInterface:
+      - Admin_Application
+      - Admin_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorOpenApi
+      - VendorPsr
+
     SharedKernel: []
 
