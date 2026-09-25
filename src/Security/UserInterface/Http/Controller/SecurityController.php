@@ -11,7 +11,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class SecurityController extends AbstractController
 {
-    #[Route(path: '/login', name: 'fpl_login')]
+    #[Route(path: '/login', name: 'fpl_security_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         // get the login error if there is one
@@ -26,7 +26,7 @@ final class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/logout', name: 'fpl_logout')]
+    #[Route(path: '/logout', name: 'fpl_security_logout')]
     public function logout(): never
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');

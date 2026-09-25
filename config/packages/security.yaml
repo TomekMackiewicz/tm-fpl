@@ -20,11 +20,12 @@ security:
             lazy: true
             provider: fpl_user_provider
             form_login:
-                login_path: fpl_login
-                check_path: fpl_login
+                login_path: fpl_security_login
+                check_path: fpl_security_login
                 enable_csrf: true
+                default_target_path: fpl_admin_players
             logout:
-                path: fpl_logout
+                path: fpl_security_logout
                 # where to redirect after logout
                 # target: app_any_route
 

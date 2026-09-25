@@ -25,7 +25,7 @@ final readonly class UpdatePlayerPriceController
     ) {
     }
 
-    #[Route('/api/players/update-price', name: 'api_players_update_price', methods: ['PUT'])]
+    #[Route('/api/players/update-price', name: 'fpl_api_players_update_price', methods: ['PUT'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/update-price',

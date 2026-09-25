@@ -25,7 +25,7 @@ final class RegistrationController extends AbstractController
     ) {
     }
 
-    #[Route('/register', name: 'fpl_user_register')]
+    #[Route('/register', name: 'fpl_security_register')]
     public function register(
         Request $request,
         UserPasswordHasherInterface $userPasswordHasher,
@@ -46,7 +46,7 @@ final class RegistrationController extends AbstractController
             $entityManager->flush();
 
             // generate a signed url and email it to the user
-            $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
+            $this->emailVerifier->sendEmailConfirmation('fpl_security_verify_email', $user,
                 new TemplatedEmail()
                     ->from(new Address('mailer@your-domain.com', 'Fantasy Mail Bot'))
                     ->to((string) $user->getEmail())
@@ -64,7 +64,7 @@ final class RegistrationController extends AbstractController
         ]);
     }
 
-    #[Route('/verify/email', name: 'app_verify_email')]
+    #[Route('/verify/email', name: 'fpl_security_verify_email')]
     public function verifyUserEmail(Request $request): RedirectResponse
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
@@ -77,12 +77,12 @@ final class RegistrationController extends AbstractController
         } catch (VerifyEmailExceptionInterface $exception) {
             $this->addFlash('verify_email_error', $exception->getReason());
 
-            return $this->redirectToRoute('app_register');
+            return $this->redirectToRoute('fpl_security_register');
         }
 
         // @TODO Change the redirect on success and handle or remove the flash message in your templates
         $this->addFlash('success', 'Your email address has been verified.');
 
-        return $this->redirectToRoute('app_register');
+        return $this->redirectToRoute('fpl_security_register');
     }
 }

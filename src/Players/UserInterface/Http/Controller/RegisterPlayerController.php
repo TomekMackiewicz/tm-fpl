@@ -24,7 +24,7 @@ final readonly class RegisterPlayerController
     ) {
     }
 
-    #[Route('/api/players', name: 'api_players_register', methods: ['POST'])]
+    #[Route('/api/players', name: 'fpl_api_players_register', methods: ['POST'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Post(
         path: '/api/players',

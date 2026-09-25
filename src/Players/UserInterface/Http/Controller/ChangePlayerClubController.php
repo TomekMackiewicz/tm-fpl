@@ -25,7 +25,7 @@ final readonly class ChangePlayerClubController
     ) {
     }
 
-    #[Route('/api/players/change-player-club', name: 'api_players_change_club', methods: ['PUT'])]
+    #[Route('/api/players/change-player-club', name: 'fpl_api_players_change_club', methods: ['PUT'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/change-player-club',

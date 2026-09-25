@@ -24,7 +24,7 @@ final readonly class DeletePlayerController
     ) {
     }
 
-    #[Route('/api/players/{id}', name: 'api_players_delete', methods: ['DELETE'])]
+    #[Route('/api/players/{id}', name: 'fpl_api_players_delete', methods: ['DELETE'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Delete(
         path: '/api/players/{id}',

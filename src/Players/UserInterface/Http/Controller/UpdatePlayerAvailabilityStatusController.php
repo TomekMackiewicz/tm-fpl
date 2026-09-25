@@ -25,7 +25,7 @@ final readonly class UpdatePlayerAvailabilityStatusController
     ) {
     }
 
-    #[Route('/api/players/update-availability-status', name: 'api_players_update_availability_status', methods: ['PUT'])]
+    #[Route('/api/players/update-availability-status', name: 'fpl_api_players_update_availability_status', methods: ['PUT'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/update-availability-status',

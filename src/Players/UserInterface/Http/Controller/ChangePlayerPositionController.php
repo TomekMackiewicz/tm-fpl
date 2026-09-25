@@ -25,7 +25,7 @@ final readonly class ChangePlayerPositionController
     ) {
     }
 
-    #[Route('/api/players/change-player-position', name: 'api_players_change_position', methods: ['PUT'])]
+    #[Route('/api/players/change-player-position', name: 'fpl_api_players_change_position', methods: ['PUT'])]
     #[OA\Tag(name: 'Player')]
     #[OA\Put(
         path: '/api/players/change-player-position',
