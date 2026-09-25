@@ -40,6 +40,16 @@ deptrac:
         - type: classNameRegex
           value: '#^Doctrine\\.*#'
 
+    - name: VendorPsr
+      collectors:
+        - type: classNameRegex
+          value: '#^Psr\\.*#'
+
+    - name: VendorOpenApi
+      collectors:
+        - type: classNameRegex
+          value: '#^OpenApi\\.*#'
+
   # 2. DEFINICJA REGUŁ DOSTĘPU (RULESET)
   # Reguła określa, jakich INNYCH warstw dana warstwa MOŻE używać.
   ruleset:
@@ -69,6 +79,8 @@ deptrac:
       - Domain
       - SharedKernel
       - VendorSymfony
+      - VendorOpenApi
+      - VendorPsr
 
     # SharedKernel nie może zależeć od żadnego konkretnego kontekstu.
     SharedKernel: []
