@@ -42,17 +42,17 @@ deptrac:
     - name: Admin_Infrastructure_Adapter
       collectors:
         - type: directory
-          regex: src/Admin/Infrastructure/Adapter/.*
+          value: src/Admin/Infrastructure/Adapter/*
 
     - name: Admin_Infrastructure
       collectors:
         - type: bool
           must:
             - type: directory
-              regex: src/Admin/Infrastructure/.*
-          mustNot:
-            - type: layer
-              value: Admin_Infrastructure_Adapter
+              value: src/Admin/Infrastructure/*
+          must_not:
+            - type: directory
+              value: src/Admin/Infrastructure/Adapter/*
 
     - name: Admin_UserInterface
       collectors:
