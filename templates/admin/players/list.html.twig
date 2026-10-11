@@ -1,6 +1,6 @@
 {% extends 'admin_layout.html.twig' %}
 
-{% block page_title %}Dashboard{% endblock %}
+{% block page_title %}List of players{% endblock %}
 
 {% block admin_content %}
 
@@ -33,7 +33,11 @@
                             Actions
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="#">Edit</a></li>
+                            <li>
+                                <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_players_edit', { id: player.id }) }}">
+                                    <i class="bi bi-pencil-square me-2"></i> Edit
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <a class="dropdown-menu-item p-2 d-block text-danger text-decoration-none" href="#">
@@ -55,7 +59,7 @@
             <select id="limitSelect" class="form-select form-select-sm" style="width: auto;" 
                     onchange="location = this.value;">
                 {% for limit_option in allowed_limits %}
-                    <option value="{{ path('fpl_admin_players', { page: 1, limit: limit_option }) }}" 
+                    <option value="{{ path('fpl_admin_players_list', { page: 1, limit: limit_option }) }}" 
                             {{ paginated_players_list.limit == limit_option ? 'selected' }}>
                         {{ limit_option }}
                     </option>
@@ -71,15 +75,15 @@
                 <nav>
                     <ul class="pagination mb-0">
                         <li class="page-item {{ paginated_players_list.currentPage == 1 ? 'disabled' }}">
-                            <a class="page-link" href="{{ path('fpl_admin_players', { page: paginated_players_list.currentPage - 1, limit: paginated_players_list.limit }) }}">Previous</a>
+                            <a class="page-link" href="{{ path('fpl_admin_players_list', { page: paginated_players_list.currentPage - 1, limit: paginated_players_list.limit }) }}">Previous</a>
                         </li>
                         {% for i in 1..paginated_players_list.totalPages %}
                             <li class="page-item {{ paginated_players_list.currentPage == i ? 'active' }}">
-                                <a class="page-link" href="{{ path('fpl_admin_players', { page: i, limit: paginated_players_list.limit }) }}">{{ i }}</a>
+                                <a class="page-link" href="{{ path('fpl_admin_players_list', { page: i, limit: paginated_players_list.limit }) }}">{{ i }}</a>
                             </li>
                         {% endfor %}
                         <li class="page-item {{ paginated_players_list.currentPage == paginated_players_list.totalPages ? 'disabled' }}">
-                            <a class="page-link" href="{{ path('fpl_admin_players', { page: paginated_players_list.currentPage + 1, limit: paginated_players_list.limit }) }}">Next</a>
+                            <a class="page-link" href="{{ path('fpl_admin_players_list', { page: paginated_players_list.currentPage + 1, limit: paginated_players_list.limit }) }}">Next</a>
                         </li>
                     </ul>
                 </nav>

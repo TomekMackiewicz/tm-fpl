@@ -9,8 +9,9 @@ src/Security/Domain/Aggregate/User.php
 src/Security/EmailVerifier.php
 ChangePlayerClubHandler
 DeletePlayerHandler
+PlayerPriceTransformer
+/home/tomek/fpl/src/Players/Application/Query/GetPlayer/GetPlayerHandler.php
 
-Niekonsekwencja w nazwach routingu (fpl / api)
 Forgot password
 
 Oprócz kontrolerów api dodać kontroler w adminie do edycji i usuwania!
@@ -34,6 +35,10 @@ vendor/bin/phpstan analyse
 # DEPTRAC
 
 vendor/bin/deptrac analyse
+
+vendor/bin/deptrac debug:layer Admin_Infrastructure_Adapter
+rm .deptrac.cache
+vendor/bin/deptrac analyse --report-uncovered
 
 # CS-FIXER
 

@@ -8,7 +8,9 @@ use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
 use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
+use Fantasy\Players\Application\Dto\PlayerDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
+use Fantasy\Players\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -20,6 +22,22 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
     public function __construct(MessageBusInterface $queryBus)
     {
         $this->messageBus = $queryBus;
+    }
+
+    public function getPlayerForAdminPanel(string $id): AdminPlayerDto
+    {
+        /** @var PlayerDto $playerDto */
+        $playerDto = $this->handle(new GetPlayerQuery($id));
+
+        return new AdminPlayerDto(
+            $playerDto->id,
+            $playerDto->firstName,
+            $playerDto->lastName,
+            $playerDto->position,
+            $playerDto->priceInTenths,
+            $playerDto->availabilityStatus,
+            $playerDto->chanceOfPlaying,
+        );
     }
 
     public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto
