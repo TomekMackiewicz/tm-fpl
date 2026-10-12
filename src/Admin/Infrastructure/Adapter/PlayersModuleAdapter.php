@@ -7,6 +7,7 @@ namespace Fantasy\Admin\Infrastructure\Adapter;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
+use Fantasy\Players\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Players\Application\Command\EditPlayer\EditPlayerCommand;
 use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
 use Fantasy\Players\Application\Dto\PlayerDto;
@@ -15,6 +16,7 @@ use Fantasy\Players\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Uid\Uuid;
 
 final class PlayersModuleAdapter implements AdminPlayerProviderInterface
 {
@@ -79,6 +81,13 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
             $playerData->priceInTenths,
             $playerData->availabilityStatus,
             $playerData->chanceOfPlaying,
+        ));
+    }
+
+    public function deletePlayer(string $id): void
+    {
+        $this->commandBus->dispatch(new DeletePlayerCommand(
+            Uuid::fromString($id),
         ));
     }
 }

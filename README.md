@@ -15,6 +15,7 @@ PlayerPriceTransformer
 /home/tomek/fpl/src/Admin/Application/Command/EditPlayer/EditPlayerHandler.php
 /home/tomek/fpl/src/Players/Application/Command/EditPlayer/EditPlayerHandler.php
 /home/tomek/fpl/src/Players/Domain/Specification/EditPlayerSpecificationChainInterface.php
+/home/tomek/fpl/src/Admin/Application/Command/DeletePlayer/DeletePlayerHandler.php
 
 Forgot password
 Delete player

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\UserInterface\Http\Controller;
 
+use Fantasy\Admin\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Admin\Application\Command\EditPlayer\EditPlayerCommand;
 use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Admin\Application\Query\GetPlayers\GetPlayersQuery;
@@ -11,6 +12,7 @@ use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Infrastructure\Form\PlayerFormType;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\HandleTrait;
@@ -75,5 +77,27 @@ final class PlayersController extends AbstractController
             'player' => $playerData,
             'form' => $form->createView(),
         ]);
+    }
+
+    #[Route('/admin/player/{id}/delete', name: 'fpl_admin_players_delete', methods: ['POST'])]
+    public function delete(string $id, Request $request): RedirectResponse
+    {
+        // @phpstan-ignore-next-line
+        if ($this->isCsrfTokenValid('delete'.$id, $request->getPayload()->get('_token'))) {
+            try {
+                $this->commandBus->dispatch(new DeletePlayerCommand($id));
+            } catch (\Exception $e) {
+                $this->logger->critical($e->getMessage());
+                $this->addFlash('danger', 'Error deleteing player.');
+
+                return $this->redirectToRoute('fpl_admin_players_list');
+            }
+
+            $this->addFlash('success', 'Player deleted.');
+        } else {
+            $this->addFlash('danger', 'Invalid CSRF token.');
+        }
+
+        return $this->redirectToRoute('fpl_admin_players_list');
     }
 }

@@ -14,4 +14,6 @@ interface AdminPlayerProviderInterface
     public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto;
 
     public function editPlayer(AdminPlayerDto $playerData): void;
+
+    public function deletePlayer(string $id): void;
 }

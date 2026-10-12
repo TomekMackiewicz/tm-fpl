@@ -46,14 +46,39 @@
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-menu-item p-2 d-block text-danger text-decoration-none" href="#">
+                                <button type="button"
+                                        class="btn dropdown-menu-item p-2 d-block text-danger text-decoration-none"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteModal_{{ player.id }}">
                                     <i class="bi bi-trash me-2"></i> Delete
-                                </a>
+                                </button>
                             </li>
                         </ul>
                     </div>
                 </td>
             </tr>
+
+            <div class="modal fade" id="deleteModal_{{ player.id }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Confirm delete</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-start text-dark">
+                            Do you really want to delete <strong>{{ player.firstName }} {{ player.lastName }}</strong>?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <form method="post" action="{{ path('fpl_admin_players_delete', { id: player.id }) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ player.id) }}">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {% endfor %}
         </tbody>
     </table>
