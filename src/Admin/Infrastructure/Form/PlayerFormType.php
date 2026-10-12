@@ -63,7 +63,7 @@ final class PlayerFormType extends AbstractType
                 ],
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Zapisz',
+                'label' => 'Save',
                 'attr' => ['class' => 'btn btn-primary'],
             ]);
 

@@ -4,24 +4,30 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\UserInterface\Http\Controller;
 
+use Fantasy\Admin\Application\Command\EditPlayer\EditPlayerCommand;
+use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
+use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
-use Fantasy\Admin\Infrastructure\Adapter\PlayersModuleAdapter;
 use Fantasy\Admin\Infrastructure\Form\PlayerFormType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PlayersController extends AbstractController
 {
+    use HandleTrait;
+
     private const array ALLOWED_LIMITS = [3, 10, 25, 50, 100];
 
     public function __construct(
         private readonly AdminPlayerProviderInterface $playerProvider,
-        private readonly PlayersModuleAdapter $playerAdapter,
-        // private readonly MessageBusInterface $commandBus,
+        private readonly MessageBusInterface $commandBus,
+        private readonly MessageBusInterface $queryBus,
     ) {
+        $this->messageBus = $queryBus;
     }
 
     #[Route('/admin/players', name: 'fpl_admin_players_list', methods: ['GET'])]
@@ -32,6 +38,8 @@ final class PlayersController extends AbstractController
         if (!in_array($limit, self::ALLOWED_LIMITS, true)) {
             $limit = 10;
         }
+
+        // TODO - add query
         $paginatedPlayersList = $this->playerProvider->getListForAdminPanel($page, $limit);
 
         return $this->render('admin/players/list.html.twig', [
@@ -43,17 +51,21 @@ final class PlayersController extends AbstractController
     #[Route('/admin/player/{id}/edit', name: 'fpl_admin_players_edit', methods: ['GET', 'POST'])]
     public function edit(string $id, Request $request): Response
     {
-        $playerData = $this->playerAdapter->getPlayerForAdminPanel($id);
+        /** @var AdminPlayerDto $playerData */
+        $playerData = $this->handle(new GetPlayerQuery($id));
         $form = $this->createForm(PlayerFormType::class, $playerData);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // $this->commandBus->dispatch($command);
-            // Moduł Player przechwytuje komendę - robi save
-            // Ta komenda trafia do Adaptera ACL, który znajduje się w module Player (w warstwie Infrastructure).
-            // Commandem jest to przekazywane do warstwy aplikacji m Player
+            try {
+                $this->commandBus->dispatch(new EditPlayerCommand($playerData));
+            } catch (\Exception $e) {
+                $this->addFlash('error', $e->getMessage());
 
-            $this->addFlash('success', 'Dane gracza zostały zaktualizowane.');
+                return $this->redirectToRoute('fpl_admin_players_edit', ['id' => $id]);
+            }
+
+            $this->addFlash('success', 'Player data updated.');
 
             return $this->redirectToRoute('fpl_admin_players_list');
         }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\Domain\Dto;
 
-final readonly class AdminPlayerDto
+final class AdminPlayerDto
 {
     public function __construct(
         public string $id,

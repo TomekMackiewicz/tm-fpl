@@ -7,6 +7,7 @@ namespace Fantasy\Admin\Infrastructure\Adapter;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
+use Fantasy\Players\Application\Command\EditPlayer\EditPlayerCommand;
 use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
 use Fantasy\Players\Application\Dto\PlayerDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
@@ -19,8 +20,10 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
 {
     use HandleTrait;
 
-    public function __construct(MessageBusInterface $queryBus)
-    {
+    public function __construct(
+        private readonly MessageBusInterface $commandBus,
+        private readonly MessageBusInterface $queryBus,
+    ) {
         $this->messageBus = $queryBus;
     }
 
@@ -64,5 +67,18 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
             $paginatedPlayerListDto->currentPage,
             $paginatedPlayerListDto->limit,
         );
+    }
+
+    public function editPlayer(AdminPlayerDto $playerData): void
+    {
+        $this->commandBus->dispatch(new EditPlayerCommand(
+            $playerData->id,
+            $playerData->firstName,
+            $playerData->lastName,
+            $playerData->position,
+            $playerData->priceInTenths,
+            $playerData->availabilityStatus,
+            $playerData->chanceOfPlaying,
+        ));
     }
 }

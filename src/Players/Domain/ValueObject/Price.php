@@ -21,6 +21,11 @@ final readonly class Price
         return new self((int) round($value * 10));
     }
 
+    public static function fromInt(int $value): self
+    {
+        return new self($value);
+    }
+
     public function toFloat(): float
     {
         return $this->valueInTenths / 10;

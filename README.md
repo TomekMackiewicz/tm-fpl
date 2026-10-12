@@ -11,6 +11,9 @@ ChangePlayerClubHandler
 DeletePlayerHandler
 PlayerPriceTransformer
 /home/tomek/fpl/src/Players/Application/Query/GetPlayer/GetPlayerHandler.php
+/home/tomek/fpl/src/Admin/Application/Query/GetPlayer/GetPlayerHandler.php
+/home/tomek/fpl/src/Admin/Application/Command/EditPlayer/EditPlayerHandler.php
+/home/tomek/fpl/src/Players/Application/Command/EditPlayer/EditPlayerHandler.php
 
 Forgot password
 

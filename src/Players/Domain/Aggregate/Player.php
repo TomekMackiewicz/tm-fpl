@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Domain\Aggregate;
 
-use Fantasy\Players\Domain\Event\PlayerTransferred;
 use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesException;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
@@ -27,7 +26,7 @@ class Player
     private array $recordedEvents = [];
 
     private function __construct(
-        private readonly PlayerName $name,
+        private PlayerName $name,
         private Position $position,
         private Uuid $clubId,
         private Price $price,
@@ -46,6 +45,20 @@ class Player
         // TODO - event?
 
         return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
+    }
+
+    public function edit(
+        PlayerName $name,
+        Position $position,
+        Price $price,
+        AvailabilityStatus $availabilityStatus,
+    ): void {
+        $this->name = $name;
+        $this->position = $position;
+        $this->price = $price;
+        $this->availabilityStatus = $availabilityStatus;
+
+        // TODO - event?
     }
 
     public function validateRegistration(RegisterPlayerSpecificationChainInterface $specificationChain): void
