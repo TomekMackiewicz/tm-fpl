@@ -6,8 +6,8 @@ namespace Fantasy\Admin\UserInterface\Http\Controller;
 
 use Fantasy\Admin\Application\Command\EditPlayer\EditPlayerCommand;
 use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
+use Fantasy\Admin\Application\Query\GetPlayers\GetPlayersQuery;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
-use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
 use Fantasy\Admin\Infrastructure\Form\PlayerFormType;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +24,6 @@ final class PlayersController extends AbstractController
     private const array ALLOWED_LIMITS = [3, 10, 25, 50, 100];
 
     public function __construct(
-        private readonly AdminPlayerProviderInterface $playerProvider,
         private readonly MessageBusInterface $commandBus,
         private readonly MessageBusInterface $queryBus,
         private readonly LoggerInterface $logger,
@@ -41,8 +40,7 @@ final class PlayersController extends AbstractController
             $limit = 10;
         }
 
-        // TODO - add query
-        $paginatedPlayersList = $this->playerProvider->getListForAdminPanel($page, $limit);
+        $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit));
 
         return $this->render('admin/players/list.html.twig', [
             'paginated_players_list' => $paginatedPlayersList,

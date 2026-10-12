@@ -14,11 +14,10 @@ PlayerPriceTransformer
 /home/tomek/fpl/src/Admin/Application/Query/GetPlayer/GetPlayerHandler.php
 /home/tomek/fpl/src/Admin/Application/Command/EditPlayer/EditPlayerHandler.php
 /home/tomek/fpl/src/Players/Application/Command/EditPlayer/EditPlayerHandler.php
+/home/tomek/fpl/src/Players/Domain/Specification/EditPlayerSpecificationChainInterface.php
 
 Forgot password
-PlayerController::list - add query
-
-Oprócz kontrolerów api dodać kontroler w adminie do edycji i usuwania!
+Delete player
 
 Query/Command
 - UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?

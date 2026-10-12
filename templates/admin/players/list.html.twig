@@ -4,8 +4,6 @@
 
 {% block admin_content %}
 
-    <h2>List of players</h2>
-
     {% for label, messages in app.flashes %}
         {% for message in messages %}
             <div class="alert alert-{{ label }}">
