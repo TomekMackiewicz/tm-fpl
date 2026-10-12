@@ -41,25 +41,25 @@ final class PlayerFormType extends AbstractType
             ])
             ->add('availabilityStatus', ChoiceType::class, [
                 'choices' => [
-                    'AVAILABLE' => 'Available',
-                    'DOUBTFUL' => 'Doubtful',
-                    'INJURED' => 'Injured',
-                    'SUSPENDED' => 'Suspended',
-                    'LEFT_LEAGUE' => 'Left league',
-                    'LOANED_OUT' => 'Loaned out',
-                    'LACK_OF_FITNESS' => 'Lack of fitness',
-                    'INTERNATIONAL_DUTY' => 'International duty',
-                    'PERSONAL_REASONS' => 'Personal reasons',
-                    'DISCIPLINED' => 'Disciplined',
+                    'Available' => 'Available',
+                    'Doubtful' => 'Doubtful',
+                    'Injured' => 'Injured',
+                    'Suspended' => 'Suspended',
+                    'Left league' => 'Left league',
+                    'Loaned out' => 'Loaned out',
+                    'Lack of fitness' => 'Lack of fitness',
+                    'International duty' => 'International duty',
+                    'Personal reasons' => 'Personal reasons',
+                    'Disciplined' => 'Disciplined',
                 ],
             ])
             ->add('chanceOfPlaying', ChoiceType::class, [
                 'choices' => [
-                    'OUT' => 0,
-                    'DOUBTFULL' => 25,
-                    'QUESTIONABLE' => 50,
-                    'PROBABLE' => 75,
-                    'AVAILABLE' => 100,
+                    '0' => 0,
+                    '25' => 25,
+                    '50' => 50,
+                    '75' => 75,
+                    '100' => 100,
                 ],
             ])
             ->add('save', SubmitType::class, [

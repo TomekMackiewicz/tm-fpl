@@ -4,6 +4,14 @@
 
 {% block admin_content %}
 
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="flash-{{ label }} alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
     {{ form(form) }}
 
 {% endblock %}
