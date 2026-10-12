@@ -7,7 +7,7 @@ namespace Fantasy\Players\Domain\Specification;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNameEmptyException;
 
-final readonly class PlayerNameNotEmptySpecification implements RegisterPlayerSpecificationInterface
+final readonly class PlayerNameNotEmptySpecification implements RegisterPlayerSpecificationInterface, EditPlayerSpecificationInterface
 {
     /**
      * @throws PlayerNameEmptyException

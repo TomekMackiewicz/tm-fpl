@@ -7,7 +7,9 @@ namespace Fantasy\Players\Domain\Aggregate;
 use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesException;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
+use Fantasy\Players\Domain\Exception\PlayerUpdateException;
 use Fantasy\Players\Domain\Specification\ChanceOfPlayingWithinAllowedPercentagesSpecification;
+use Fantasy\Players\Domain\Specification\EditPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\Specification\PriceRangeSpecification;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\Specification\StatusTypeSpecification;
@@ -67,6 +69,15 @@ class Player
             $specificationChain->isSatisfiedBy($this);
         } catch (\Exception $e) {
             throw new PlayerRegistrationException(sprintf('player.register.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
+        }
+    }
+
+    public function validateUpdate(EditPlayerSpecificationChainInterface $specificationChain): void
+    {
+        try {
+            $specificationChain->isSatisfiedBy($this);
+        } catch (\Exception $e) {
+            throw new PlayerUpdateException(sprintf('player.update.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         }
     }
 

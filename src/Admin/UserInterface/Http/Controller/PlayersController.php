@@ -9,6 +9,7 @@ use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
 use Fantasy\Admin\Infrastructure\Form\PlayerFormType;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +27,7 @@ final class PlayersController extends AbstractController
         private readonly AdminPlayerProviderInterface $playerProvider,
         private readonly MessageBusInterface $commandBus,
         private readonly MessageBusInterface $queryBus,
+        private readonly LoggerInterface $logger,
     ) {
         $this->messageBus = $queryBus;
     }
@@ -60,12 +62,13 @@ final class PlayersController extends AbstractController
             try {
                 $this->commandBus->dispatch(new EditPlayerCommand($playerData));
             } catch (\Exception $e) {
-                $this->addFlash('error', $e->getMessage());
+                $this->logger->critical($e->getMessage());
+                $this->addFlash('danger', 'Error updating player.');
 
                 return $this->redirectToRoute('fpl_admin_players_edit', ['id' => $id]);
             }
 
-            $this->addFlash('success', 'Player data updated.');
+            $this->addFlash('success', 'Player updated.');
 
             return $this->redirectToRoute('fpl_admin_players_list');
         }

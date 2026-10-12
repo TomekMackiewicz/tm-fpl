@@ -8,7 +8,7 @@ use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\ValueObject\PriceRange;
 
-final readonly class PriceRangeSpecification implements RegisterPlayerSpecificationInterface
+final readonly class PriceRangeSpecification implements RegisterPlayerSpecificationInterface, EditPlayerSpecificationInterface
 {
     public function isSatisfiedBy(Player $player): bool
     {

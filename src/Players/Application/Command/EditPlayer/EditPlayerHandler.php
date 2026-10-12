@@ -7,7 +7,7 @@ namespace Fantasy\Players\Application\Command\EditPlayer;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
-use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface; // TODO - rename
+use Fantasy\Players\Domain\Specification\EditPlayerSpecificationChainInterface;
 use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
 use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
@@ -20,7 +20,7 @@ final readonly class EditPlayerHandler
 {
     public function __construct(
         private PlayerRepositoryInterface $playerRepository,
-        private RegisterPlayerSpecificationChainInterface $specificationChain,
+        private EditPlayerSpecificationChainInterface $specificationChain,
     ) {
     }
 
@@ -48,7 +48,7 @@ final readonly class EditPlayerHandler
             $availabilityStatus,
         );
 
-        $player->validateRegistration($this->specificationChain);
+        $player->validateUpdate($this->specificationChain);
 
         $this->playerRepository->save($player);
     }

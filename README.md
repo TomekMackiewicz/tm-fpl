@@ -16,6 +16,7 @@ PlayerPriceTransformer
 /home/tomek/fpl/src/Players/Application/Command/EditPlayer/EditPlayerHandler.php
 
 Forgot password
+PlayerController::list - add query
 
 Oprócz kontrolerów api dodać kontroler w adminie do edycji i usuwania!
 

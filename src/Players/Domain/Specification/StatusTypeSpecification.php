@@ -8,7 +8,7 @@ use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\InvalidStatusTypeException;
 use Fantasy\Players\Domain\ValueObject\StatusType;
 
-final readonly class StatusTypeSpecification implements RegisterPlayerSpecificationInterface
+final readonly class StatusTypeSpecification implements RegisterPlayerSpecificationInterface, EditPlayerSpecificationInterface
 {
     /**
      * @throws InvalidStatusTypeException
