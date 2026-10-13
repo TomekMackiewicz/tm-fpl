@@ -10,23 +10,15 @@ src/Security/EmailVerifier.php
 ChangePlayerClubHandler
 DeletePlayerHandler
 PlayerPriceTransformer
-/home/tomek/fpl/src/Players/Application/Query/GetPlayer/GetPlayerHandler.php
-/home/tomek/fpl/src/Admin/Application/Query/GetPlayer/GetPlayerHandler.php
-/home/tomek/fpl/src/Admin/Application/Command/EditPlayer/EditPlayerHandler.php
-/home/tomek/fpl/src/Players/Application/Command/EditPlayer/EditPlayerHandler.php
-/home/tomek/fpl/src/Players/Domain/Specification/EditPlayerSpecificationChainInterface.php
-/home/tomek/fpl/src/Admin/Application/Command/DeletePlayer/DeletePlayerHandler.php
 
-Forgot password
-Delete player
-
-Query/Command
-- UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 
 # TODO LATER
 
+Forgot password
 Logika zmiany ceny
 Purchase / Current / Selling Price
+Query/Command
+- UpdatePlayerPerformanceForGameweek - minuty, gole itd do wyliczania punktów - to tu?
 
 # COMMAND
 

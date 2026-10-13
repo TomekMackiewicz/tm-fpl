@@ -75,6 +75,6 @@ final class RegisterPlayerSpecificationChainTest extends TestCase
         $this->expectException(\DomainException::class);
 
         // Act
-        $result = $this->registerPlayerSpecificationChain->isSatisfiedBy($this->player);
+        $this->registerPlayerSpecificationChain->isSatisfiedBy($this->player);
     }
 }
