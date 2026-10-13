@@ -1,0 +1,17 @@
+{% extends 'admin_layout.html.twig' %}
+
+{% block page_title %}Add player{% endblock %}
+
+{% block admin_content %}
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {{ form(form) }}
+
+{% endblock %}

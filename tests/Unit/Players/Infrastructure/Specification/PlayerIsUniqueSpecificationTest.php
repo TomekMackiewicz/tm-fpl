@@ -32,9 +32,9 @@ final class PlayerIsUniqueSpecificationTest extends TestCase
         $this->player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(14.5),
             AvailabilityStatus::custom('Injured', 25),
+            Uuid::v7(),
         );
         $this->connection = $this->createMock(Connection::class);
         $this->queryBuilder = $this->createMock(QueryBuilder::class);
@@ -87,6 +87,6 @@ final class PlayerIsUniqueSpecificationTest extends TestCase
         $this->expectException(DuplicatePlayerException::class);
 
         // Act
-        $result = $this->specification->isSatisfiedBy($this->player);
+        $this->specification->isSatisfiedBy($this->player);
     }
 }

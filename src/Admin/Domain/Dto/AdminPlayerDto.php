@@ -7,13 +7,13 @@ namespace Fantasy\Admin\Domain\Dto;
 final class AdminPlayerDto
 {
     public function __construct(
-        public string $id,
-        public string $firstName,
-        public string $lastName,
-        public string $position,
-        public int $priceInTenths,
-        public string $availabilityStatus,
-        public int $chanceOfPlaying,
+        public string $id = '',
+        public string $firstName = '',
+        public string $lastName = '',
+        public string $position = '',
+        public int $priceInTenths = 0,
+        public string $availabilityStatus = '',
+        public int $chanceOfPlaying = 0,
     ) {
     }
 }

@@ -11,6 +11,7 @@ ChangePlayerClubHandler
 DeletePlayerHandler
 PlayerPriceTransformer
 
+Filtrowanie listy piłkarzy
 
 # TODO LATER
 

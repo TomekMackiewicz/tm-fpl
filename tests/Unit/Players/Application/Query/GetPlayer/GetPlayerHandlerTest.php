@@ -55,9 +55,9 @@ final class GetPlayerHandlerTest extends TestCase
         $player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(14.5),
             AvailabilityStatus::custom('Injured', 25),
+            Uuid::v7(),
         );
 
         // Assert

@@ -12,7 +12,7 @@
 
         <id name="id" type="symfony_uuid" column="id" />
 
-        <field name="clubId" type="symfony_uuid" column="club_id" length="50" />
+        <field name="clubId" type="symfony_uuid" column="club_id" length="50" nullable="true" />
 
         <field name="position" type="string" column="position" length="3" enum-type="Fantasy\Players\Domain\ValueObject\Position">
             <options>

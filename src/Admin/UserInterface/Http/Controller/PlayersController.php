@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\UserInterface\Http\Controller;
 
+use Fantasy\Admin\Application\Command\CreatePlayer\CreatePlayerCommand;
 use Fantasy\Admin\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Admin\Application\Command\EditPlayer\EditPlayerCommand;
 use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
@@ -47,6 +48,33 @@ final class PlayersController extends AbstractController
         return $this->render('admin/players/list.html.twig', [
             'paginated_players_list' => $paginatedPlayersList,
             'allowed_limits' => self::ALLOWED_LIMITS,
+        ]);
+    }
+
+    #[Route('/admin/player/new', name: 'fpl_admin_players_new', methods: ['GET', 'POST'])]
+    public function new(Request $request): Response
+    {
+        $playerData = new AdminPlayerDto();
+        $form = $this->createForm(PlayerFormType::class, $playerData);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $this->commandBus->dispatch(new CreatePlayerCommand($playerData));
+            } catch (\Exception $e) {
+                $this->logger->critical($e->getMessage());
+                $this->addFlash('danger', 'Error updating player.');
+
+                return $this->redirectToRoute('fpl_admin_players_new');
+            }
+
+            $this->addFlash('success', 'Player created.');
+
+            return $this->redirectToRoute('fpl_admin_players_list');
+        }
+
+        return $this->render('admin/players/new.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 

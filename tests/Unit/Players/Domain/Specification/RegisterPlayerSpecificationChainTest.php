@@ -30,9 +30,9 @@ final class RegisterPlayerSpecificationChainTest extends TestCase
         $this->player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(14.5),
             AvailabilityStatus::available(),
+            Uuid::v7(),
         );
 
         $this->registerPlayerSpecificationChain = new RegisterPlayerSpecificationChain(

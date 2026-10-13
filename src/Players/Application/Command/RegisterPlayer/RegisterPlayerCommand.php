@@ -11,12 +11,12 @@ final readonly class RegisterPlayerCommand
     public function __construct(
         public string $firstName,
         public string $lastName,
-        public ?string $displayName,
         public string $positionCode,
-        public float $initialPrice,
-        public Uuid $clubId,
+        public int $initialPrice,
         public string $statusType,
         public int $chanceOfPlaying,
+        public ?string $displayName = null,
+        public ?Uuid $clubId = null,
         public ?int $expectedReturnGW = null,
         public ?string $description = null,
     ) {

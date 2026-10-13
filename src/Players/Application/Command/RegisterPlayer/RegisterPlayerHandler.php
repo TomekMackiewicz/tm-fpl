@@ -26,7 +26,7 @@ final readonly class RegisterPlayerHandler
     {
         $name = PlayerName::fromStrings($command->firstName, $command->lastName, $command->displayName);
         $position = Position::from($command->positionCode); // Throws 500
-        $price = Price::fromFloat($command->initialPrice);
+        $price = Price::fromInt($command->initialPrice);
         $availabilityStatus = AvailabilityStatus::custom(
             $command->statusType,
             $command->chanceOfPlaying,
@@ -37,9 +37,9 @@ final readonly class RegisterPlayerHandler
         $player = Player::register(
             $name,
             $position,
-            $command->clubId,
             $price,
             $availabilityStatus,
+            $command->clubId,
         );
 
         $player->validateRegistration($this->specificationChain);

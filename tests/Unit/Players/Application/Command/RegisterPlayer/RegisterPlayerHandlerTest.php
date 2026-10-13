@@ -37,12 +37,12 @@ final class RegisterPlayerHandlerTest extends TestCase
         $command = new RegisterPlayerCommand(
             firstName: 'Erling',
             lastName: 'Haaland',
-            displayName: 'Haaland',
             positionCode: 'FWD',
-            initialPrice: 14.0,
-            clubId: Uuid::v7(),
+            initialPrice: 140,
             statusType: 'Available',
-            chanceOfPlaying: 100
+            chanceOfPlaying: 100,
+            displayName: 'Haaland',
+            clubId: Uuid::v7(),
         );
 
         // Assert
@@ -65,12 +65,12 @@ final class RegisterPlayerHandlerTest extends TestCase
         $command = new RegisterPlayerCommand(
             firstName: 'Erling',
             lastName: 'Haaland',
-            displayName: 'Haaland',
             positionCode: 'FWD',
-            initialPrice: 14.0,
-            clubId: Uuid::v7(),
+            initialPrice: 140,
             statusType: 'Available',
-            chanceOfPlaying: 100
+            chanceOfPlaying: 100,
+            displayName: 'Haaland',
+            clubId: Uuid::v7(),
         );
 
         $this->specificationChainMock

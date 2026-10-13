@@ -25,16 +25,16 @@ final class ChanceOfPlayingWithinAllowedPercentagesSpecificationTest extends Tes
         $this->validPlayer = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(14.5),
             AvailabilityStatus::custom('Injured', 25),
+            Uuid::v7(),
         );
         $this->invalidPlayer = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(14.5),
             AvailabilityStatus::custom('Injured', 24),
+            Uuid::v7(),
         );
     }
 

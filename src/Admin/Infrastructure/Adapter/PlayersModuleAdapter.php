@@ -9,6 +9,7 @@ use Fantasy\Admin\Domain\Dto\PaginatedAdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminPlayerProviderInterface;
 use Fantasy\Players\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Players\Application\Command\EditPlayer\EditPlayerCommand;
+use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand;
 use Fantasy\Players\Application\Dto\PaginatedPlayerListDto;
 use Fantasy\Players\Application\Dto\PlayerDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
@@ -69,6 +70,18 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
             $paginatedPlayerListDto->currentPage,
             $paginatedPlayerListDto->limit,
         );
+    }
+
+    public function createPlayer(AdminPlayerDto $playerData): void
+    {
+        $this->commandBus->dispatch(new RegisterPlayerCommand(
+            $playerData->firstName,
+            $playerData->lastName,
+            $playerData->position,
+            $playerData->priceInTenths,
+            $playerData->availabilityStatus,
+            $playerData->chanceOfPlaying,
+        ));
     }
 
     public function editPlayer(AdminPlayerDto $playerData): void

@@ -85,9 +85,9 @@ final class EditPlayerHandlerTest extends TestCase
         $player = Player::register(
             PlayerName::fromStrings('', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(15.5),
             AvailabilityStatus::custom('Active', 100),
+            Uuid::v7(),
         );
 
         // Assert
@@ -128,9 +128,9 @@ final class EditPlayerHandlerTest extends TestCase
         $player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
-            Uuid::v7(),
             Price::fromFloat(15.5),
             AvailabilityStatus::custom('Active', 100),
+            Uuid::v7(),
         );
 
         // Assert

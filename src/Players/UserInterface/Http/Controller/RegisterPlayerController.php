@@ -37,14 +37,14 @@ final readonly class RegisterPlayerController
             properties: [
                 new OA\Property(property: 'firstName', description: 'Player first name', type: 'string', example: 'Erling'),
                 new OA\Property(property: 'lastName', description: 'Player last name', type: 'string', example: 'Haaland'),
-                new OA\Property(property: 'displayName', description: 'Short display name', type: 'string', example: 'E. Halland', nullable: true),
                 new OA\Property(property: 'positionCode', type: 'string', example: 'FWD', enum: ['GK', 'DEF', 'MID', 'FWD']),
                 new OA\Property(property: 'initialPrice', description: 'Initial price', type: 'number', format: 'float', example: 14.0),
-                new OA\Property(property: 'clubId', description: 'Club id (UUID v7)', type: 'string', format: 'uuid', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6'),
                 new OA\Property(property: 'statusType', type: 'string', example: 'Available', enum: ['Available', 'Injured', 'Suspended']),
                 new OA\Property(property: 'chanceOfPlaying', type: 'integer', example: 75, maximum: 100, minimum: 0),
-                new OA\Property(property: 'expectedReturnGW', type: 'integer', example: 13),
-                new OA\Property(property: 'description', type: 'string'),
+                new OA\Property(property: 'displayName', description: 'Short display name', type: 'string', example: 'E. Halland', nullable: true),
+                new OA\Property(property: 'clubId', description: 'Club id (UUID v7)', type: 'string', format: 'uuid', example: '018f61a1-3140-7fc0-8de6-0814bb6bf7c6', nullable: true),
+                new OA\Property(property: 'expectedReturnGW', type: 'integer', example: 13, nullable: true),
+                new OA\Property(property: 'description', type: 'string', nullable: true),
             ]
         )
     )]
@@ -62,12 +62,12 @@ final readonly class RegisterPlayerController
          * @var array{
          *  firstName: string,
          *  lastName: string,
-         *  displayName: string,
          *  positionCode: string,
-         *  initialPrice: float,
-         *  clubId: string,
+         *  initialPrice: int,
          *  statusType: string,
          *  chanceOfPlaying: int,
+         *  displayName: ?string,
+         *  clubId: ?string,
          *  expectedReturnGW: ?int,
          *  description: ?string
          * } $data
@@ -78,12 +78,12 @@ final readonly class RegisterPlayerController
             $command = new RegisterPlayerCommand(
                 firstName: $data['firstName'],
                 lastName: $data['lastName'],
-                displayName: $data['displayName'],
                 positionCode: $data['positionCode'],
-                initialPrice: (float) $data['initialPrice'],
-                clubId: Uuid::fromString($data['clubId']),
+                initialPrice: (int) $data['initialPrice'],
                 statusType: $data['statusType'],
                 chanceOfPlaying: (int) $data['chanceOfPlaying'],
+                displayName: $data['displayName'],
+                clubId: Uuid::fromString($data['clubId']),
                 expectedReturnGW: (int) $data['expectedReturnGW'],
                 description: (string) $data['description'],
             );

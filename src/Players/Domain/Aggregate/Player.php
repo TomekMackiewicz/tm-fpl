@@ -30,9 +30,9 @@ class Player
     private function __construct(
         private PlayerName $name,
         private Position $position,
-        private Uuid $clubId,
         private Price $price,
         private AvailabilityStatus $availabilityStatus,
+        private ?Uuid $clubId = null,
     ) {
         $this->id = Uuid::v7();
     }
@@ -40,13 +40,13 @@ class Player
     public static function register(
         PlayerName $name,
         Position $position,
-        Uuid $clubId,
         Price $initialPrice,
         AvailabilityStatus $availabilityStatus,
+        ?Uuid $clubId = null,
     ): self {
         // TODO - event?
 
-        return new self($name, $position, $clubId, $initialPrice, $availabilityStatus);
+        return new self($name, $position, $initialPrice, $availabilityStatus, $clubId);
     }
 
     public function edit(
@@ -83,7 +83,7 @@ class Player
 
     public function transferToClub(Uuid $newClubId): void
     {
-        if ($this->clubId->toString() === $newClubId->toString()) {
+        if ($this->clubId?->toString() === $newClubId->toString()) {
             throw new \DomainException(sprintf('Player %s already in club %s.', $this->name->toFull(), $newClubId));
         }
 
@@ -184,7 +184,7 @@ class Player
         return $this->position;
     }
 
-    public function getClubId(): Uuid
+    public function getClubId(): ?Uuid
     {
         return $this->clubId;
     }
