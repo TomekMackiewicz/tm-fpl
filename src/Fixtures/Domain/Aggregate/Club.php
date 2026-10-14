@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Fantasy\Fixtures\Domain\Aggregate;
 
+use Fantasy\Fixtures\Domain\Exception\ClubNameEmptyException;
 use Symfony\Component\Uid\Uuid;
 
 class Club
@@ -18,15 +19,21 @@ class Club
         $this->id = Uuid::v7();
     }
 
-    public static function create(
+    public static function register(
         string $fullName,
         string $shortName,
     ): self {
         return new self($fullName, $shortName);
     }
 
-    public function validate(): void
+    public function validate(Club $club): void
     {
+        $cleanFullName = trim($club->getFullName());
+        $cleanShortName = trim($club->getShortName());
+
+        if (empty(trim($cleanFullName)) || empty(trim($cleanShortName))) {
+            throw ClubNameEmptyException::clubNameEmpty();
+        }
     }
 
     public function getId(): Uuid
