@@ -9,6 +9,7 @@ src/Security/Domain/Aggregate/User.php
 src/Security/EmailVerifier.php
 ChangePlayerClubHandler
 DeletePlayerHandler
+CreatePlayerHandler
 PlayerPriceTransformer
 
 Filtrowanie listy piłkarzy

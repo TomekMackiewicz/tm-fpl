@@ -33,7 +33,7 @@ final readonly class RegisterPlayerController
     #[OA\RequestBody(
         required: true,
         content: new OA\JsonContent(
-            required: ['firstName', 'lastName', 'positionCode', 'initialPrice', 'clubId', 'statusType', 'chanceOfPlaying'],
+            required: ['firstName', 'lastName', 'positionCode', 'initialPrice', 'statusType', 'chanceOfPlaying'],
             properties: [
                 new OA\Property(property: 'firstName', description: 'Player first name', type: 'string', example: 'Erling'),
                 new OA\Property(property: 'lastName', description: 'Player last name', type: 'string', example: 'Haaland'),
@@ -83,7 +83,7 @@ final readonly class RegisterPlayerController
                 statusType: $data['statusType'],
                 chanceOfPlaying: (int) $data['chanceOfPlaying'],
                 displayName: $data['displayName'],
-                clubId: Uuid::fromString($data['clubId']),
+                clubId: null !== $data['clubId'] ? Uuid::fromString($data['clubId']) : null,
                 expectedReturnGW: (int) $data['expectedReturnGW'],
                 description: (string) $data['description'],
             );
