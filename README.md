@@ -1,6 +1,8 @@
 
 # TODO
 
+Deptrac - players UI > Domain (exceptiony domenowe)
+
 PLAYERS:
 
 testy:

@@ -131,7 +131,36 @@ deptrac:
 
     Admin_UserInterface:
       - Admin_Application
-      - Admin_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorOpenApi
+      - VendorPsr
+
+    Fixtures_Domain:
+      - SharedKernel
+      - VendorSymfony
+
+    Fixtures_Application:
+      - Fixtures_Domain
+      - SharedKernel
+      - VendorSymfony
+
+    Fixtures_Infrastructure:
+      - Fixtures_Application
+      - Fixtures_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorDoctrine
+
+    Fixtures_Infrastructure_Adapter:
+      - Fixtures_Application
+      - Fixtures_Domain
+      - SharedKernel
+      - VendorSymfony
+      - VendorDoctrine
+
+    Fixtures_UserInterface:
+      - Fixtures_Application
       - SharedKernel
       - VendorSymfony
       - VendorOpenApi
