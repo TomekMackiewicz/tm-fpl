@@ -1,0 +1,162 @@
+{% extends 'admin_layout.html.twig' %}
+
+{% block page_title %}List of clubs{% endblock %}
+
+{% block admin_content %}
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Short name</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            {% for club in paginated_clubs_list.clubs %}
+            <tr>
+                <td>{{ club.fullName }}</td>
+                <td>{{ club.shortName }}</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Actions
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <button type="button"
+                                        class="btn dropdown-menu-item p-2 d-block text-decoration-none"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#showModal_{{ club.id }}">
+                                    <i class="bi bi-eye me-2"></i> Show
+                                </button>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_clubs_edit', { id: club.id }) }}">
+                                    <i class="bi bi-pencil-square me-2"></i> Edit
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <button type="button"
+                                        class="btn dropdown-menu-item p-2 d-block text-danger text-decoration-none"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteModal_{{ club.id }}">
+                                    <i class="bi bi-trash me-2"></i> Delete
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+
+            <div class="modal fade" id="showModal_{{ club.id }}" tabindex="-1" aria-labelledby="showModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="showModalLabel">{{ club.fullName }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-start text-dark">
+
+                            <div class="card mb-3" style="max-width: 540px;">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                <img src="..." class="img-fluid rounded-start" alt="...">
+                                </div>
+                                <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Card title</h5>
+                                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="deleteModal_{{ club.id }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Confirm delete</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-start text-dark">
+                            Do you really want to delete <strong>{{ club.fullName }}</strong>?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <form method="post" action="{{ path('fpl_admin_clubs_delete', { id: club.id }) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ club.id) }}">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="d-flex flex-row-reverse py-2">
+        <a class="btn btn-success" href="{{ path('fpl_admin_clubs_new') }}">Add club</a>
+    </div>
+
+    <div class="d-flex justify-content-between">
+
+        <div class="d-flex align-items-center gap-2">
+            <label for="limitSelect" class="form-label small text-muted mb-0 text-nowrap">Records per page:</label>
+            <select id="limitSelect" class="form-select form-select-sm" style="width: auto;" 
+                    onchange="location = this.value;">
+                {% for limit_option in allowed_limits %}
+                    <option value="{{ path('fpl_admin_clubs_list', { page: 1, limit: limit_option }) }}" 
+                            {{ paginated_clubs_list.limit == limit_option ? 'selected' }}>
+                        {{ limit_option }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if paginated_clubs_list.totalPages > 1 %}
+            <div class="card-footer d-flex justify-content-between align-items-center border-top-0 py-3 gap-3">
+                <div class="text-muted small">
+                    Page {{ paginated_clubs_list.currentPage }} z {{ paginated_clubs_list.totalPages }} (Total: {{ paginated_clubs_list.totalItems }})
+                </div>
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item {{ paginated_clubs_list.currentPage == 1 ? 'disabled' }}">
+                            <a class="page-link" href="{{ path('fpl_admin_clubs_list', { page: paginated_clubs_list.currentPage - 1, limit: paginated_clubs_list.limit }) }}">Previous</a>
+                        </li>
+                        {% for i in 1..paginated_clubs_list.totalPages %}
+                            <li class="page-item {{ paginated_clubs_list.currentPage == i ? 'active' }}">
+                                <a class="page-link" href="{{ path('fpl_admin_clubs_list', { page: i, limit: paginated_clubs_list.limit }) }}">{{ i }}</a>
+                            </li>
+                        {% endfor %}
+                        <li class="page-item {{ paginated_clubs_list.currentPage == paginated_clubs_list.totalPages ? 'disabled' }}">
+                            <a class="page-link" href="{{ path('fpl_admin_clubs_list', { page: paginated_clubs_list.currentPage + 1, limit: paginated_clubs_list.limit }) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}
