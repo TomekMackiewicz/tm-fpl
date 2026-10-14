@@ -16,7 +16,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[AsCommand(
     name: 'fantasy:player:register',
-    description: 'Register new player. Example: bin/console fantasy:player:register Erling Haaland 01a0635a-6774-75de-a559-23e47fe5589f FWD 15 Available 100 12 Desc'
+    description: 'Register new player. Example: bin/console fantasy:player:register Erling Haaland FWD 15 Available 100 01a0635a-6774-75de-a559-23e47fe5589f 12 Desc'
 )]
 final class RegisterPlayerCliCommand extends Command
 {
@@ -31,11 +31,11 @@ final class RegisterPlayerCliCommand extends Command
         $this
             ->addArgument('firstName', InputArgument::REQUIRED)
             ->addArgument('lastName', InputArgument::REQUIRED)
-            ->addArgument('clubId', InputArgument::REQUIRED)
             ->addArgument('position', InputArgument::REQUIRED)
             ->addArgument('price', InputArgument::REQUIRED)
             ->addArgument('statusType', InputArgument::REQUIRED)
             ->addArgument('chanceOfPlaying', InputArgument::REQUIRED)
+            ->addArgument('clubId')
             ->addArgument('expectedReturnGW')
             ->addArgument('description');
     }
@@ -50,14 +50,14 @@ final class RegisterPlayerCliCommand extends Command
         $lastName = $input->getArgument('lastName');
         /** @var string $positionCode */
         $positionCode = $input->getArgument('position');
-        /** @var string $clubId */
-        $clubId = $input->getArgument('clubId');
-        /** @var float $initialPrice */
+        /** @var int $initialPrice */
         $initialPrice = $input->getArgument('price');
         /** @var string $statusType */
         $statusType = $input->getArgument('statusType');
         /** @var int $chanceOfPlaying */
         $chanceOfPlaying = $input->getArgument('chanceOfPlaying');
+        /** @var string $clubId */
+        $clubId = $input->getArgument('clubId');
         /** @var int $expectedReturnGW */
         $expectedReturnGW = $input->getArgument('expectedReturnGW');
         /** @var string $description */
@@ -67,12 +67,11 @@ final class RegisterPlayerCliCommand extends Command
             $command = new ApplicationRegisterPlayerCommand(
                 firstName: $firstName,
                 lastName: $lastName,
-                displayName: null, // Optional
                 positionCode: $positionCode,
-                initialPrice: (float) $initialPrice,
-                clubId: Uuid::fromString($clubId),
+                initialPrice: $initialPrice,
                 statusType: $statusType,
                 chanceOfPlaying: $chanceOfPlaying,
+                clubId: Uuid::fromString($clubId), // Optional
                 expectedReturnGW: $expectedReturnGW, // Optional
                 description: $description, // Optional
             );

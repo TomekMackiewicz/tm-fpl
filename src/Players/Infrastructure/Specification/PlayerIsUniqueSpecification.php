@@ -42,7 +42,7 @@ final readonly class PlayerIsUniqueSpecification implements RegisterPlayerSpecif
         }
 
         if ($count > 0) {
-            throw DuplicatePlayerException::forPlayer($player->getName(), $player->getClubId()->toRfc4122());
+            throw DuplicatePlayerException::forPlayer($player->getName(), $player->getClubId()?->toRfc4122());
         }
 
         return true;

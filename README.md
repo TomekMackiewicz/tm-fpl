@@ -12,6 +12,7 @@ DeletePlayerHandler
 CreatePlayerHandler
 PlayerPriceTransformer
 
+Player - expected return GW
 Filtrowanie listy piłkarzy
 
 # TODO LATER
