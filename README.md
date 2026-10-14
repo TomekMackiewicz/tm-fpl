@@ -1,6 +1,8 @@
 
 # TODO
 
+PLAYERS:
+
 testy:
 agregat Player
 src/Players/Application/Query/GetPlayerList/GetPlayerListHandler.php
@@ -14,6 +16,9 @@ PlayerPriceTransformer
 
 Player - expected return GW
 Filtrowanie listy piłkarzy
+
+CLUB:
+
 
 # TODO LATER
 
