@@ -34,6 +34,11 @@ class Club
         $this->shortName = $shortName;
     }
 
+    public function delete(Uuid $id): void
+    {
+        // TODO - events? Business rules?
+    }
+
     public function validate(Club $club): void
     {
         $cleanFullName = trim($club->getFullName());

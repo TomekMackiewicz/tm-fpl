@@ -7,6 +7,7 @@ namespace Fantasy\Admin\Infrastructure\Adapter;
 use Fantasy\Admin\Domain\Dto\AdminClubDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminClubDto;
 use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Fixtures\Application\Command\DeleteClub\DeleteClubCommand;
 use Fantasy\Fixtures\Application\Command\EditClub\EditClubCommand;
 use Fantasy\Fixtures\Application\Command\RegisterClub\RegisterClubCommand;
 use Fantasy\Fixtures\Application\Dto\ClubDto;
@@ -16,6 +17,7 @@ use Fantasy\Fixtures\Application\Query\GetClub\GetClubQuery;
 use Fantasy\Fixtures\Application\Query\GetClubList\GetClubListQuery;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Uid\Uuid;
 
 final class ClubsModuleAdapter implements AdminClubProviderInterface
 {
@@ -81,5 +83,8 @@ final class ClubsModuleAdapter implements AdminClubProviderInterface
 
     public function deleteClub(string $id): void
     {
+        $this->commandBus->dispatch(new DeleteClubCommand(
+            Uuid::fromString($id),
+        ));
     }
 }
