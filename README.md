@@ -20,6 +20,7 @@ Player - expected return GW
 Filtrowanie listy piłkarzy
 
 CLUB:
+Testy wszystkiego co związane z Club w Fixtures i Admin
 
 
 # TODO LATER

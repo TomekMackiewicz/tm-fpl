@@ -12,8 +12,8 @@ class Club
     private readonly Uuid $id;
 
     private function __construct(
-        private readonly string $fullName,
-        private readonly string $shortName,
+        private string $fullName,
+        private string $shortName,
         // TODO - logo, stadium, shirt
     ) {
         $this->id = Uuid::v7();
@@ -24,6 +24,14 @@ class Club
         string $shortName,
     ): self {
         return new self($fullName, $shortName);
+    }
+
+    public function edit(
+        string $fullName,
+        string $shortName,
+    ): void {
+        $this->fullName = $fullName;
+        $this->shortName = $shortName;
     }
 
     public function validate(Club $club): void
