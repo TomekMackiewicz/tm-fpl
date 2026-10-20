@@ -36,13 +36,14 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         $playerDto = $this->handle(new GetPlayerQuery($id));
 
         return new AdminPlayerDto(
-            $playerDto->id,
-            $playerDto->firstName,
-            $playerDto->lastName,
-            $playerDto->position,
-            $playerDto->priceInTenths,
-            $playerDto->availabilityStatus,
-            $playerDto->chanceOfPlaying,
+            id: $playerDto->id,
+            firstName: $playerDto->firstName,
+            lastName: $playerDto->lastName,
+            position: $playerDto->position,
+            priceInTenths: $playerDto->priceInTenths,
+            availabilityStatus: $playerDto->availabilityStatus,
+            chanceOfPlaying: $playerDto->chanceOfPlaying,
+            clubId: $playerDto->clubId?->toString(),
         );
     }
 

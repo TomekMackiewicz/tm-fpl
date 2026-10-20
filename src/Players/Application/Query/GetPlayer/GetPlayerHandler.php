@@ -36,6 +36,7 @@ final readonly class GetPlayerHandler
             $player->getPrice()->inTenths(),
             $player->getAvailabilityStatus()->type(),
             $player->getAvailabilityStatus()->chance(),
+            $player->getClubId(),
         );
     }
 }

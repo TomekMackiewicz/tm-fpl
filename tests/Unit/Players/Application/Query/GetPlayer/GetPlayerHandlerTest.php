@@ -52,12 +52,13 @@ final class GetPlayerHandlerTest extends TestCase
     {
         // Arrange
         $query = new GetPlayerQuery('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f');
+        $clubId = Uuid::v7();
         $player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
             Position::FORWARD,
             Price::fromFloat(14.5),
             AvailabilityStatus::custom('Injured', 25),
-            Uuid::v7(),
+            $clubId,
         );
 
         // Assert
@@ -80,6 +81,7 @@ final class GetPlayerHandlerTest extends TestCase
                 145,
                 'Injured',
                 25,
+                $clubId,
             ),
             $result,
         );

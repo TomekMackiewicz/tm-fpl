@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Fantasy\Players\Application\Dto;
 
+use Symfony\Component\Uid\Uuid;
+
 final readonly class PlayerDto
 {
     public function __construct(
@@ -14,6 +16,7 @@ final readonly class PlayerDto
         public int $priceInTenths,
         public string $availabilityStatus,
         public int $chanceOfPlaying,
+        public ?Uuid $clubId = null,
     ) {
     }
 }

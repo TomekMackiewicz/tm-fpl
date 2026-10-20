@@ -14,8 +14,8 @@ final class AdminPlayerDto
         public int $priceInTenths = 0,
         public string $availabilityStatus = '',
         public int $chanceOfPlaying = 0,
-        public ?string $clubId = '',
-        public ?string $clubName = '',
+        public ?string $clubId = null,
+        public ?string $clubName = null,
     ) {
     }
 }
