@@ -23,7 +23,8 @@ interface PlayerRepositoryInterface
      *  position: string,
      *  price_in_tenths: int,
      *  availability_status: string,
-     *  chance_of_playing: int
+     *  chance_of_playing: int,
+     *  full_name: ?string
      * }>
      */
     public function getListForAdminPanel(int $page, int $limit): array;

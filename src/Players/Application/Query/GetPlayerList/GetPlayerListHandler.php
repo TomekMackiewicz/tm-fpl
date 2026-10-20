@@ -30,6 +30,7 @@ final readonly class GetPlayerListHandler
             priceInTenths: $row['price_in_tenths'],
             availabilityStatus: $row['availability_status'],
             chanceOfPlaying: $row['chance_of_playing'],
+            clubName: $row['full_name'],
         ), $rows);
 
         return new PaginatedPlayerListDto($players, $total, $query->page, $query->limit);

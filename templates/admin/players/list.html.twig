@@ -21,6 +21,7 @@
                 <th scope="col">Price</th>
                 <th scope="col">Availability</th>
                 <th scope="col">Chance of playing</th>
+                <th scope="col">Club</th>
                 <th scope="col">Actions</th>
             </tr>
         </thead>
@@ -33,6 +34,7 @@
                 <td>{{ (player.priceInTenths / 10)|number_format(1, '.', '') }}</td>
                 <td>{{ player.availabilityStatus }}</td>
                 <td>{{ player.chanceOfPlaying }}%</td>
+                <td>{{ player.clubName }}</td>
                 <td>
                     <div class="dropdown">
                         <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">

@@ -15,6 +15,7 @@ final class AdminPlayerDto
         public string $availabilityStatus = '',
         public int $chanceOfPlaying = 0,
         public ?string $clubId = '',
+        public ?string $clubName = '',
     ) {
     }
 }

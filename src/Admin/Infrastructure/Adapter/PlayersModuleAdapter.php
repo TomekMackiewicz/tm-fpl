@@ -55,13 +55,14 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         ));
 
         $players = array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
-            $player->id,
-            $player->firstName,
-            $player->lastName,
-            $player->position,
-            $player->priceInTenths,
-            $player->availabilityStatus,
-            $player->chanceOfPlaying,
+            id: $player->id,
+            firstName: $player->firstName,
+            lastName: $player->lastName,
+            position: $player->position,
+            priceInTenths: $player->priceInTenths,
+            availabilityStatus: $player->availabilityStatus,
+            chanceOfPlaying: $player->chanceOfPlaying,
+            clubName: $player->clubName,
         ), $paginatedPlayerListDto->players);
 
         return new PaginatedAdminPlayerDto(

@@ -13,7 +13,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Uid\Uuid;
 
 #[AsController]
 final readonly class RegisterPlayerController
@@ -83,7 +82,7 @@ final readonly class RegisterPlayerController
                 statusType: $data['statusType'],
                 chanceOfPlaying: (int) $data['chanceOfPlaying'],
                 displayName: $data['displayName'],
-                clubId: null !== $data['clubId'] ? Uuid::fromString($data['clubId']) : null,
+                clubId: $data['clubId'],
                 expectedReturnGW: (int) $data['expectedReturnGW'],
                 description: (string) $data['description'],
             );

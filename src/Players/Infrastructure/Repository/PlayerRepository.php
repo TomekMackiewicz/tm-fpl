@@ -38,7 +38,8 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
      *  position: string,
      *  price_in_tenths: int,
      *  availability_status: string,
-     *  chance_of_playing: int
+     *  chance_of_playing: int,
+     *  full_name: ?string
      * }>
      */
     public function getListForAdminPanel(int $page, int $limit): array
@@ -48,14 +49,16 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
             'SELECT
-                id,
-                first_name,
-                last_name,
-                position,
-                price_in_tenths,
-                availability_status,
-                chance_of_playing
-            FROM players
+                p.id,
+                p.first_name,
+                p.last_name,
+                p.position,
+                p.price_in_tenths,
+                p.availability_status,
+                p.chance_of_playing,
+                c.full_name
+            FROM players AS p
+            LEFT JOIN clubs AS c ON c.id = p.club_id
             LIMIT :limit OFFSET :offset',
             [
                 'limit' => $limit,
