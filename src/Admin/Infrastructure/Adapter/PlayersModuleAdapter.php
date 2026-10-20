@@ -75,25 +75,27 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
     public function createPlayer(AdminPlayerDto $playerData): void
     {
         $this->commandBus->dispatch(new RegisterPlayerCommand(
-            $playerData->firstName,
-            $playerData->lastName,
-            $playerData->position,
-            $playerData->priceInTenths,
-            $playerData->availabilityStatus,
-            $playerData->chanceOfPlaying,
+            firstName: $playerData->firstName,
+            lastName: $playerData->lastName,
+            positionCode: $playerData->position,
+            initialPrice: $playerData->priceInTenths,
+            statusType: $playerData->availabilityStatus,
+            chanceOfPlaying: $playerData->chanceOfPlaying,
+            clubId: $playerData->clubId,
         ));
     }
 
     public function editPlayer(AdminPlayerDto $playerData): void
     {
         $this->commandBus->dispatch(new EditPlayerCommand(
-            $playerData->id,
-            $playerData->firstName,
-            $playerData->lastName,
-            $playerData->position,
-            $playerData->priceInTenths,
-            $playerData->availabilityStatus,
-            $playerData->chanceOfPlaying,
+            id: $playerData->id,
+            firstName: $playerData->firstName,
+            lastName: $playerData->lastName,
+            position: $playerData->position,
+            priceInTenths: $playerData->priceInTenths,
+            availabilityStatus: $playerData->availabilityStatus,
+            chanceOfPlaying: $playerData->chanceOfPlaying,
+            clubId: $playerData->clubId,
         ));
     }
 

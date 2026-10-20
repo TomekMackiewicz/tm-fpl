@@ -12,6 +12,7 @@ use Fantasy\Players\Domain\ValueObject\PlayerName;
 use Fantasy\Players\Domain\ValueObject\Position;
 use Fantasy\Players\Domain\ValueObject\Price;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class RegisterPlayerHandler
@@ -33,13 +34,14 @@ final readonly class RegisterPlayerHandler
             $command->expectedReturnGW,
             $command->description,
         );
+        $clubId = null !== $command->clubId ? Uuid::fromString($command->clubId) : null;
 
         $player = Player::register(
             $name,
             $position,
             $price,
             $availabilityStatus,
-            $command->clubId,
+            $clubId,
         );
 
         $player->validateRegistration($this->specificationChain);

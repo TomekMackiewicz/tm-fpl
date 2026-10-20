@@ -14,6 +14,7 @@ final readonly class EditPlayerCommand
         public int $priceInTenths,
         public string $availabilityStatus,
         public int $chanceOfPlaying,
+        public ?string $clubId = null,
     ) {
     }
 }

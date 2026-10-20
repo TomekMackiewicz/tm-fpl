@@ -11,7 +11,6 @@ use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Uid\Uuid;
 
 final class RegisterPlayerHandlerTest extends TestCase
 {
@@ -42,7 +41,7 @@ final class RegisterPlayerHandlerTest extends TestCase
             statusType: 'Available',
             chanceOfPlaying: 100,
             displayName: 'Haaland',
-            clubId: Uuid::v7(),
+            clubId: '01a140b3-fdf4-758b-9d46-251f41268a78',
         );
 
         // Assert
@@ -70,7 +69,7 @@ final class RegisterPlayerHandlerTest extends TestCase
             statusType: 'Available',
             chanceOfPlaying: 100,
             displayName: 'Haaland',
-            clubId: Uuid::v7(),
+            clubId: '01a140b3-fdf4-758b-9d46-251f41268a78',
         );
 
         $this->specificationChainMock

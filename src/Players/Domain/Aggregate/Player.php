@@ -54,11 +54,13 @@ class Player
         Position $position,
         Price $price,
         AvailabilityStatus $availabilityStatus,
+        ?Uuid $clubId = null,
     ): void {
         $this->name = $name;
         $this->position = $position;
         $this->price = $price;
         $this->availabilityStatus = $availabilityStatus;
+        $this->clubId = $clubId;
 
         // TODO - event?
     }

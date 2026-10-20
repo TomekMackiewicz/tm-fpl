@@ -40,12 +40,14 @@ final readonly class EditPlayerHandler
             $command->availabilityStatus,
             $command->chanceOfPlaying,
         );
+        $clubId = null !== $command->clubId ? Uuid::fromString($command->clubId) : null;
 
         $player->edit(
             $name,
             $position,
             $price,
             $availabilityStatus,
+            $clubId,
         );
 
         $player->validateUpdate($this->specificationChain);

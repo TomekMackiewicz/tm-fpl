@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\Infrastructure\Form;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Infrastructure\Form\DataTransformer\PlayerPriceTransformer;
+use Fantasy\Fixtures\Domain\Aggregate\Club;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -19,8 +21,19 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 final class PlayerFormType extends AbstractType
 {
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+    ) {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $clubs = $this->em->getRepository(Club::class)->findAll();
+        $clubChoices = [];
+        foreach ($clubs as $club) {
+            $clubChoices[$club->getFullName()] = (string) $club->getId();
+        }
+
         $builder
             ->add('firstName', TextType::class)
             ->add('lastName', TextType::class)
@@ -61,6 +74,12 @@ final class PlayerFormType extends AbstractType
                     '75' => 75,
                     '100' => 100,
                 ],
+            ])
+            ->add('clubId', ChoiceType::class, [
+                'label' => 'Club',
+                'choices' => $clubChoices,
+                'placeholder' => 'Select club...',
+                'required' => false,
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'Save',
