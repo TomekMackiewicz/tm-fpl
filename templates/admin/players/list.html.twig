@@ -20,11 +20,14 @@
     {% set currentPosition = app.request.query.get('position') %}
     {% set currentPriceMin = app.request.query.get('priceMin') %}
     {% set currentPriceMax = app.request.query.get('priceMax') %}
+    {% set currentAvailability = app.request.query.get('availability') %}
     {% set hasActiveFilters = 
         (currentLastName is not empty) 
         or (currentPosition is not empty) 
         or (currentPriceMin is not empty) 
-        or (currentPriceMax is not empty) %}
+        or (currentPriceMax is not empty)
+        or (currentAvailability is not empty)
+    %}
 
         <button class="btn btn-outline-secondary d-flex align-items-center gap-2" 
                 type="button" 
@@ -43,7 +46,7 @@
                     <input type="hidden" name="limit" value="{{ paginated_players_list.limit }}">
                     <input type="hidden" name="page" value="1">
 
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <label for="filterLastName" class="form-label small text-muted font-weight-bold">Last name</label>
                         <input type="text" 
                                id="filterLastName" 
@@ -53,7 +56,7 @@
                                value="{{ currentLastName }}">
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <label for="filterPosition" class="form-label small text-muted font-weight-bold">Position</label>
                         <select id="filterPosition" name="position" class="form-select">
                             <option value="">All positions</option>
@@ -85,6 +88,23 @@
                             min="0"
                             placeholder="Max" 
                             value="{{ currentPriceMax }}">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="filterAvailability" class="form-label small text-muted font-weight-bold">Availability</label>
+                        <select id="filterAvailability" name="availability" class="form-select">
+                            <option value="">All</option>
+                            <option value="AVAILABLE" {{ currentAvailability == 'AVAILABLE' ? 'selected' }}>Available</option>
+                            <option value="DOUBTFUL" {{ currentAvailability == 'DOUBTFUL' ? 'selected' }}>Doubtful</option>
+                            <option value="INJURED" {{ currentAvailability == 'INJURED' ? 'selected' }}>Injured</option>
+                            <option value="SUSPENDED" {{ currentAvailability == 'SUSPENDED' ? 'selected' }}>Suspended</option>
+                            <option value="LEFT_LEAGUE" {{ currentAvailability == 'LEFT_LEAGUE' ? 'selected' }}>Left league</option>
+                            <option value="LOANED_OUT" {{ currentAvailability == 'LOANED_OUT' ? 'selected' }}>Loaned out</option>
+                            <option value="LACK_OF_FITNESS" {{ currentAvailability == 'LACK_OF_FITNESS' ? 'selected' }}>Lack of fitness</option>
+                            <option value="INTERNATIONAL_DUTY" {{ currentAvailability == 'INTERNATIONAL_DUTY' ? 'selected' }}>International duty</option>
+                            <option value="PERSONAL_REASONS" {{ currentAvailability == 'PERSONAL_REASONS' ? 'selected' }}>Personal reasons</option>
+                            <option value="DISCIPLINED" {{ currentAvailability == 'DISCIPLINED' ? 'selected' }}>Disciplined</option>
+                        </select>
                     </div>
 
                     <div class="col-md-2 d-flex gap-2">

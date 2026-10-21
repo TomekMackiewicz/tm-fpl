@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
+use Fantasy\Players\Domain\ValueObject\StatusType;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
@@ -77,6 +78,11 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['priceMax'] = $filters['priceMax'];
             $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
+        if (!empty($filters['availability']) && is_string($filters['availability'])) {
+            $filtersQuery .= ' AND p.availability_status = :availability';
+            $parameters['availability'] = StatusType::tryFromName($filters['availability'])?->value;
+            $types['availability'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
 
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
@@ -127,6 +133,11 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $filtersQuery .= ' AND price_in_tenths <= :priceMax';
             $parameters['priceMax'] = $filters['priceMax'];
             $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        }
+        if (!empty($filters['availability']) && is_string($filters['availability'])) {
+            $filtersQuery .= ' AND availability_status = :availability';
+            $parameters['availability'] = StatusType::tryFromName($filters['availability'])?->value;
+            $types['availability'] = \Doctrine\DBAL\ParameterType::STRING;
         }
 
         $sql = sprintf('SELECT COUNT(id) FROM players WHERE 1 = 1 %s', $filtersQuery);

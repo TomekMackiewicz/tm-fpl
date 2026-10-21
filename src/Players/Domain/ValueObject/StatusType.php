@@ -16,4 +16,15 @@ enum StatusType: string
     case INTERNATIONAL_DUTY = 'International duty';
     case PERSONAL_REASONS = 'Personal reasons';
     case DISCIPLINED = 'Disciplined';
+
+    public static function tryFromName(string $name): ?self
+    {
+        foreach (self::cases() as $case) {
+            if ($case->name === $name) {
+                return $case;
+            }
+        }
+
+        return null;
+    }
 }

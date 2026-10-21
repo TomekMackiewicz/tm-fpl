@@ -51,6 +51,7 @@ final class PlayersController extends AbstractController
         $filters['priceMax'] = null !== $request->query->get('priceMax') && '' !== $request->query->get('priceMax')
             ? (int) round((float) $request->query->get('priceMax') * 10)
             : null;
+        $filters['availability'] = $request->query->getString('availability');
 
         $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit, $filters));
 
