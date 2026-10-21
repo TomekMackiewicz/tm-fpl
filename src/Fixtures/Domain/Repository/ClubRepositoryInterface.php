@@ -16,6 +16,11 @@ interface ClubRepositoryInterface
     public function get(Uuid $id): ?Club;
 
     /**
+     * @return array<Club>
+     */
+    public function getAll(): array;
+
+    /**
      * @return array<int, array{
      *  id: string,
      *  full_name: string,

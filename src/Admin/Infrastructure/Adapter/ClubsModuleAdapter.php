@@ -15,6 +15,7 @@ use Fantasy\Fixtures\Application\Dto\ClubListItemDto;
 use Fantasy\Fixtures\Application\Dto\PaginatedClubListDto;
 use Fantasy\Fixtures\Application\Query\GetClub\GetClubQuery;
 use Fantasy\Fixtures\Application\Query\GetClubList\GetClubListQuery;
+use Fantasy\Fixtures\Application\Query\GetClubs\GetClubsQuery;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Uid\Uuid;
@@ -62,6 +63,21 @@ final class ClubsModuleAdapter implements AdminClubProviderInterface
             $paginatedClubListDto->currentPage,
             $paginatedClubListDto->limit,
         );
+    }
+
+    /**
+     * @return array<AdminClubDto>
+     */
+    public function getAllClubs(): array
+    {
+        /** @var array<ClubListItemDto> $clubs */
+        $clubs = $this->handle(new GetClubsQuery());
+
+        return array_map(fn (ClubListItemDto $club): AdminClubDto => new AdminClubDto(
+            $club->id,
+            $club->fullName,
+            $club->shortName,
+        ), $clubs);
     }
 
     public function createClub(AdminClubDto $clubData): void

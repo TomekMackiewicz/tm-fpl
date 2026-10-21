@@ -13,6 +13,11 @@ interface AdminClubProviderInterface
 
     public function getListForAdminPanel(int $page, int $limit): PaginatedAdminClubDto;
 
+    /**
+     * @return array<AdminClubDto>
+     */
+    public function getAllClubs(): array;
+
     public function createClub(AdminClubDto $clubData): void;
 
     public function editClub(AdminClubDto $clubData): void;

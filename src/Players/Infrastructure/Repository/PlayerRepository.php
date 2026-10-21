@@ -83,6 +83,11 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['availability'] = StatusType::tryFromName($filters['availability'])?->value;
             $types['availability'] = \Doctrine\DBAL\ParameterType::STRING;
         }
+        if (!empty($filters['clubId'])) {
+            $filtersQuery .= ' AND c.id = :clubId';
+            $parameters['clubId'] = $filters['clubId'];
+            $types['position'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        }
 
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
@@ -115,32 +120,38 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
         $types = [];
 
         if (!empty($filters['lastName'])) {
-            $filtersQuery .= ' AND last_name LIKE :lastName';
+            $filtersQuery .= ' AND p.last_name LIKE :lastName';
             $parameters['lastName'] = '%'.$filters['lastName'].'%';
             $types['lastName'] = \Doctrine\DBAL\ParameterType::STRING;
         }
         if (!empty($filters['position'])) {
-            $filtersQuery .= ' AND position = :position';
+            $filtersQuery .= ' AND p.position = :position';
             $parameters['position'] = $filters['position'];
             $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
         }
         if (null !== $filters['priceMin']) {
-            $filtersQuery .= ' AND price_in_tenths >= :priceMin';
+            $filtersQuery .= ' AND p.price_in_tenths >= :priceMin';
             $parameters['priceMin'] = $filters['priceMin'];
             $types['priceMin'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
         if (null !== $filters['priceMax']) {
-            $filtersQuery .= ' AND price_in_tenths <= :priceMax';
+            $filtersQuery .= ' AND p.price_in_tenths <= :priceMax';
             $parameters['priceMax'] = $filters['priceMax'];
             $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
         if (!empty($filters['availability']) && is_string($filters['availability'])) {
-            $filtersQuery .= ' AND availability_status = :availability';
+            $filtersQuery .= ' AND p.availability_status = :availability';
             $parameters['availability'] = StatusType::tryFromName($filters['availability'])?->value;
             $types['availability'] = \Doctrine\DBAL\ParameterType::STRING;
         }
 
-        $sql = sprintf('SELECT COUNT(id) FROM players WHERE 1 = 1 %s', $filtersQuery);
+        $sql = sprintf('
+            SELECT COUNT(p.id)
+            FROM players p
+            LEFT JOIN clubs AS c ON c.id = p.club_id
+            WHERE 1 = 1 %s',
+            $filtersQuery
+        );
 
         // @phpstan-ignore-next-line
         return (int) $this->entityManager->getConnection()->fetchOne($sql, $parameters, $types);

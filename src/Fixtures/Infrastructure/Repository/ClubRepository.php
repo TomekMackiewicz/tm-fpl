@@ -4,17 +4,24 @@ declare(strict_types=1);
 
 namespace Fantasy\Fixtures\Infrastructure\Repository;
 
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Fantasy\Fixtures\Domain\Aggregate\Club;
 use Fantasy\Fixtures\Domain\Exception\ClubNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use Symfony\Component\Uid\Uuid;
 
-final readonly class ClubRepository implements ClubRepositoryInterface
+/**
+ * @extends ServiceEntityRepository<Club>
+ */
+final class ClubRepository extends ServiceEntityRepository implements ClubRepositoryInterface
 {
     public function __construct(
-        private EntityManagerInterface $entityManager,
+        private readonly EntityManagerInterface $entityManager,
+        ManagerRegistry $registry,
     ) {
+        parent::__construct($registry, Club::class);
     }
 
     public function get(Uuid $id): Club
@@ -26,6 +33,14 @@ final readonly class ClubRepository implements ClubRepositoryInterface
         }
 
         return $club;
+    }
+
+    /**
+     * @return array<Club>
+     */
+    public function getAll(): array
+    {
+        return $this->findAll();
     }
 
     /**

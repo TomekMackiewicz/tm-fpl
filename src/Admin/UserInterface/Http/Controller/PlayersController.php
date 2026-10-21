@@ -7,6 +7,7 @@ namespace Fantasy\Admin\UserInterface\Http\Controller;
 use Fantasy\Admin\Application\Command\CreatePlayer\CreatePlayerCommand;
 use Fantasy\Admin\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Admin\Application\Command\EditPlayer\EditPlayerCommand;
+use Fantasy\Admin\Application\Query\GetAllClubs\GetAllClubsQuery;
 use Fantasy\Admin\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Admin\Application\Query\GetPlayers\GetPlayersQuery;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
@@ -52,11 +53,15 @@ final class PlayersController extends AbstractController
             ? (int) round((float) $request->query->get('priceMax') * 10)
             : null;
         $filters['availability'] = $request->query->getString('availability');
+        $filters['clubId'] = $request->query->getString('clubId');
 
         $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit, $filters));
 
+        $clubs = $this->handle(new GetAllClubsQuery());
+
         return $this->render('admin/players/list.html.twig', [
             'paginated_players_list' => $paginatedPlayersList,
+            'clubs' => $clubs,
             'allowed_limits' => self::ALLOWED_LIMITS,
         ]);
     }
