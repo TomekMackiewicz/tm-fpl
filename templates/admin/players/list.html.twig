@@ -15,18 +15,22 @@
 
     {# FILTERS #}
     <div class="mb-4">
+
+    {% set currentLastName = app.request.query.get('lastName') %}
+    {% set currentPosition = app.request.query.get('position') %}
+    {% set hasActiveFilters = (currentLastName is not empty) or (currentPosition is not empty) %}
+
         <button class="btn btn-outline-secondary d-flex align-items-center gap-2" 
                 type="button" 
                 data-bs-toggle="collapse" 
                 data-bs-target="#filtersCollapse" 
-                aria-expanded="{{ app.request.query.has('lastName') ? 'true' : 'false' }}" 
+                aria-expanded="{{ hasActiveFilters ? 'true' : 'false' }}" 
                 aria-controls="filtersCollapse">
             <i class="bi bi-funnel"></i> 
-            {{ app.request.query.has('lastName') and app.request.query.get('lastName') != '' ? 'Filters (Active)' : 'Filters' }}
-            {# {{ app.request.query.has('position') and app.request.query.get('position') != '' ? 'Filters (Active)' : 'Filters' }} #}
+            {{ hasActiveFilters ? 'Filters (Active)' : 'Filters' }}
         </button>
 
-        <div class="collapse {{ app.request.query.get('lastName') ? 'show' : '' }} mt-3" id="filtersCollapse">
+        <div class="collapse {{ hasActiveFilters ? 'show' : '' }} mt-3" id="filtersCollapse">
             <div class="card card-body bg-light">
                 <form method="get" action="{{ path('fpl_admin_players_list') }}" class="row g-3 align-items-end">
                     
@@ -38,17 +42,28 @@
                         <input type="text" 
                                id="filterLastName" 
                                name="lastName" 
-                               class="form-select form-control" 
+                               class="form-control" 
                                placeholder="Search by last name..." 
-                               value="{{ app.request.query.get('lastName') }}">
+                               value="{{ currentLastName }}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="filterPosition" class="form-label small text-muted font-weight-bold">Position</label>
+                        <select id="filterPosition" name="position" class="form-select">
+                            <option value="">All positions</option>
+                            <option value="GK" {{ currentPosition == 'GK' ? 'selected' }}>Goalkeeper</option>
+                            <option value="DEF" {{ currentPosition == 'DEF' ? 'selected' }}>Defender</option>
+                            <option value="MID" {{ currentPosition == 'MID' ? 'selected' }}>Midfielder</option>
+                            <option value="FWD" {{ currentPosition == 'FWD' ? 'selected' }}>Forward</option>
+                        </select>
                     </div>
 
                     <div class="col-md-4 d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-primary w-100">
                             <i class="bi bi-search me-1"></i> Filter
                         </button>
                         
-                        {% if app.request.query.get('lastName') %}
+                        {% if hasActiveFilters %}
                             <a href="{{ path('fpl_admin_players_list', { limit: paginated_players_list.limit }) }}" class="btn btn-outline-danger">
                                 Clear
                             </a>
@@ -57,39 +72,6 @@
                 </form>
             </div>
         </div>
-
-        {# <div class="collapse {{ app.request.query.get('position') ? 'show' : '' }} mt-3" id="filtersCollapse">
-            <div class="card card-body bg-light">
-                <form method="get" action="{{ path('fpl_admin_players_list') }}" class="row g-3 align-items-end">
-                    
-                    <input type="hidden" name="limit" value="{{ paginated_players_list.limit }}">
-                    <input type="hidden" name="page" value="1">
-
-                    <div class="col-md-4">
-                        <label for="filterPosition" class="form-label small text-muted font-weight-bold">Position</label>
-                        <input type="text" 
-                               id="filterPosition" 
-                               name="position" 
-                               class="form-select form-control" 
-                               placeholder="Search by position..." 
-                               value="{{ app.request.query.get('Position') }}">
-                    </div>
-
-                    <div class="col-md-4 d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-search me-1"></i> Filter
-                        </button>
-                        
-                        {% if app.request.query.get('Position') %}
-                            <a href="{{ path('fpl_admin_players_list', { limit: paginated_players_list.limit }) }}" class="btn btn-outline-danger">
-                                Clear
-                            </a>
-                        {% endif %}
-                    </div>
-                </form>
-            </div>
-        </div> #}
-
     </div>
 
     {# TABLE #}

@@ -62,6 +62,11 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['lastName'] = '%'.$filters['lastName'].'%';
             $types['lastName'] = \Doctrine\DBAL\ParameterType::STRING;
         }
+        if (!empty($filters['position'])) {
+            $filtersQuery .= ' AND p.position = :position';
+            $parameters['position'] = $filters['position'];
+            $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
 
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
@@ -91,16 +96,23 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     {
         $parameters = [];
         $filtersQuery = '';
+        $types = [];
 
         if (!empty($filters['lastName'])) {
-            $filtersQuery .= ' AND p.last_name LIKE :lastName';
+            $filtersQuery .= ' AND last_name LIKE :lastName';
             $parameters['lastName'] = '%'.$filters['lastName'].'%';
+            $types['lastName'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
+        if (!empty($filters['position'])) {
+            $filtersQuery .= ' AND position = :position';
+            $parameters['position'] = $filters['position'];
+            $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
         }
 
         $sql = sprintf('SELECT COUNT(id) FROM players WHERE 1 = 1 %s', $filtersQuery);
 
         // @phpstan-ignore-next-line
-        return (int) $this->entityManager->getConnection()->fetchOne($sql, $parameters);
+        return (int) $this->entityManager->getConnection()->fetchOne($sql, $parameters, $types);
     }
 
     public function save(Player $player): void

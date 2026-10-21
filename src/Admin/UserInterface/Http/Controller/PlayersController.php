@@ -44,7 +44,7 @@ final class PlayersController extends AbstractController
         }
         $filters = [];
         $filters['lastName'] = $request->query->get('lastName');
-        // $filters['position'] = $request->query->get('position');
+        $filters['position'] = $request->query->get('position');
 
         $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit, $filters));
 
