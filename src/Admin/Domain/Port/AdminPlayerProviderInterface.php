@@ -11,7 +11,10 @@ interface AdminPlayerProviderInterface
 {
     public function getPlayerForAdminPanel(string $id): AdminPlayerDto;
 
-    public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto;
+    /**
+     * @param array<string|null> $filters
+     */
+    public function getListForAdminPanel(int $page, int $limit, array $filters): PaginatedAdminPlayerDto;
 
     public function createPlayer(AdminPlayerDto $playerData): void;
 

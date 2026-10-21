@@ -26,7 +26,7 @@ final class GetPlayersHandlerTest extends TestCase
     public function testItGetsPlayer(): void
     {
         // Arrange
-        $query = new GetPlayersQuery(1, 10);
+        $query = new GetPlayersQuery(1, 10, []);
 
         // Assert
         $this->playerAdapterMock

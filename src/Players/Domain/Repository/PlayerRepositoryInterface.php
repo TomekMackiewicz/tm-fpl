@@ -16,6 +16,8 @@ interface PlayerRepositoryInterface
     public function get(Uuid $id): ?Player;
 
     /**
+     * @param array<string|null> $filters
+     *
      * @return array<int, array{
      *  id: string,
      *  first_name: string,
@@ -27,9 +29,12 @@ interface PlayerRepositoryInterface
      *  full_name: ?string
      * }>
      */
-    public function getListForAdminPanel(int $page, int $limit): array;
+    public function getListForAdminPanel(int $page, int $limit, array $filters): array;
 
-    public function countForAdminPanel(): int;
+    /**
+     * @param array<string|null> $filters
+     */
+    public function countForAdminPanel(array $filters): int;
 
     public function save(Player $player): void;
 

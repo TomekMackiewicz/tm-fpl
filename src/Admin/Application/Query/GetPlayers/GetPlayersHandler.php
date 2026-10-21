@@ -18,6 +18,6 @@ final readonly class GetPlayersHandler
 
     public function __invoke(GetPlayersQuery $query): PaginatedAdminPlayerDto
     {
-        return $this->playerProvider->getListForAdminPanel($query->page, $query->limit);
+        return $this->playerProvider->getListForAdminPanel($query->page, $query->limit, $query->filters);
     }
 }

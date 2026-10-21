@@ -31,6 +31,8 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     }
 
     /**
+     * @param array<string|null> $filters
+     *
      * @return array<int, array{
      *  id: string,
      *  first_name: string,
@@ -42,13 +44,28 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
      *  full_name: ?string
      * }>
      */
-    public function getListForAdminPanel(int $page, int $limit): array
+    public function getListForAdminPanel(int $page, int $limit, array $filters): array
     {
         $offset = ($page - 1) * $limit;
+        $parameters = [
+            'limit' => $limit,
+            'offset' => $offset,
+        ];
+        $types = [
+            'limit' => \Doctrine\DBAL\ParameterType::INTEGER,
+            'offset' => \Doctrine\DBAL\ParameterType::INTEGER,
+        ];
+
+        $filtersQuery = '';
+        if (!empty($filters['lastName'])) {
+            $filtersQuery .= ' AND p.last_name LIKE :lastName';
+            $parameters['lastName'] = '%'.$filters['lastName'].'%';
+            $types['lastName'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
 
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
-            'SELECT
+            sprintf('SELECT
                 p.id,
                 p.first_name,
                 p.last_name,
@@ -59,25 +76,31 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
                 c.full_name
             FROM players AS p
             LEFT JOIN clubs AS c ON c.id = p.club_id
-            LIMIT :limit OFFSET :offset',
-            [
-                'limit' => $limit,
-                'offset' => $offset,
-            ],
-            [
-                'limit' => \Doctrine\DBAL\ParameterType::INTEGER,
-                'offset' => \Doctrine\DBAL\ParameterType::INTEGER,
-            ]
+            WHERE 1 = 1
+            %s
+            LIMIT :limit OFFSET :offset', $filtersQuery),
+            $parameters,
+            $types,
         );
     }
 
-    public function countForAdminPanel(): int
+    /**
+     * @param array<string|null> $filters
+     */
+    public function countForAdminPanel(array $filters): int
     {
-        $sql = 'SELECT COUNT(id) FROM players';
-        $stmt = $this->entityManager->getConnection()->prepare($sql);
+        $parameters = [];
+        $filtersQuery = '';
+
+        if (!empty($filters['lastName'])) {
+            $filtersQuery .= ' AND p.last_name LIKE :lastName';
+            $parameters['lastName'] = '%'.$filters['lastName'].'%';
+        }
+
+        $sql = sprintf('SELECT COUNT(id) FROM players WHERE 1 = 1 %s', $filtersQuery);
 
         // @phpstan-ignore-next-line
-        return (int) $stmt->executeQuery()->fetchOne();
+        return (int) $this->entityManager->getConnection()->fetchOne($sql, $parameters);
     }
 
     public function save(Player $player): void

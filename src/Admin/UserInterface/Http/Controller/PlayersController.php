@@ -42,8 +42,11 @@ final class PlayersController extends AbstractController
         if (!in_array($limit, self::ALLOWED_LIMITS, true)) {
             $limit = 10;
         }
+        $filters = [];
+        $filters['lastName'] = $request->query->get('lastName');
+        // $filters['position'] = $request->query->get('position');
 
-        $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit));
+        $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit, $filters));
 
         return $this->render('admin/players/list.html.twig', [
             'paginated_players_list' => $paginatedPlayersList,

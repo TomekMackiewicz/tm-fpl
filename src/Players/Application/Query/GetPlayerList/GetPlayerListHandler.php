@@ -19,8 +19,8 @@ final readonly class GetPlayerListHandler
 
     public function __invoke(GetPlayerListQuery $query): PaginatedPlayerListDto
     {
-        $rows = $this->repository->getListForAdminPanel($query->page, $query->limit);
-        $total = $this->repository->countForAdminPanel();
+        $rows = $this->repository->getListForAdminPanel($query->page, $query->limit, $query->filters);
+        $total = $this->repository->countForAdminPanel($query->filters);
 
         $players = array_map(fn (array $row): PlayerListItemDto => new PlayerListItemDto(
             id: $row['id'],

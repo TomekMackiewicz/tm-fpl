@@ -47,12 +47,16 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         );
     }
 
-    public function getListForAdminPanel(int $page, int $limit): PaginatedAdminPlayerDto
+    /**
+     * @param array<string|null> $filters
+     */
+    public function getListForAdminPanel(int $page, int $limit, array $filters): PaginatedAdminPlayerDto
     {
         /** @var PaginatedPlayerListDto $paginatedPlayerListDto */
         $paginatedPlayerListDto = $this->handle(new GetPlayerListQuery(
             page: max(1, $page),
             limit: $limit,
+            filters: $filters,
         ));
 
         $players = array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
