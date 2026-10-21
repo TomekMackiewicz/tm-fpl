@@ -31,7 +31,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     }
 
     /**
-     * @param array<string|null> $filters
+     * @param array<string, int|string|null> $filters
      *
      * @return array<int, array{
      *  id: string,
@@ -67,6 +67,16 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['position'] = $filters['position'];
             $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
         }
+        if (null !== $filters['priceMin']) {
+            $filtersQuery .= ' AND p.price_in_tenths >= :priceMin';
+            $parameters['priceMin'] = $filters['priceMin'];
+            $types['priceMin'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        }
+        if (null !== $filters['priceMax']) {
+            $filtersQuery .= ' AND p.price_in_tenths <= :priceMax';
+            $parameters['priceMax'] = $filters['priceMax'];
+            $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        }
 
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
@@ -90,7 +100,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
     }
 
     /**
-     * @param array<string|null> $filters
+     * @param array<string, int|string|null> $filters
      */
     public function countForAdminPanel(array $filters): int
     {
@@ -107,6 +117,16 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $filtersQuery .= ' AND position = :position';
             $parameters['position'] = $filters['position'];
             $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
+        if (null !== $filters['priceMin']) {
+            $filtersQuery .= ' AND price_in_tenths >= :priceMin';
+            $parameters['priceMin'] = $filters['priceMin'];
+            $types['priceMin'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        }
+        if (null !== $filters['priceMax']) {
+            $filtersQuery .= ' AND price_in_tenths <= :priceMax';
+            $parameters['priceMax'] = $filters['priceMax'];
+            $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
 
         $sql = sprintf('SELECT COUNT(id) FROM players WHERE 1 = 1 %s', $filtersQuery);

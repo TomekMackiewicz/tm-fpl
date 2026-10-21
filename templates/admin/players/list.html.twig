@@ -18,7 +18,13 @@
 
     {% set currentLastName = app.request.query.get('lastName') %}
     {% set currentPosition = app.request.query.get('position') %}
-    {% set hasActiveFilters = (currentLastName is not empty) or (currentPosition is not empty) %}
+    {% set currentPriceMin = app.request.query.get('priceMin') %}
+    {% set currentPriceMax = app.request.query.get('priceMax') %}
+    {% set hasActiveFilters = 
+        (currentLastName is not empty) 
+        or (currentPosition is not empty) 
+        or (currentPriceMin is not empty) 
+        or (currentPriceMax is not empty) %}
 
         <button class="btn btn-outline-secondary d-flex align-items-center gap-2" 
                 type="button" 
@@ -37,7 +43,7 @@
                     <input type="hidden" name="limit" value="{{ paginated_players_list.limit }}">
                     <input type="hidden" name="page" value="1">
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="filterLastName" class="form-label small text-muted font-weight-bold">Last name</label>
                         <input type="text" 
                                id="filterLastName" 
@@ -47,7 +53,7 @@
                                value="{{ currentLastName }}">
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label for="filterPosition" class="form-label small text-muted font-weight-bold">Position</label>
                         <select id="filterPosition" name="position" class="form-select">
                             <option value="">All positions</option>
@@ -58,7 +64,30 @@
                         </select>
                     </div>
 
-                    <div class="col-md-4 d-flex gap-2">
+                    <div class="col-md-2">
+                    <label for="filterPriceMin" class="form-label small text-muted font-weight-bold">Price min</label>
+                    <input type="number" 
+                           id="filterPriceMin" 
+                           name="priceMin" 
+                           class="form-control" 
+                           step="0.1" 
+                           min="0"
+                           placeholder="Min" 
+                           value="{{ currentPriceMin }}">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="filterPriceMax" class="form-label small text-muted font-weight-bold">Price max</label>
+                        <input type="number" 
+                            id="filterPriceMax" 
+                            name="priceMax" 
+                            class="form-control" 
+                            step="0.1" 
+                            min="0"
+                            placeholder="Max" 
+                            value="{{ currentPriceMax }}">
+                    </div>
+
+                    <div class="col-md-2 d-flex gap-2">
                         <button type="submit" class="btn btn-primary w-100">
                             <i class="bi bi-search me-1"></i> Filter
                         </button>

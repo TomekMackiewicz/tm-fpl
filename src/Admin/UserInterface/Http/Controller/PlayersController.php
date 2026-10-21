@@ -45,6 +45,12 @@ final class PlayersController extends AbstractController
         $filters = [];
         $filters['lastName'] = $request->query->get('lastName');
         $filters['position'] = $request->query->get('position');
+        $filters['priceMin'] = null !== $request->query->get('priceMin') && '' !== $request->query->get('priceMin')
+            ? (int) round((float) $request->query->get('priceMin') * 10)
+            : null;
+        $filters['priceMax'] = null !== $request->query->get('priceMax') && '' !== $request->query->get('priceMax')
+            ? (int) round((float) $request->query->get('priceMax') * 10)
+            : null;
 
         $paginatedPlayersList = $this->handle(new GetPlayersQuery($page, $limit, $filters));
 

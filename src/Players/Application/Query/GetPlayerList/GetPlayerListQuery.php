@@ -7,7 +7,7 @@ namespace Fantasy\Players\Application\Query\GetPlayerList;
 final readonly class GetPlayerListQuery
 {
     /**
-     * @param array<string|null> $filters
+     * @param array<string, int|string|null> $filters
      */
     public function __construct(
         public int $page = 1,

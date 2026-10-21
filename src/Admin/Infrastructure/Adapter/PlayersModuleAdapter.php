@@ -48,7 +48,7 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
     }
 
     /**
-     * @param array<string|null> $filters
+     * @param array<string, int|string|null> $filters
      */
     public function getListForAdminPanel(int $page, int $limit, array $filters): PaginatedAdminPlayerDto
     {
