@@ -23,7 +23,7 @@ security:
                 login_path: fpl_security_login
                 check_path: fpl_security_login
                 enable_csrf: true
-                default_target_path: fpl_admin_players_list
+                default_target_path: fpl_admin_dashboard
             logout:
                 path: fpl_security_logout
                 # where to redirect after logout

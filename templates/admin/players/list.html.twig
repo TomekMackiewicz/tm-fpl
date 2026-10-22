@@ -264,7 +264,8 @@
             <select id="limitSelect" class="form-select form-select-sm" style="width: auto;" 
                     onchange="location = this.value;">
                 {% for limit_option in allowed_limits %}
-                    <option value="{{ path('fpl_admin_players_list', { page: 1, limit: limit_option, lastName: app.request.query.get('lastName') }) }}" 
+                    {% set limit_url_params = app.request.query.all|merge({ page: 1, limit: limit_option }) %}
+                    <option value="{{ path('fpl_admin_players_list', limit_url_params) }}" 
                             {{ paginated_players_list.limit == limit_option ? 'selected' }}>
                         {{ limit_option }}
                     </option>
@@ -280,15 +281,18 @@
                 <nav>
                     <ul class="pagination mb-0">
                         <li class="page-item {{ paginated_players_list.currentPage == 1 ? 'disabled' }}">
-                            <a class="page-link" href="{{ path('fpl_admin_players_list', { page: paginated_players_list.currentPage - 1, limit: paginated_players_list.limit }) }}">Previous</a>
+                            {% set prev_params = app.request.query.all|merge({ page: paginated_players_list.currentPage - 1, limit: paginated_players_list.limit }) %}
+                            <a class="page-link" href="{{ path('fpl_admin_players_list', prev_params) }}">Previous</a>
                         </li>
                         {% for i in 1..paginated_players_list.totalPages %}
                             <li class="page-item {{ paginated_players_list.currentPage == i ? 'active' }}">
-                                <a class="page-link" href="{{ path('fpl_admin_players_list', { page: i, limit: paginated_players_list.limit }) }}">{{ i }}</a>
+                                {% set page_params = app.request.query.all|merge({ page: i, limit: paginated_players_list.limit }) %}
+                                <a class="page-link" href="{{ path('fpl_admin_players_list', page_params) }}">{{ i }}</a>
                             </li>
                         {% endfor %}
                         <li class="page-item {{ paginated_players_list.currentPage == paginated_players_list.totalPages ? 'disabled' }}">
-                            <a class="page-link" href="{{ path('fpl_admin_players_list', { page: paginated_players_list.currentPage + 1, limit: paginated_players_list.limit }) }}">Next</a>
+                            {% set next_params = app.request.query.all|merge({ page: paginated_players_list.currentPage + 1, limit: paginated_players_list.limit }) %}
+                            <a class="page-link" href="{{ path('fpl_admin_players_list', next_params) }}">Next</a>
                         </li>
                     </ul>
                 </nav>

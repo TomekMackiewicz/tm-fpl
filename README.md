@@ -19,9 +19,10 @@ PlayerPriceTransformer
 Player - expected return GW
 Filtrowanie listy piłkarzy
 
-CLUB:
+CLUB - testy:
 Testy wszystkiego co związane z Club w Fixtures i Admin
 
+Przekazać filtry do paginacji
 
 # TODO LATER
 
