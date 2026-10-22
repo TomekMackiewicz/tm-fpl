@@ -7,22 +7,22 @@ PLAYERS:
 
 testy:
 agregat Player
-src/Players/Application/Query/GetPlayerList/GetPlayerListHandler.php
+
 src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
-src/Security/Domain/Aggregate/User.php
 src/Security/EmailVerifier.php
 ChangePlayerClubHandler
 DeletePlayerHandler
 CreatePlayerHandler
 PlayerPriceTransformer
 
-Player - expected return GW
-Filtrowanie listy piłkarzy
-
 CLUB - testy:
 Testy wszystkiego co związane z Club w Fixtures i Admin
 
-Przekazać filtry do paginacji
+Player - expected return GW
+
+API - club i player get
+
+Refactor filtrów - repo i controller
 
 # TODO LATER
 
