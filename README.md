@@ -11,9 +11,6 @@ agregat Player
 src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
 src/Security/EmailVerifier.php
 
-DeletePlayerHandler
-CreatePlayerHandler
-
 CLUB - testy:
 Testy wszystkiego co związane z Club w Fixtures i Admin
 
