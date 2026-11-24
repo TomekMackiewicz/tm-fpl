@@ -1,4 +1,6 @@
 
+Tompo79
+
 # TODO
 
 Deptrac - players UI > Domain (exceptiony domenowe)
@@ -7,12 +9,15 @@ PLAYERS:
 
 testy:
 agregat Player
-
-src/Admin/Infrastructure/Adapter/PlayersModuleAdapter.php
 src/Security/EmailVerifier.php
 
 CLUB - testy:
-Testy wszystkiego co związane z Club w Fixtures i Admin
+
+Fixtures/Application/Query ...
+ClubsModuleAdapter -> FixturesModuleAdapter -- zmienić nazwę! + testy
+Aggregate/Club
+
+---
 
 Player - expected return GW
 

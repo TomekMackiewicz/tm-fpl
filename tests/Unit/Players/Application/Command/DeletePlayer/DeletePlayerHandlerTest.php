@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fantasy\Tests\Unit\Players\Application\Command\Deletelayer;
+namespace Fantasy\Tests\Unit\Players\Application\Command\DeletePlayer;
 
 use Fantasy\Players\Application\Command\DeletePlayer\DeletePlayerCommand;
 use Fantasy\Players\Application\Command\DeletePlayer\DeletePlayerHandler;
