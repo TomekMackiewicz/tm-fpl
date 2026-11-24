@@ -6,19 +6,19 @@ namespace Fantasy\Tests\Unit\Admin\Application\Command\DeleteClub;
 
 use Fantasy\Admin\Application\Command\DeleteClub\DeleteClubCommand;
 use Fantasy\Admin\Application\Command\DeleteClub\DeleteClubHandler;
-use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class DeleteClubHandlerTest extends TestCase
 {
-    private AdminClubProviderInterface&MockObject $clubAdapterMock;
+    private AdminFixtureProviderInterface&MockObject $clubAdapterMock;
     private DeleteClubHandler $handler;
 
     #[\Override]
     protected function setUp(): void
     {
-        $this->clubAdapterMock = $this->createMock(AdminClubProviderInterface::class);
+        $this->clubAdapterMock = $this->createMock(AdminFixtureProviderInterface::class);
         $this->handler = new DeleteClubHandler($this->clubAdapterMock);
     }
 

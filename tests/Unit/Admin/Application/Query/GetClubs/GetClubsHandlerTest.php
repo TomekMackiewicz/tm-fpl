@@ -7,19 +7,19 @@ namespace Fantasy\Tests\Unit\Admin\Application\Query\GetClubs;
 use Fantasy\Admin\Application\Query\GetClubs\GetClubsHandler;
 use Fantasy\Admin\Application\Query\GetClubs\GetClubsQuery;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminClubDto;
-use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class GetClubsHandlerTest extends TestCase
 {
-    private AdminClubProviderInterface&MockObject $clubAdapterMock;
+    private AdminFixtureProviderInterface&MockObject $clubAdapterMock;
     private GetClubsHandler $handler;
 
     #[\Override]
     protected function setUp(): void
     {
-        $this->clubAdapterMock = $this->createMock(AdminClubProviderInterface::class);
+        $this->clubAdapterMock = $this->createMock(AdminFixtureProviderInterface::class);
         $this->handler = new GetClubsHandler($this->clubAdapterMock);
     }
 

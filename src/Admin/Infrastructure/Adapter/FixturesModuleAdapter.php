@@ -6,7 +6,7 @@ namespace Fantasy\Admin\Infrastructure\Adapter;
 
 use Fantasy\Admin\Domain\Dto\AdminClubDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminClubDto;
-use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Fantasy\Fixtures\Application\Command\DeleteClub\DeleteClubCommand;
 use Fantasy\Fixtures\Application\Command\EditClub\EditClubCommand;
 use Fantasy\Fixtures\Application\Command\RegisterClub\RegisterClubCommand;
@@ -20,7 +20,7 @@ use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Uid\Uuid;
 
-final class ClubsModuleAdapter implements AdminClubProviderInterface
+final class FixturesModuleAdapter implements AdminFixtureProviderInterface
 {
     use HandleTrait;
 

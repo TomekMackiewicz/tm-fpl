@@ -7,7 +7,7 @@ namespace Fantasy\Admin\Domain\Port;
 use Fantasy\Admin\Domain\Dto\AdminClubDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminClubDto;
 
-interface AdminClubProviderInterface
+interface AdminFixtureProviderInterface
 {
     public function getClubForAdminPanel(string $id): AdminClubDto;
 

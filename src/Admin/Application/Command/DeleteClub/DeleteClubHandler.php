@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\Application\Command\DeleteClub;
 
-use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
 final readonly class DeleteClubHandler
 {
     public function __construct(
-        private AdminClubProviderInterface $clubAdapter,
+        private AdminFixtureProviderInterface $clubAdapter,
     ) {
     }
 

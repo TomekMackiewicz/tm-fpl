@@ -11,11 +11,6 @@ testy:
 agregat Player
 src/Security/EmailVerifier.php
 
-CLUB - testy:
-
-ClubsModuleAdapter -> FixturesModuleAdapter -- zmienić nazwę! + testy
-Aggregate/Club
-
 ---
 
 Player - expected return GW

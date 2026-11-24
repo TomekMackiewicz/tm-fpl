@@ -7,19 +7,19 @@ namespace Fantasy\Tests\Unit\Admin\Application\Command\EditClub;
 use Fantasy\Admin\Application\Command\EditClub\EditClubCommand;
 use Fantasy\Admin\Application\Command\EditClub\EditClubHandler;
 use Fantasy\Admin\Domain\Dto\AdminClubDto;
-use Fantasy\Admin\Domain\Port\AdminClubProviderInterface;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class EditClubHandlerTest extends TestCase
 {
-    private AdminClubProviderInterface&MockObject $clubAdapterMock;
+    private AdminFixtureProviderInterface&MockObject $clubAdapterMock;
     private EditClubHandler $handler;
 
     #[\Override]
     protected function setUp(): void
     {
-        $this->clubAdapterMock = $this->createMock(AdminClubProviderInterface::class);
+        $this->clubAdapterMock = $this->createMock(AdminFixtureProviderInterface::class);
         $this->handler = new EditClubHandler($this->clubAdapterMock);
     }
 
