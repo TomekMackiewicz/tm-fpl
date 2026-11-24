@@ -13,7 +13,6 @@ src/Security/EmailVerifier.php
 
 CLUB - testy:
 
-Fixtures/Application/Query ...
 ClubsModuleAdapter -> FixturesModuleAdapter -- zmienić nazwę! + testy
 Aggregate/Club
 
