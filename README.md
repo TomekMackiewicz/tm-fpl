@@ -18,6 +18,7 @@ Player - expected return GW
 API - club i player get
 
 Refactor filtrów - repo i controller
+Players - filtr klubów - źle działa paginacja
 
 # TODO LATER
 

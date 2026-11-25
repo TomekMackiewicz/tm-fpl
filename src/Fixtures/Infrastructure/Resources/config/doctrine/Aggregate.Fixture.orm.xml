@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                                      https://doctrine-project.org">
+
+    <entity name="Fantasy\Fixtures\Domain\Aggregate\Fixture" table="fixtures">
+
+        <id name="id" type="symfony_uuid" column="id" />
+
+        <field name="gameweekId" type="symfony_uuid" column="gameweek_id" length="50" nullable="true" />
+
+        <field name="homeClubId" type="symfony_uuid" column="home_club_id" length="50" nullable="true" />
+
+        <field name="awayClubId" type="symfony_uuid" column="away_club_id" length="50" nullable="true" />
+
+        <field name="matchDate" type="datetimetz_immutable" column="match_date" />
+
+        <field name="status" type="string" column="status" length="12" enum-type="Fantasy\Fixtures\Domain\ValueObject\FixtureStatus"></field>
+
+        <embedded name="score" class="Fantasy\Fixtures\Domain\ValueObject\Score" use-column-prefix="false" />
+
+    </entity>
+
+</doctrine-mapping>

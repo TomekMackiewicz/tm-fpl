@@ -6,28 +6,30 @@ namespace Fantasy\Fixtures\Domain\Aggregate;
 
 use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
 use Fantasy\Fixtures\Domain\ValueObject\Score;
+use Symfony\Component\Uid\Uuid;
 
 class Fixture
 {
-    // private readonly ?int $id;
+    private readonly Uuid $id;
 
     private function __construct(
-        private readonly int $gameweekId,
-        private readonly int $homeClubId,
-        private readonly int $awayClubId,
-        private readonly \DateTimeImmutable $matchDate,
-        private readonly FixtureStatus $status,
-        private readonly Score $score,
+        private Uuid $gameweekId,
+        private Uuid $homeClubId,
+        private Uuid $awayClubId,
+        private \DateTimeImmutable $matchDate,
+        private FixtureStatus $status,
+        private ?Score $score = null,
     ) {
+        $this->id = Uuid::v7();
     }
 
     public static function register(
-        int $gameweekId,
-        int $homeClubId,
-        int $awayClubId,
+        Uuid $gameweekId,
+        Uuid $homeClubId,
+        Uuid $awayClubId,
         \DateTimeImmutable $matchDate,
         FixtureStatus $status,
-        Score $score,
+        ?Score $score = null,
     ): self {
         return new self(
             $gameweekId,
@@ -39,22 +41,22 @@ class Fixture
         );
     }
 
-    // public function getId(): int
-    // {
-    //     return $this->id;
-    // }
+    public function getId(): Uuid
+    {
+        return $this->id;
+    }
 
-    public function getGameweekId(): int
+    public function getGameweekId(): Uuid
     {
         return $this->gameweekId;
     }
 
-    public function getHomeClubId(): int
+    public function getHomeClubId(): Uuid
     {
         return $this->homeClubId;
     }
 
-    public function getAwayClubId(): int
+    public function getAwayClubId(): Uuid
     {
         return $this->awayClubId;
     }
@@ -69,8 +71,12 @@ class Fixture
         return $this->status;
     }
 
-    public function getScore(): Score
+    public function getScore(): ?Score
     {
+        if (!$this->score instanceof Score || !isset($this->score->homeGoals, $this->score->awayGoals)) {
+            return null;
+        }
+
         return $this->score;
     }
 }
