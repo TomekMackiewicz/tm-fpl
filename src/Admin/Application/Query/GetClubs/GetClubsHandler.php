@@ -18,6 +18,6 @@ final readonly class GetClubsHandler
 
     public function __invoke(GetClubsQuery $query): PaginatedAdminClubDto
     {
-        return $this->clubProvider->getListForAdminPanel($query->page, $query->limit);
+        return $this->clubProvider->getClubListForAdminPanel($query->page, $query->limit);
     }
 }

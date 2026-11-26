@@ -1,0 +1,135 @@
+{% extends 'admin_layout.html.twig' %}
+
+{% block page_title %}List of fixtures{% endblock %}
+
+{% block admin_content %}
+
+    {# ALERTS #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {# TABLE #}
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col">Gameweek</th>
+                <th scope="col">Home club</th>
+                <th scope="col">Away club</th>
+                <th scope="col">Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Score</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            {% for fixture in paginated_fixtures_list.fixtures %}
+            <tr>
+                <td>{{ fixture.gameweekId }}</td>
+                <td>{{ fixture.homeClubId }}</td>
+                <td>{{ fixture.awayClubId }}</td>
+                <td>{{ fixture.date }}</td>
+                <td>{{ fixture.status }}%</td>
+                <td>{{ fixture.score }}</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Actions
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_fixture_edit', { id: fixture.id }) }}">
+                                    <i class="bi bi-pencil-square me-2"></i> Edit
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <button type="button"
+                                        class="btn dropdown-menu-item p-2 d-block text-danger text-decoration-none"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteModal_{{ fixture.id }}">
+                                    <i class="bi bi-trash me-2"></i> Delete
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+
+            <div class="modal fade" id="deleteModal_{{ fixture.id }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Confirm delete</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-start text-dark">
+                            Do you really want to delete fixture?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <form method="post" action="{{ path('fpl_admin_fixtures_delete', { id: fixture.id }) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ fixture.id) }}">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# <div class="d-flex flex-row-reverse py-2">
+        <a class="btn btn-success" href="{{ path('fpl_admin_fixtures_new') }}">Add fixture</a>
+    </div> #}
+
+    {# PAGINATION #}
+    <div class="d-flex justify-content-between">
+
+        <div class="d-flex align-items-center gap-2">
+            <label for="limitSelect" class="form-label small text-muted mb-0 text-nowrap">Records per page:</label>
+            <select id="limitSelect" class="form-select form-select-sm" style="width: auto;" 
+                    onchange="location = this.value;">
+                {% for limit_option in allowed_limits %}
+                    {% set limit_url_params = app.request.query.all|merge({ page: 1, limit: limit_option }) %}
+                    <option value="{{ path('fpl_admin_fixtures_list', limit_url_params) }}" 
+                            {{ paginated_fixtures_list.limit == limit_option ? 'selected' }}>
+                        {{ limit_option }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if paginated_fixtures_list.totalPages > 1 %}
+            <div class="card-footer d-flex justify-content-between align-items-center border-top-0 py-3 gap-3">
+                <div class="text-muted small">
+                    Page {{ paginated_fixtures_list.currentPage }} z {{ paginated_fixtures_list.totalPages }} (Total: {{ paginated_fixtures_list.totalItems }})
+                </div>
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item {{ paginated_fixtures_list.currentPage == 1 ? 'disabled' }}">
+                            {% set prev_params = app.request.query.all|merge({ page: paginated_fixtures_list.currentPage - 1, limit: paginated_fixtures_list.limit }) %}
+                            <a class="page-link" href="{{ path('fpl_admin_fixtures_list', prev_params) }}">Previous</a>
+                        </li>
+                        {% for i in 1..paginated_fixtures_list.totalPages %}
+                            <li class="page-item {{ paginated_fixtures_list.currentPage == i ? 'active' }}">
+                                {% set page_params = app.request.query.all|merge({ page: i, limit: paginated_fixtures_list.limit }) %}
+                                <a class="page-link" href="{{ path('fpl_admin_fixtures_list', page_params) }}">{{ i }}</a>
+                            </li>
+                        {% endfor %}
+                        <li class="page-item {{ paginated_fixtures_list.currentPage == paginated_fixtures_list.totalPages ? 'disabled' }}">
+                            {% set next_params = app.request.query.all|merge({ page: paginated_fixture_list.currentPage + 1, limit: paginated_fixtures_list.limit }) %}
+                            <a class="page-link" href="{{ path('fpl_admin_fixtures_list', next_params) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}

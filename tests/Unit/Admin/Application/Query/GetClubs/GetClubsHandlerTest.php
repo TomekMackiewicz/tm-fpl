@@ -31,7 +31,7 @@ final class GetClubsHandlerTest extends TestCase
         // Assert
         $this->clubAdapterMock
             ->expects($this->once())
-            ->method('getListForAdminPanel')
+            ->method('getClubListForAdminPanel')
             ->with(1, 10)
             ->willReturn(new PaginatedAdminClubDto(
                 [],

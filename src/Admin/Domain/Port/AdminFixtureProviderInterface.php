@@ -6,12 +6,15 @@ namespace Fantasy\Admin\Domain\Port;
 
 use Fantasy\Admin\Domain\Dto\AdminClubDto;
 use Fantasy\Admin\Domain\Dto\PaginatedAdminClubDto;
+use Fantasy\Admin\Domain\Dto\PaginatedAdminFixtureDto;
 
 interface AdminFixtureProviderInterface
 {
     public function getClubForAdminPanel(string $id): AdminClubDto;
 
-    public function getListForAdminPanel(int $page, int $limit): PaginatedAdminClubDto;
+    public function getClubListForAdminPanel(int $page, int $limit): PaginatedAdminClubDto;
+
+    public function getFixturesListForAdminPanel(int $page, int $limit): PaginatedAdminFixtureDto;
 
     /**
      * @return array<AdminClubDto>
