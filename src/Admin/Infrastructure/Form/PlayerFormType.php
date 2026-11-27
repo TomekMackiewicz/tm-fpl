@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\Infrastructure\Form;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
+use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Fantasy\Admin\Infrastructure\Form\DataTransformer\PlayerPriceTransformer;
-use Fantasy\Fixtures\Domain\Aggregate\Club;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -22,16 +21,17 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 final class PlayerFormType extends AbstractType
 {
     public function __construct(
-        private readonly EntityManagerInterface $em,
+        private readonly AdminFixtureProviderInterface $fixturesProvider,
     ) {
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $clubs = $this->em->getRepository(Club::class)->findAll();
+        $clubs = $this->fixturesProvider->getAllClubs();
         $clubChoices = [];
+
         foreach ($clubs as $club) {
-            $clubChoices[$club->getFullName()] = (string) $club->getId();
+            $clubChoices[$club->fullName] = (string) $club->id;
         }
 
         $builder
