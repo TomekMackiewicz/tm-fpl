@@ -86,7 +86,7 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
         if (!empty($filters['clubId'])) {
             $filtersQuery .= ' AND c.id = :clubId';
             $parameters['clubId'] = $filters['clubId'];
-            $types['position'] = \Doctrine\DBAL\ParameterType::INTEGER;
+            $types['clubId'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
 
         // @phpstan-ignore-next-line
@@ -143,6 +143,11 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $filtersQuery .= ' AND p.availability_status = :availability';
             $parameters['availability'] = StatusType::tryFromName($filters['availability'])?->value;
             $types['availability'] = \Doctrine\DBAL\ParameterType::STRING;
+        }
+        if (!empty($filters['clubId'])) {
+            $filtersQuery .= ' AND c.id = :clubId';
+            $parameters['clubId'] = $filters['clubId'];
+            $types['clubId'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
 
         $sql = sprintf('
