@@ -35,6 +35,18 @@ final readonly class Score
         return $this->awayGoals > $this->homeGoals;
     }
 
+    public static function from(?int $homeGoals, ?int $awayGoals): self
+    {
+        // if (
+        //     filter_var($homeGoals, FILTER_VALIDATE_INT) === false
+        //     || filter_var($awayGoals, FILTER_VALIDATE_INT) === false
+        // ) {
+        //     throw new \InvalidArgumentException('Goals values must be valid integers');
+        // }
+
+        return new self((int) $homeGoals, (int) $awayGoals);
+    }
+
     public function toString(): string
     {
         return sprintf('%d:%d', $this->homeGoals, $this->awayGoals);

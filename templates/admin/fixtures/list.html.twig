@@ -22,29 +22,32 @@
                 <th scope="col">Away club</th>
                 <th scope="col">Date</th>
                 <th scope="col">Status</th>
-                <th scope="col">Score</th>
+                <th scope="col">Home goals</th>
+                <th scope="col">Away goals</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody class="table-group-divider">
             {% for fixture in paginated_fixtures_list.fixtures %}
             <tr>
                 <td>{{ fixture.gameweekId }}</td>
-                <td>{{ fixture.homeClubId }}</td>
-                <td>{{ fixture.awayClubId }}</td>
-                <td>{{ fixture.date }}</td>
-                <td>{{ fixture.status }}%</td>
-                <td>{{ fixture.score }}</td>
+                <td>{{ fixture.homeClub }}</td>
+                <td>{{ fixture.awayClub }}</td>
+                <td>{{ fixture.matchDate|date('Y-m-d H:i') }}</td>
+                <td>{{ fixture.status }}</td>
+                <td>{{ fixture.homeGoals }}</td>
+                <td>{{ fixture.awayGoals }}</td>
                 <td>
                     <div class="dropdown">
                         <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
                             Actions
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
+                            {# <li>
                                 <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_fixture_edit', { id: fixture.id }) }}">
                                     <i class="bi bi-pencil-square me-2"></i> Edit
                                 </a>
-                            </li>
+                            </li> #}
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <button type="button"
@@ -71,10 +74,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <form method="post" action="{{ path('fpl_admin_fixtures_delete', { id: fixture.id }) }}">
+                            {# <form method="post" action="{{ path('fpl_admin_fixtures_delete', { id: fixture.id }) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ fixture.id) }}">
                                 <button type="submit" class="btn btn-danger">Delete</button>
-                            </form>
+                            </form> #}
                         </div>
                     </div>
                 </div>
@@ -84,9 +87,9 @@
         </tbody>
     </table>
 
-    {# <div class="d-flex flex-row-reverse py-2">
+    <div class="d-flex flex-row-reverse py-2">
         <a class="btn btn-success" href="{{ path('fpl_admin_fixtures_new') }}">Add fixture</a>
-    </div> #}
+    </div>
 
     {# PAGINATION #}
     <div class="d-flex justify-content-between">

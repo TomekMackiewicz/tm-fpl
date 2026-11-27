@@ -12,6 +12,7 @@ use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Fantasy\Fixtures\Application\Command\DeleteClub\DeleteClubCommand;
 use Fantasy\Fixtures\Application\Command\EditClub\EditClubCommand;
 use Fantasy\Fixtures\Application\Command\RegisterClub\RegisterClubCommand;
+use Fantasy\Fixtures\Application\Command\RegisterFixture\RegisterFixtureCommand;
 use Fantasy\Fixtures\Application\Dto\ClubDto;
 use Fantasy\Fixtures\Application\Dto\ClubListItemDto;
 use Fantasy\Fixtures\Application\Dto\FixtureListItemDto;
@@ -79,14 +80,14 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
         ));
 
         $fixtures = array_map(fn (FixtureListItemDto $fixture): AdminFixtureDto => new AdminFixtureDto(
-            $fixture->id,
-            $fixture->gameweekId,
-            $fixture->homeClubId,
-            $fixture->awayClubId,
-            $fixture->matchDate,
-            $fixture->status,
-            $fixture->homeGoals,
-            $fixture->awayGoals
+            id: $fixture->id,
+            gameweekId: $fixture->gameweekId,
+            homeClub: $fixture->homeClub,
+            awayClub: $fixture->awayClub,
+            matchDate: $fixture->matchDate,
+            status: $fixture->status,
+            homeGoals: $fixture->homeGoals,
+            awayGoals: $fixture->awayGoals,
         ), $paginatedFixtureListDto->fixtures);
 
         return new PaginatedAdminFixtureDto(
@@ -117,6 +118,19 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
         $this->commandBus->dispatch(new RegisterClubCommand(
             $clubData->fullName,
             $clubData->shortName,
+        ));
+    }
+
+    public function createFixture(AdminFixtureDto $fixtureData): void
+    {
+        $this->commandBus->dispatch(new RegisterFixtureCommand(
+            $fixtureData->gameweekId,
+            $fixtureData->homeClubId,
+            $fixtureData->awayClubId,
+            $fixtureData->matchDate,
+            $fixtureData->status,
+            $fixtureData->homeGoals,
+            $fixtureData->awayGoals
         ));
     }
 

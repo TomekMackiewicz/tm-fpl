@@ -63,7 +63,7 @@ final class ClubsController extends AbstractController
                 $this->commandBus->dispatch(new CreateClubCommand($clubData));
             } catch (\Exception $e) {
                 $this->logger->critical($e->getMessage());
-                $this->addFlash('danger', 'Error updating club.');
+                $this->addFlash('danger', 'Error creating club.');
 
                 return $this->redirectToRoute('fpl_admin_clubs_new');
             }

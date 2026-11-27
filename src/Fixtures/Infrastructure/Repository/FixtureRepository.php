@@ -26,9 +26,9 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
      * @return array<int, array{
      *  id: string,
      *  gameweek_id: string,
-     *  home_club_id: string,
-     *  away_club_id: string,
-     *  match_date: \DateTimeImmutable,
+     *  home_club: string,
+     *  away_club: string,
+     *  match_date: string,
      *  status: string,
      *  home_goals: int,
      *  away_goals: int
@@ -41,15 +41,17 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
         // @phpstan-ignore-next-line
         return $this->entityManager->getConnection()->fetchAllAssociative(
             'SELECT
-                id,
-                gameweek_id,
-                home_club_id,
-                away_club_id,
-                match_date,
-                status,
-                home_goals,
-                away_goals
-            FROM fixtures
+                f.id,
+                f.gameweek_id,
+                hc.full_name AS home_club,
+                ac.full_name AS away_club,
+                f.match_date,
+                f.status,
+                f.home_goals,
+                f.away_goals
+            FROM fixtures f
+            INNER JOIN clubs hc ON f.home_club_id = hc.id
+            INNER JOIN clubs ac ON f.away_club_id = ac.id
             LIMIT :limit OFFSET :offset',
             [
                 'limit' => $limit,
@@ -69,5 +71,11 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
 
         // @phpstan-ignore-next-line
         return (int) $stmt->executeQuery()->fetchOne();
+    }
+
+    public function save(Fixture $fixture): void
+    {
+        $this->entityManager->persist($fixture);
+        $this->entityManager->flush();
     }
 }

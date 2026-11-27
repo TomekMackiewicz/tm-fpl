@@ -25,9 +25,9 @@ final readonly class GetFixtureListHandler
         $fixtures = array_map(fn (array $row): FixtureListItemDto => new FixtureListItemDto(
             id: $row['id'],
             gameweekId: $row['gameweek_id'],
-            homeClubId: $row['home_club_id'],
-            awayClubId: $row['away_club_id'],
-            matchDate: $row['match_date'],
+            homeClub: $row['home_club'],
+            awayClub: $row['away_club'],
+            matchDate: new \DateTimeImmutable($row['match_date']),
             status: $row['status'],
             homeGoals: $row['home_goals'],
             awayGoals: $row['away_goals'],

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Fantasy\Admin\UserInterface\Http\Controller;
 
+use Fantasy\Admin\Application\Command\CreateFixture\CreateFixtureCommand;
 use Fantasy\Admin\Application\Query\GetFixtures\GetFixturesQuery;
-// use Psr\Log\LoggerInterface;
+use Fantasy\Admin\Domain\Dto\AdminFixtureDto;
+use Fantasy\Admin\Infrastructure\Form\FixtureFormType;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-// use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\HandleTrait;
@@ -21,9 +23,9 @@ final class FixturesController extends AbstractController
     private const array ALLOWED_LIMITS = [3, 10, 25, 50, 100];
 
     public function __construct(
-        // private readonly MessageBusInterface $commandBus,
+        private readonly MessageBusInterface $commandBus,
         private readonly MessageBusInterface $queryBus,
-        // private readonly LoggerInterface $logger,
+        private readonly LoggerInterface $logger,
     ) {
         $this->messageBus = $queryBus;
     }
@@ -42,6 +44,33 @@ final class FixturesController extends AbstractController
         return $this->render('admin/fixtures/list.html.twig', [
             'paginated_fixtures_list' => $paginatedFixturesList,
             'allowed_limits' => self::ALLOWED_LIMITS,
+        ]);
+    }
+
+    #[Route('/admin/fixture/new', name: 'fpl_admin_fixtures_new', methods: ['GET', 'POST'])]
+    public function new(Request $request): Response
+    {
+        $fixtureData = new AdminFixtureDto();
+        $form = $this->createForm(FixtureFormType::class, $fixtureData);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $this->commandBus->dispatch(new CreateFixtureCommand($fixtureData));
+            } catch (\Exception $e) {
+                $this->logger->critical($e->getMessage());
+                $this->addFlash('danger', 'Error creating fixture.');
+
+                return $this->redirectToRoute('fpl_admin_fixtures_new');
+            }
+
+            $this->addFlash('success', 'Fixture created.');
+
+            return $this->redirectToRoute('fpl_admin_fixtures_list');
+        }
+
+        return $this->render('admin/fixtures/new.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }

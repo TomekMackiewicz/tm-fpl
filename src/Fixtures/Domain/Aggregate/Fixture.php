@@ -41,6 +41,11 @@ class Fixture
         );
     }
 
+    public function validate(Fixture $fixture): void
+    {
+        // TODO
+    }
+
     public function getId(): Uuid
     {
         return $this->id;
