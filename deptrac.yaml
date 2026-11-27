@@ -9,6 +9,26 @@ deptrac:
         - type: directory
           value: src/SharedKernel/.*
 
+    - name: Fixtures_Domain
+      collectors:
+        - type: directory
+          value: src/Fixtures/Domain/.*
+
+    - name: Fixtures_Application
+      collectors:
+        - type: directory
+          value: src/Fixtures/Application/.*
+
+    - name: Fixtures_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Fixtures/Infrastructure/.*
+
+    - name: Fixtures_UserInterface
+      collectors:
+        - type: directory
+          value: src/Fixtures/UserInterface/.*
+
     - name: Players_Domain
       collectors:
         - type: directory
@@ -128,6 +148,8 @@ deptrac:
       - VendorDoctrine
       - Players_Application
       - Players_Domain
+      - Fixtures_Application
+      - Fixtures_Domain
 
     Admin_UserInterface:
       - Admin_Application
