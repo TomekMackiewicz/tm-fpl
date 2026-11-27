@@ -161,6 +161,7 @@ deptrac:
     Fixtures_Domain:
       - SharedKernel
       - VendorSymfony
+      - VendorPsr
 
     Fixtures_Application:
       - Fixtures_Domain

@@ -20,6 +20,11 @@ final readonly class Score
         return new self(0, 0);
     }
 
+    public function hasGoals(): bool
+    {
+        return $this->homeGoals > 0 || $this->awayGoals > 0;
+    }
+
     public function isDraw(): bool
     {
         return $this->homeGoals === $this->awayGoals;

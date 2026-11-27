@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Fantasy\Fixtures\Domain\Aggregate;
 
+use Fantasy\Fixtures\Domain\Exception\FixtureValidationException;
+use Fantasy\Fixtures\Domain\Specification\FixtureSpecificationChainInterface;
 use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
 use Fantasy\Fixtures\Domain\ValueObject\Score;
 use Symfony\Component\Uid\Uuid;
@@ -41,9 +43,13 @@ class Fixture
         );
     }
 
-    public function validate(Fixture $fixture): void
+    public function validate(FixtureSpecificationChainInterface $specificationChain): void
     {
-        // TODO
+        try {
+            $specificationChain->isSatisfiedBy($this);
+        } catch (\Exception $e) {
+            throw new FixtureValidationException(sprintf('fixture.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
+        }
     }
 
     public function getId(): Uuid
