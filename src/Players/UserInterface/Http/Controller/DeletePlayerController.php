@@ -32,11 +32,23 @@ final readonly class DeletePlayerController
     )]
     #[OA\Response(
         response: Response::HTTP_OK,
-        description: 'Player deleted.'
+        description: 'Player deleted.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'message', type: 'string', example: 'Player deleted.'),
+            ],
+            type: 'object'
+        )
     )]
     #[OA\Response(
         response: Response::HTTP_NOT_FOUND,
-        description: 'Player not found.'
+        description: 'Player not found.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'error', type: 'string', example: 'Player not found.'),
+            ],
+            type: 'object'
+        )
     )]
     public function __invoke(string $id): JsonResponse
     {

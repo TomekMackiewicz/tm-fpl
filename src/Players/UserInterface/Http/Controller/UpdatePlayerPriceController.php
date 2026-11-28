@@ -43,15 +43,33 @@ final readonly class UpdatePlayerPriceController
     )]
     #[OA\Response(
         response: Response::HTTP_OK,
-        description: 'Player price updated.'
+        description: 'Player price updated.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'message', type: 'string', example: 'Player price updated.'),
+            ],
+            type: 'object'
+        )
     )]
     #[OA\Response(
         response: Response::HTTP_BAD_REQUEST,
-        description: 'Invalid payload.'
+        description: 'Invalid payload.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'error', type: 'string', example: 'Invalid payload.'),
+            ],
+            type: 'object'
+        )
     )]
     #[OA\Response(
         response: Response::HTTP_NOT_FOUND,
-        description: 'Player not found.'
+        description: 'Player not found.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'error', type: 'string', example: 'Player not found.'),
+            ],
+            type: 'object'
+        )
     )]
     public function __invoke(Request $request): JsonResponse
     {

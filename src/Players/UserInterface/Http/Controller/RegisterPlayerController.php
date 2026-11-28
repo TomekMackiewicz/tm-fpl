@@ -49,11 +49,23 @@ final readonly class RegisterPlayerController
     )]
     #[OA\Response(
         response: Response::HTTP_CREATED,
-        description: 'Player successfully registered.'
+        description: 'Player successfully registered.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'message', type: 'string', example: 'Player successfully registered.'),
+            ],
+            type: 'object'
+        )
     )]
     #[OA\Response(
         response: Response::HTTP_BAD_REQUEST,
-        description: 'Invalid payload.'
+        description: 'Invalid payload.',
+        content: new OA\JsonContent(
+            properties: [
+                new OA\Property(property: 'error', type: 'string', example: 'Invalid payload.'),
+            ],
+            type: 'object'
+        )
     )]
     public function __invoke(Request $request): JsonResponse
     {
