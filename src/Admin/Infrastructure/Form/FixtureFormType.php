@@ -6,6 +6,7 @@ namespace Fantasy\Admin\Infrastructure\Form;
 
 use Fantasy\Admin\Domain\Dto\AdminFixtureDto;
 use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
@@ -50,15 +51,13 @@ final class FixtureFormType extends AbstractType
             ->add('matchDate', DateTimeType::class, [
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
-                'label' => 'Data i godzina meczu',
+                'label' => 'Date and time',
             ])
             ->add('status', ChoiceType::class, [
-                'choices' => [
-                    'scheduled' => 'scheduled',
-                    'live' => 'live',
-                    'finished' => 'finished',
-                    'postponed' => 'postponed',
-                ],
+                'choices' => array_combine(
+                    array_map(static fn (FixtureStatus $c): string => $c->label(), FixtureStatus::cases()),
+                    array_map(static fn (FixtureStatus $c): string => $c->value, FixtureStatus::cases()),
+                ),
             ])
             ->add('homeGoals', TextType::class)
             ->add('awayGoals', TextType::class)

@@ -9,10 +9,20 @@ deptrac:
         - type: directory
           value: src/SharedKernel/.*
 
-    - name: Fixtures_Domain
+    - name: Fixtures_Domain_VO
       collectors:
         - type: directory
-          value: src/Fixtures/Domain/.*
+          value: src/Fixtures/Domain/ValueObject/.*
+
+    - name: Fixtures_Domain
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: src/Fixtures/Domain/.*
+          must_not:
+            - type: directory
+              value: src/Fixtures/Domain/ValueObject/.*
 
     - name: Fixtures_Application
       collectors:
@@ -29,10 +39,20 @@ deptrac:
         - type: directory
           value: src/Fixtures/UserInterface/.*
 
-    - name: Players_Domain
+    - name: Players_Domain_VO
       collectors:
         - type: directory
-          value: src/Players/Domain/.*
+          value: src/Players/Domain/ValueObject/.*
+
+    - name: Players_Domain
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: src/Players/Domain/.*
+          must_not:
+            - type: directory
+              value: src/Players/Domain/ValueObject/.*
 
     - name: Players_Application
       collectors:
@@ -101,17 +121,20 @@ deptrac:
 
   ruleset:
     Players_Domain:
+      - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
 
     Players_Application:
       - Players_Domain
+      - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
 
     Players_Infrastructure:
       - Players_Application
       - Players_Domain
+      - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine
@@ -136,6 +159,8 @@ deptrac:
     Admin_Infrastructure:
       - Admin_Application
       - Admin_Domain
+      - Players_Domain_VO
+      - Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine
@@ -159,18 +184,21 @@ deptrac:
       - VendorPsr
 
     Fixtures_Domain:
+      - Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorPsr
 
     Fixtures_Application:
       - Fixtures_Domain
+      - Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
 
     Fixtures_Infrastructure:
       - Fixtures_Application
       - Fixtures_Domain
+      - Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine
@@ -178,6 +206,7 @@ deptrac:
     Fixtures_Infrastructure_Adapter:
       - Fixtures_Application
       - Fixtures_Domain
+      - Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine

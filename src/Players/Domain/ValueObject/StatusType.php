@@ -27,4 +27,20 @@ enum StatusType: string
 
         return null;
     }
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::AVAILABLE => 'Available',
+            self::DOUBTFUL => 'Doubtful',
+            self::INJURED => 'Injured',
+            self::SUSPENDED => 'Suspended',
+            self::LEFT_LEAGUE => 'Left league',
+            self::LOANED_OUT => 'Loaned out',
+            self::LACK_OF_FITNESS => 'Lack of fitness',
+            self::INTERNATIONAL_DUTY => 'International duty',
+            self::PERSONAL_REASONS => 'Personal reasons',
+            self::DISCIPLINED => 'Disciplined',
+        };
+    }
 }

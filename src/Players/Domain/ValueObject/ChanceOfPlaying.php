@@ -11,4 +11,15 @@ enum ChanceOfPlaying: int
     case QUESTIONABLE = 50;
     case PROBABLE = 75;
     case AVAILABLE = 100;
+
+    public function label(): int
+    {
+        return match ($this) {
+            self::OUT => 0,
+            self::DOUBTFULL => 25,
+            self::QUESTIONABLE => 50,
+            self::PROBABLE => 75,
+            self::AVAILABLE => 100,
+        };
+    }
 }

@@ -7,6 +7,9 @@ namespace Fantasy\Admin\Infrastructure\Form;
 use Fantasy\Admin\Domain\Dto\AdminPlayerDto;
 use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Fantasy\Admin\Infrastructure\Form\DataTransformer\PlayerPriceTransformer;
+use Fantasy\Players\Domain\ValueObject\ChanceOfPlaying;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\StatusType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
@@ -38,12 +41,10 @@ final class PlayerFormType extends AbstractType
             ->add('firstName', TextType::class)
             ->add('lastName', TextType::class)
             ->add('position', ChoiceType::class, [
-                'choices' => [
-                    'Goalkeeper' => 'GK',
-                    'Defender' => 'DEF',
-                    'Midfielder' => 'MID',
-                    'Forward' => 'FWD',
-                ],
+                'choices' => array_combine(
+                    array_map(static fn (Position $p): string => $p->label(), Position::cases()),
+                    array_map(static fn (Position $p): string => $p->value, Position::cases()),
+                ),
             ])
             ->add('priceInTenths', NumberType::class, [
                 'label' => 'Price',
@@ -53,27 +54,16 @@ final class PlayerFormType extends AbstractType
                 ],
             ])
             ->add('availabilityStatus', ChoiceType::class, [
-                'choices' => [
-                    'Available' => 'Available',
-                    'Doubtful' => 'Doubtful',
-                    'Injured' => 'Injured',
-                    'Suspended' => 'Suspended',
-                    'Left league' => 'Left league',
-                    'Loaned out' => 'Loaned out',
-                    'Lack of fitness' => 'Lack of fitness',
-                    'International duty' => 'International duty',
-                    'Personal reasons' => 'Personal reasons',
-                    'Disciplined' => 'Disciplined',
-                ],
+                'choices' => array_combine(
+                    array_map(static fn (StatusType $s): string => $s->label(), StatusType::cases()),
+                    array_map(static fn (StatusType $s): string => $s->value, StatusType::cases()),
+                ),
             ])
             ->add('chanceOfPlaying', ChoiceType::class, [
-                'choices' => [
-                    '0' => 0,
-                    '25' => 25,
-                    '50' => 50,
-                    '75' => 75,
-                    '100' => 100,
-                ],
+                'choices' => array_combine(
+                    array_map(static fn (ChanceOfPlaying $c): int => $c->label(), ChanceOfPlaying::cases()),
+                    array_map(static fn (ChanceOfPlaying $c): int => $c->value, ChanceOfPlaying::cases()),
+                ),
             ])
             ->add('clubId', ChoiceType::class, [
                 'label' => 'Club',

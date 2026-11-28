@@ -10,4 +10,14 @@ enum FixtureStatus: string
     case LIVE = 'live';
     case FINISHED = 'finished';
     case POSTPONED = 'postponed';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::SCHEDULED => 'scheduled',
+            self::LIVE => 'live',
+            self::FINISHED => 'finished',
+            self::POSTPONED => 'postponed',
+        };
+    }
 }
