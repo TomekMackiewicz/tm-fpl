@@ -68,12 +68,12 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['position'] = $filters['position'];
             $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
         }
-        if (null !== $filters['priceMin']) {
+        if (!empty($filters['priceMin'])) {
             $filtersQuery .= ' AND p.price_in_tenths >= :priceMin';
             $parameters['priceMin'] = $filters['priceMin'];
             $types['priceMin'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
-        if (null !== $filters['priceMax']) {
+        if (!empty($filters['priceMax'])) {
             $filtersQuery .= ' AND p.price_in_tenths <= :priceMax';
             $parameters['priceMax'] = $filters['priceMax'];
             $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
@@ -129,12 +129,12 @@ final readonly class PlayerRepository implements PlayerRepositoryInterface
             $parameters['position'] = $filters['position'];
             $types['position'] = \Doctrine\DBAL\ParameterType::STRING;
         }
-        if (null !== $filters['priceMin']) {
+        if (!empty($filters['priceMin'])) {
             $filtersQuery .= ' AND p.price_in_tenths >= :priceMin';
             $parameters['priceMin'] = $filters['priceMin'];
             $types['priceMin'] = \Doctrine\DBAL\ParameterType::INTEGER;
         }
-        if (null !== $filters['priceMax']) {
+        if (!empty($filters['priceMax'])) {
             $filtersQuery .= ' AND p.price_in_tenths <= :priceMax';
             $parameters['priceMax'] = $filters['priceMax'];
             $types['priceMax'] = \Doctrine\DBAL\ParameterType::INTEGER;
