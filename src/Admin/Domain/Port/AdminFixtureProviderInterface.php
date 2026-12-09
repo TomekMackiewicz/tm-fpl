@@ -15,6 +15,8 @@ interface AdminFixtureProviderInterface
 
     public function getClubListForAdminPanel(int $page, int $limit): PaginatedAdminClubDto;
 
+    public function getFixtureForAdminPanel(string $id): AdminFixtureDto;
+
     public function getFixturesListForAdminPanel(int $page, int $limit): PaginatedAdminFixtureDto;
 
     /**
@@ -27,6 +29,8 @@ interface AdminFixtureProviderInterface
     public function createFixture(AdminFixtureDto $clubData): void;
 
     public function editClub(AdminClubDto $clubData): void;
+
+    public function editFixture(AdminFixtureDto $fixtureData): void;
 
     public function deleteClub(string $id): void;
 }

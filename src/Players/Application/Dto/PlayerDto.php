@@ -16,7 +16,7 @@ final readonly class PlayerDto
         public int $priceInTenths,
         public string $availabilityStatus,
         public int $chanceOfPlaying,
-        public ?Uuid $clubId = null,
+        public ?Uuid $clubId = null, // TODO - why Uuid? String?
     ) {
     }
 }

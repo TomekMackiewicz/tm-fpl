@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace Fantasy\Fixtures\Application\Dto;
 
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
+use Fantasy\Fixtures\Domain\ValueObject\Score;
+use Symfony\Component\Uid\Uuid;
+
 final readonly class FixtureListItemDto
 {
     public function __construct(
-        public string $id,
-        public string $gameweekId,
-        public string $homeClub,
-        public string $awayClub,
+        public Uuid $id,
+        public Uuid $gameweekId,
+        public string $homeClubName,
+        public string $awayClubName,
         public \DateTimeImmutable $matchDate,
-        public string $status,
-        public int $homeGoals = 0,
-        public int $awayGoals = 0,
+        public FixtureStatus $status,
+        public Score $score,
     ) {
     }
 }

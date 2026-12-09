@@ -7,7 +7,10 @@ namespace Fantasy\Fixtures\Application\Query\GetFixtureList;
 use Fantasy\Fixtures\Application\Dto\FixtureListItemDto;
 use Fantasy\Fixtures\Application\Dto\PaginatedFixtureListDto;
 use Fantasy\Fixtures\Domain\Repository\FixtureRepositoryInterface;
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
+use Fantasy\Fixtures\Domain\ValueObject\Score;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class GetFixtureListHandler
@@ -23,14 +26,13 @@ final readonly class GetFixtureListHandler
         $total = $this->repository->countForAdminPanel();
 
         $fixtures = array_map(fn (array $row): FixtureListItemDto => new FixtureListItemDto(
-            id: $row['id'],
-            gameweekId: $row['gameweek_id'],
-            homeClub: $row['home_club'],
-            awayClub: $row['away_club'],
+            id: Uuid::fromString($row['id']),
+            gameweekId: Uuid::fromString($row['gameweek_id']),
+            homeClubName: $row['home_club_name'],
+            awayClubName: $row['away_club_name'],
             matchDate: new \DateTimeImmutable($row['match_date']),
-            status: $row['status'],
-            homeGoals: $row['home_goals'],
-            awayGoals: $row['away_goals'],
+            status: FixtureStatus::from($row['status']),
+            score: Score::from($row['home_goals'], $row['away_goals']),
         ), $rows);
 
         return new PaginatedFixtureListDto($fixtures, $total, $query->page, $query->limit);

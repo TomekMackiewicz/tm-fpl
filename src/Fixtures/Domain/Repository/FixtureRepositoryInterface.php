@@ -5,15 +5,22 @@ declare(strict_types=1);
 namespace Fantasy\Fixtures\Domain\Repository;
 
 use Fantasy\Fixtures\Domain\Aggregate\Fixture;
+use Fantasy\Fixtures\Domain\Exception\FixtureNotFoundException;
+use Symfony\Component\Uid\Uuid;
 
 interface FixtureRepositoryInterface
 {
     /**
+     * @throws FixtureNotFoundException
+     */
+    public function get(Uuid $id): ?Fixture;
+
+    /**
      * @return array<int, array{
      *  id: string,
      *  gameweek_id: string,
-     *  home_club: string,
-     *  away_club: string,
+     *  home_club_name: string,
+     *  away_club_name: string,
      *  match_date: string,
      *  status: string,
      *  home_goals: int,

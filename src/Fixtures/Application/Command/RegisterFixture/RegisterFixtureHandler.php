@@ -27,7 +27,7 @@ final readonly class RegisterFixtureHandler
             Uuid::fromString($command->gameweekId),
             Uuid::fromString($command->homeClubId),
             Uuid::fromString($command->awayClubId),
-            $command->matchDate,
+            new \DateTimeImmutable($command->matchDate),
             FixtureStatus::from($command->status),
             Score::from($command->homeGoals, $command->awayGoals),
         );

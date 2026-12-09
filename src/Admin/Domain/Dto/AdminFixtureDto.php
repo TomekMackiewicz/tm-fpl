@@ -10,13 +10,13 @@ final class AdminFixtureDto
         public string $id = '',
         public string $gameweekId = '',
         public string $homeClubId = '',
-        public string $homeClub = '',
+        public string $homeClubName = '',
         public string $awayClubId = '',
-        public string $awayClub = '',
-        public \DateTimeImmutable $matchDate = new \DateTimeImmutable(),
+        public string $awayClubName = '',
+        public ?string $matchDate = null,
         public string $status = '',
-        public int $homeGoals = 0,
-        public int $awayGoals = 0,
+        public ?int $homeGoals = 0,
+        public ?int $awayGoals = 0,
     ) {
     }
 }

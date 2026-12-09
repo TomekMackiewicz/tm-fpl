@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Fantasy\Admin\UserInterface\Http\Controller;
 
 use Fantasy\Admin\Application\Command\CreateFixture\CreateFixtureCommand;
+use Fantasy\Admin\Application\Command\EditFixture\EditFixtureCommand;
+use Fantasy\Admin\Application\Query\GetFixture\GetFixtureQuery;
 use Fantasy\Admin\Application\Query\GetFixtures\GetFixturesQuery;
 use Fantasy\Admin\Domain\Dto\AdminFixtureDto;
 use Fantasy\Admin\Infrastructure\Form\FixtureFormType;
@@ -70,6 +72,35 @@ final class FixturesController extends AbstractController
         }
 
         return $this->render('admin/fixtures/new.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/fixture/{id}/edit', name: 'fpl_admin_fixtures_edit', methods: ['GET', 'POST'])]
+    public function edit(string $id, Request $request): Response
+    {
+        /** @var AdminFixtureDto $fixtureData */
+        $fixtureData = $this->handle(new GetFixtureQuery($id));
+        $form = $this->createForm(FixtureFormType::class, $fixtureData);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $this->commandBus->dispatch(new EditFixtureCommand($fixtureData));
+            } catch (\Exception $e) {
+                $this->logger->critical($e->getMessage());
+                $this->addFlash('danger', 'Error updating fixture.');
+
+                return $this->redirectToRoute('fpl_admin_fixtures_edit', ['id' => $id]);
+            }
+
+            $this->addFlash('success', 'Fixture updated.');
+
+            return $this->redirectToRoute('fpl_admin_fixtures_list');
+        }
+
+        return $this->render('admin/fixtures/edit.html.twig', [
+            'club' => $fixtureData,
             'form' => $form->createView(),
         ]);
     }

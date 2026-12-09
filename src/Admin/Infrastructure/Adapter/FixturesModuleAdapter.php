@@ -11,16 +11,19 @@ use Fantasy\Admin\Domain\Dto\PaginatedAdminFixtureDto;
 use Fantasy\Admin\Domain\Port\AdminFixtureProviderInterface;
 use Fantasy\Fixtures\Application\Command\DeleteClub\DeleteClubCommand;
 use Fantasy\Fixtures\Application\Command\EditClub\EditClubCommand;
+use Fantasy\Fixtures\Application\Command\EditFixture\EditFixtureCommand;
 use Fantasy\Fixtures\Application\Command\RegisterClub\RegisterClubCommand;
 use Fantasy\Fixtures\Application\Command\RegisterFixture\RegisterFixtureCommand;
 use Fantasy\Fixtures\Application\Dto\ClubDto;
 use Fantasy\Fixtures\Application\Dto\ClubListItemDto;
+use Fantasy\Fixtures\Application\Dto\FixtureDto;
 use Fantasy\Fixtures\Application\Dto\FixtureListItemDto;
 use Fantasy\Fixtures\Application\Dto\PaginatedClubListDto;
 use Fantasy\Fixtures\Application\Dto\PaginatedFixtureListDto;
 use Fantasy\Fixtures\Application\Query\GetClub\GetClubQuery;
 use Fantasy\Fixtures\Application\Query\GetClubList\GetClubListQuery;
 use Fantasy\Fixtures\Application\Query\GetClubs\GetClubsQuery;
+use Fantasy\Fixtures\Application\Query\GetFixture\GetFixtureQuery;
 use Fantasy\Fixtures\Application\Query\GetFixtureList\GetFixtureListQuery;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -46,6 +49,23 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
             $clubDto->id,
             $clubDto->fullName,
             $clubDto->shortName,
+        );
+    }
+
+    public function getFixtureForAdminPanel(string $id): AdminFixtureDto
+    {
+        /** @var FixtureDto $fixtureDto */
+        $fixtureDto = $this->handle(new GetFixtureQuery($id));
+
+        return new AdminFixtureDto(
+            id: $fixtureDto->id->toString(),
+            gameweekId: $fixtureDto->gameweekId->toString(),
+            homeClubId: $fixtureDto->homeClubId->toString(),
+            awayClubId: $fixtureDto->awayClubId->toString(),
+            matchDate: $fixtureDto->matchDate->format('Y-m-d H:i'),
+            status: $fixtureDto->status->value,
+            homeGoals: $fixtureDto->score?->homeGoals,
+            awayGoals: $fixtureDto->score?->awayGoals,
         );
     }
 
@@ -80,14 +100,14 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
         ));
 
         $fixtures = array_map(fn (FixtureListItemDto $fixture): AdminFixtureDto => new AdminFixtureDto(
-            id: $fixture->id,
-            gameweekId: $fixture->gameweekId,
-            homeClub: $fixture->homeClub,
-            awayClub: $fixture->awayClub,
-            matchDate: $fixture->matchDate,
-            status: $fixture->status,
-            homeGoals: $fixture->homeGoals,
-            awayGoals: $fixture->awayGoals,
+            id: $fixture->id->toString(),
+            gameweekId: $fixture->gameweekId->toString(),
+            homeClubName: $fixture->homeClubName,
+            awayClubName: $fixture->awayClubName,
+            matchDate: $fixture->matchDate->format('Y-m-d h:i'),
+            status: $fixture->status->value,
+            homeGoals: $fixture->score->homeGoals,
+            awayGoals: $fixture->score->awayGoals,
         ), $paginatedFixtureListDto->fixtures);
 
         return new PaginatedAdminFixtureDto(
@@ -127,10 +147,10 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
             $fixtureData->gameweekId,
             $fixtureData->homeClubId,
             $fixtureData->awayClubId,
-            $fixtureData->matchDate,
+            (string) $fixtureData->matchDate,
             $fixtureData->status,
             $fixtureData->homeGoals,
-            $fixtureData->awayGoals
+            $fixtureData->awayGoals,
         ));
     }
 
@@ -140,6 +160,20 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
             $clubData->id,
             $clubData->fullName,
             $clubData->shortName,
+        ));
+    }
+
+    public function editFixture(AdminFixtureDto $fixtureData): void
+    {
+        $this->commandBus->dispatch(new EditFixtureCommand(
+            $fixtureData->id,
+            $fixtureData->gameweekId,
+            $fixtureData->homeClubId,
+            $fixtureData->awayClubId,
+            (string) $fixtureData->matchDate,
+            $fixtureData->status,
+            $fixtureData->homeGoals,
+            $fixtureData->awayGoals,
         ));
     }
 

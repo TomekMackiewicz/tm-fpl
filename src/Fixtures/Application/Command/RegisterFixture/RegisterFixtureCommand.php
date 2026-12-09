@@ -10,7 +10,7 @@ final readonly class RegisterFixtureCommand
         public string $gameweekId,
         public string $homeClubId,
         public string $awayClubId,
-        public \DateTimeImmutable $matchDate,
+        public string $matchDate,
         public string $status,
         public ?int $homeGoals = 0,
         public ?int $awayGoals = 0,

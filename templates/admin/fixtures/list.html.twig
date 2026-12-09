@@ -31,8 +31,8 @@
             {% for fixture in paginated_fixtures_list.fixtures %}
             <tr>
                 <td>{{ fixture.gameweekId }}</td>
-                <td>{{ fixture.homeClub }}</td>
-                <td>{{ fixture.awayClub }}</td>
+                <td>{{ fixture.homeClubName }}</td>
+                <td>{{ fixture.awayClubName }}</td>
                 <td>{{ fixture.matchDate|date('Y-m-d H:i') }}</td>
                 <td>{{ fixture.status }}</td>
                 <td>{{ fixture.homeGoals }}</td>
@@ -43,11 +43,11 @@
                             Actions
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            {# <li>
-                                <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_fixture_edit', { id: fixture.id }) }}">
+                            <li>
+                                <a class="dropdown-menu-item p-2 d-block text-dark text-decoration-none" href="{{ path('fpl_admin_fixtures_edit', { id: fixture.id }) }}">
                                     <i class="bi bi-pencil-square me-2"></i> Edit
                                 </a>
-                            </li> #}
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <button type="button"

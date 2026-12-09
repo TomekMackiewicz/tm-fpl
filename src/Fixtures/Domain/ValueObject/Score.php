@@ -20,6 +20,16 @@ final readonly class Score
         return new self(0, 0);
     }
 
+    public function homeGoals(): int
+    {
+        return $this->homeGoals;
+    }
+
+    public function awayGoals(): int
+    {
+        return $this->awayGoals;
+    }
+
     public function hasGoals(): bool
     {
         return $this->homeGoals > 0 || $this->awayGoals > 0;

@@ -43,6 +43,22 @@ class Fixture
         );
     }
 
+    public function edit(
+        Uuid $gameweekId,
+        Uuid $homeClubId,
+        Uuid $awayClubId,
+        \DateTimeImmutable $matchDate,
+        FixtureStatus $status,
+        ?Score $score = null,
+    ): void {
+        $this->gameweekId = $gameweekId;
+        $this->homeClubId = $homeClubId;
+        $this->awayClubId = $awayClubId;
+        $this->matchDate = $matchDate;
+        $this->status = $status;
+        $this->score = $score;
+    }
+
     public function validate(FixtureSpecificationChainInterface $specificationChain): void
     {
         try {

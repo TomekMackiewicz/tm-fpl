@@ -8,7 +8,9 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Fantasy\Fixtures\Domain\Aggregate\Fixture;
+use Fantasy\Fixtures\Domain\Exception\FixtureNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\FixtureRepositoryInterface;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<Fixture>
@@ -22,12 +24,23 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
         parent::__construct($registry, Fixture::class);
     }
 
+    public function get(Uuid $id): Fixture
+    {
+        $fixture = $this->entityManager->find(Fixture::class, $id);
+
+        if (!$fixture instanceof Fixture) {
+            throw FixtureNotFoundException::forId($id);
+        }
+
+        return $fixture;
+    }
+
     /**
      * @return array<int, array{
      *  id: string,
      *  gameweek_id: string,
-     *  home_club: string,
-     *  away_club: string,
+     *  home_club_name: string,
+     *  away_club_name: string,
      *  match_date: string,
      *  status: string,
      *  home_goals: int,
@@ -43,8 +56,8 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
             'SELECT
                 f.id,
                 f.gameweek_id,
-                hc.full_name AS home_club,
-                ac.full_name AS away_club,
+                hc.full_name AS home_club_name,
+                ac.full_name AS away_club_name,
                 f.match_date,
                 f.status,
                 f.home_goals,

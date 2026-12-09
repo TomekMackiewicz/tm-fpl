@@ -50,7 +50,9 @@ final class FixtureFormType extends AbstractType
             ])
             ->add('matchDate', DateTimeType::class, [
                 'widget' => 'single_text',
-                'input' => 'datetime_immutable',
+                'input' => 'string',
+                'input_format' => 'Y-m-d H:i',
+                'with_seconds' => false,
                 'label' => 'Date and time',
             ])
             ->add('status', ChoiceType::class, [
