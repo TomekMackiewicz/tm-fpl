@@ -4,16 +4,19 @@ declare(strict_types=1);
 
 namespace Fantasy\Fixtures\Application\Command\RegisterFixture;
 
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
+use Fantasy\Fixtures\Domain\ValueObject\Score;
+use Symfony\Component\Uid\Uuid;
+
 final readonly class RegisterFixtureCommand
 {
     public function __construct(
-        public string $gameweekId,
-        public string $homeClubId,
-        public string $awayClubId,
-        public string $matchDate,
-        public string $status,
-        public ?int $homeGoals = 0,
-        public ?int $awayGoals = 0,
+        public Uuid $gameweekId,
+        public Uuid $homeClubId,
+        public Uuid $awayClubId,
+        public \DateTimeImmutable $matchDate,
+        public FixtureStatus $status,
+        public Score $score,
     ) {
     }
 }

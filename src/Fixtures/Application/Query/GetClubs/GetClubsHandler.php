@@ -8,6 +8,7 @@ use Fantasy\Fixtures\Application\Dto\ClubListItemDto;
 use Fantasy\Fixtures\Domain\Aggregate\Club;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class GetClubsHandler
@@ -25,7 +26,7 @@ final readonly class GetClubsHandler
         $rows = $this->repository->getAll();
 
         return array_map(fn (Club $row): ClubListItemDto => new ClubListItemDto(
-            id: $row->getID()->toString(),
+            id: Uuid::fromString($row->getID()->toString()),
             fullName: $row->getFullName(),
             shortName: $row->getShortName(),
         ), $rows);

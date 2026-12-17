@@ -8,6 +8,7 @@ use Fantasy\Fixtures\Application\Dto\ClubListItemDto;
 use Fantasy\Fixtures\Application\Dto\PaginatedClubListDto;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class GetClubListHandler
@@ -23,7 +24,7 @@ final readonly class GetClubListHandler
         $total = $this->repository->countForAdminPanel();
 
         $clubs = array_map(fn (array $row): ClubListItemDto => new ClubListItemDto(
-            id: $row['id'],
+            id: Uuid::fromString($row['id']),
             fullName: $row['full_name'],
             shortName: $row['short_name'],
         ), $rows);

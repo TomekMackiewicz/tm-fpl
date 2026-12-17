@@ -39,13 +39,11 @@ final class EditPlayerHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditPlayerCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
-            'Erling',
-            'Haaland',
-            'FWD',
-            155,
-            'Active',
-            100,
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
+            PlayerName::fromStrings('Erling', 'Haaland'),
+            Position::from('FWD'),
+            Price::fromInt(155),
+            AvailabilityStatus::available(),
         );
 
         // Assert
@@ -74,13 +72,11 @@ final class EditPlayerHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditPlayerCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
-            '',
-            'Haaland',
-            'FWD',
-            155,
-            'Active',
-            100,
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
+            PlayerName::fromStrings('', 'Haaland'),
+            Position::from('FWD'),
+            Price::fromInt(155),
+            AvailabilityStatus::available(),
         );
         $player = Player::register(
             PlayerName::fromStrings('', 'Haaland'),
@@ -117,13 +113,11 @@ final class EditPlayerHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditPlayerCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
-            'Erling',
-            'Haaland',
-            'FWD',
-            155,
-            'Active',
-            100,
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
+            PlayerName::fromStrings('Erling', 'Haaland'),
+            Position::from('FWD'),
+            Price::fromInt(155),
+            AvailabilityStatus::available(),
         );
         $player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),

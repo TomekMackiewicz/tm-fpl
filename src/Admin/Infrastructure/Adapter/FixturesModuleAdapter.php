@@ -25,6 +25,8 @@ use Fantasy\Fixtures\Application\Query\GetClubList\GetClubListQuery;
 use Fantasy\Fixtures\Application\Query\GetClubs\GetClubsQuery;
 use Fantasy\Fixtures\Application\Query\GetFixture\GetFixtureQuery;
 use Fantasy\Fixtures\Application\Query\GetFixtureList\GetFixtureListQuery;
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
+use Fantasy\Fixtures\Domain\ValueObject\Score;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Uid\Uuid;
@@ -43,10 +45,10 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
     public function getClubForAdminPanel(string $id): AdminClubDto
     {
         /** @var ClubDto $clubDto */
-        $clubDto = $this->handle(new GetClubQuery($id));
+        $clubDto = $this->handle(new GetClubQuery(Uuid::fromString($id)));
 
         return new AdminClubDto(
-            $clubDto->id,
+            $clubDto->id->toString(),
             $clubDto->fullName,
             $clubDto->shortName,
         );
@@ -55,7 +57,7 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
     public function getFixtureForAdminPanel(string $id): AdminFixtureDto
     {
         /** @var FixtureDto $fixtureDto */
-        $fixtureDto = $this->handle(new GetFixtureQuery($id));
+        $fixtureDto = $this->handle(new GetFixtureQuery(Uuid::fromString($id)));
 
         return new AdminFixtureDto(
             id: $fixtureDto->id->toString(),
@@ -78,7 +80,7 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
         ));
 
         $clubs = array_map(fn (ClubListItemDto $club): AdminClubDto => new AdminClubDto(
-            $club->id,
+            $club->id->toString(),
             $club->fullName,
             $club->shortName,
         ), $paginatedClubListDto->clubs);
@@ -127,7 +129,7 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
         $clubs = $this->handle(new GetClubsQuery());
 
         return array_map(fn (ClubListItemDto $club): AdminClubDto => new AdminClubDto(
-            $club->id,
+            $club->id->toString(),
             $club->fullName,
             $club->shortName,
         ), $clubs);
@@ -144,20 +146,19 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
     public function createFixture(AdminFixtureDto $fixtureData): void
     {
         $this->commandBus->dispatch(new RegisterFixtureCommand(
-            $fixtureData->gameweekId,
-            $fixtureData->homeClubId,
-            $fixtureData->awayClubId,
-            (string) $fixtureData->matchDate,
-            $fixtureData->status,
-            $fixtureData->homeGoals,
-            $fixtureData->awayGoals,
+            Uuid::fromString($fixtureData->gameweekId),
+            Uuid::fromString($fixtureData->homeClubId),
+            Uuid::fromString($fixtureData->awayClubId),
+            new \DateTimeImmutable((string) $fixtureData->matchDate),
+            FixtureStatus::from($fixtureData->status),
+            Score::from($fixtureData->homeGoals, $fixtureData->awayGoals),
         ));
     }
 
     public function editClub(AdminClubDto $clubData): void
     {
         $this->commandBus->dispatch(new EditClubCommand(
-            $clubData->id,
+            Uuid::fromString($clubData->id),
             $clubData->fullName,
             $clubData->shortName,
         ));
@@ -166,14 +167,13 @@ final class FixturesModuleAdapter implements AdminFixtureProviderInterface
     public function editFixture(AdminFixtureDto $fixtureData): void
     {
         $this->commandBus->dispatch(new EditFixtureCommand(
-            $fixtureData->id,
-            $fixtureData->gameweekId,
-            $fixtureData->homeClubId,
-            $fixtureData->awayClubId,
-            (string) $fixtureData->matchDate,
-            $fixtureData->status,
-            $fixtureData->homeGoals,
-            $fixtureData->awayGoals,
+            Uuid::fromString($fixtureData->id),
+            Uuid::fromString($fixtureData->gameweekId),
+            Uuid::fromString($fixtureData->homeClubId),
+            Uuid::fromString($fixtureData->awayClubId),
+            new \DateTimeImmutable((string) $fixtureData->matchDate),
+            FixtureStatus::from($fixtureData->status),
+            Score::from($fixtureData->homeGoals, $fixtureData->awayGoals),
         ));
     }
 

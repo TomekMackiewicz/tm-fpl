@@ -12,6 +12,7 @@ use Fantasy\Fixtures\Domain\Exception\ClubNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
 
 final class GetClubHandlerTest extends TestCase
 {
@@ -28,7 +29,7 @@ final class GetClubHandlerTest extends TestCase
     public function testItThrowsExceptionIfClubNotFound(): void
     {
         // Arrange
-        $query = new GetClubQuery('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f');
+        $query = new GetClubQuery(Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'));
 
         // Assert
         $this->repository
@@ -46,7 +47,7 @@ final class GetClubHandlerTest extends TestCase
     public function testItGetsClub(): void
     {
         // Arrange
-        $query = new GetClubQuery('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f');
+        $query = new GetClubQuery(Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'));
         $club = Club::register(
             'Manchester United',
             'MUN'
@@ -65,7 +66,7 @@ final class GetClubHandlerTest extends TestCase
         // Assert
         $this->assertEquals(
             new ClubDto(
-                $club->getId()->toString(),
+                $club->getId(),
                 'Manchester United',
                 'MUN'
             ),

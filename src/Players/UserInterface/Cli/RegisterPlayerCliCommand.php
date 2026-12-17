@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Fantasy\Players\UserInterface\Cli;
 
 use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand as ApplicationRegisterPlayerCommand;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -12,6 +16,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Uid\Uuid;
 
 #[AsCommand(
     name: 'fantasy:player:register',
@@ -34,9 +39,7 @@ final class RegisterPlayerCliCommand extends Command
             ->addArgument('price', InputArgument::REQUIRED)
             ->addArgument('statusType', InputArgument::REQUIRED)
             ->addArgument('chanceOfPlaying', InputArgument::REQUIRED)
-            ->addArgument('clubId')
-            ->addArgument('expectedReturnGW')
-            ->addArgument('description');
+            ->addArgument('clubId');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -55,24 +58,19 @@ final class RegisterPlayerCliCommand extends Command
         $statusType = $input->getArgument('statusType');
         /** @var int $chanceOfPlaying */
         $chanceOfPlaying = $input->getArgument('chanceOfPlaying');
-        /** @var string $clubId */
+        /** @var ?string $clubId */
         $clubId = $input->getArgument('clubId');
-        /** @var int $expectedReturnGW */
-        $expectedReturnGW = $input->getArgument('expectedReturnGW');
-        /** @var string $description */
-        $description = $input->getArgument('description');
 
         try {
             $command = new ApplicationRegisterPlayerCommand(
-                firstName: $firstName,
-                lastName: $lastName,
-                positionCode: $positionCode,
-                initialPrice: $initialPrice,
-                statusType: $statusType,
-                chanceOfPlaying: $chanceOfPlaying,
-                clubId: $clubId, // Optional
-                expectedReturnGW: $expectedReturnGW, // Optional
-                description: $description, // Optional
+                name: PlayerName::fromStrings($firstName, $lastName),
+                position: Position::from($positionCode),
+                initialPrice: Price::fromInt($initialPrice),
+                availabilityStatus: AvailabilityStatus::custom(
+                    $statusType,
+                    $chanceOfPlaying,
+                ),
+                clubId: null !== $clubId ? Uuid::fromString($clubId) : null,
             );
 
             $this->commandBus->dispatch($command);

@@ -7,10 +7,7 @@ namespace Fantasy\Fixtures\Application\Command\RegisterFixture;
 use Fantasy\Fixtures\Domain\Aggregate\Fixture;
 use Fantasy\Fixtures\Domain\Repository\FixtureRepositoryInterface;
 use Fantasy\Fixtures\Domain\Specification\FixtureSpecificationChainInterface;
-use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
-use Fantasy\Fixtures\Domain\ValueObject\Score;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class RegisterFixtureHandler
@@ -24,12 +21,12 @@ final readonly class RegisterFixtureHandler
     public function __invoke(RegisterFixtureCommand $command): void
     {
         $fixture = Fixture::register(
-            Uuid::fromString($command->gameweekId),
-            Uuid::fromString($command->homeClubId),
-            Uuid::fromString($command->awayClubId),
-            new \DateTimeImmutable($command->matchDate),
-            FixtureStatus::from($command->status),
-            Score::from($command->homeGoals, $command->awayGoals),
+            $command->gameweekId,
+            $command->homeClubId,
+            $command->awayClubId,
+            $command->matchDate,
+            $command->status,
+            $command->score,
         );
 
         $fixture->validate($this->specificationChain);

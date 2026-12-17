@@ -33,7 +33,7 @@ final class GetPlayerHandlerTest extends TestCase
     public function testItThrowsExceptionIfPlayerNotFound(): void
     {
         // Arrange
-        $query = new GetPlayerQuery('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f');
+        $query = new GetPlayerQuery(Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'));
 
         // Assert
         $this->repository
@@ -51,7 +51,7 @@ final class GetPlayerHandlerTest extends TestCase
     public function testItGetsPlayer(): void
     {
         // Arrange
-        $query = new GetPlayerQuery('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f');
+        $query = new GetPlayerQuery(Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'));
         $clubId = Uuid::v7();
         $player = Player::register(
             PlayerName::fromStrings('Erling', 'Haaland'),
@@ -74,13 +74,11 @@ final class GetPlayerHandlerTest extends TestCase
         // Assert
         $this->assertEquals(
             new PlayerDto(
-                $player->getId()->toString(),
-                'Erling',
-                'Haaland',
-                'FWD',
-                145,
-                'Injured',
-                25,
+                $player->getId(),
+                PlayerName::fromStrings('Erling', 'Haaland'),
+                Position::from('FWD'),
+                Price::fromInt(145),
+                AvailabilityStatus::custom('Injured', 25),
                 $clubId,
             ),
             $result,

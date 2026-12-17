@@ -15,6 +15,10 @@ use Fantasy\Players\Application\Dto\PlayerDto;
 use Fantasy\Players\Application\Dto\PlayerListItemDto;
 use Fantasy\Players\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Uid\Uuid;
@@ -33,16 +37,16 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
     public function getPlayerForAdminPanel(string $id): AdminPlayerDto
     {
         /** @var PlayerDto $playerDto */
-        $playerDto = $this->handle(new GetPlayerQuery($id));
+        $playerDto = $this->handle(new GetPlayerQuery(Uuid::fromString($id)));
 
         return new AdminPlayerDto(
-            id: $playerDto->id,
-            firstName: $playerDto->firstName,
-            lastName: $playerDto->lastName,
-            position: $playerDto->position,
-            priceInTenths: $playerDto->priceInTenths,
-            availabilityStatus: $playerDto->availabilityStatus,
-            chanceOfPlaying: $playerDto->chanceOfPlaying,
+            id: $playerDto->id->toString(),
+            firstName: $playerDto->name->firstName(),
+            lastName: $playerDto->name->lastName(),
+            position: $playerDto->position->value,
+            priceInTenths: $playerDto->price->inTenths(),
+            availabilityStatus: $playerDto->availabilityStatus->type(),
+            chanceOfPlaying: $playerDto->availabilityStatus->chance(),
             clubId: $playerDto->clubId?->toString(),
         );
     }
@@ -60,13 +64,13 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
         ));
 
         $players = array_map(fn (PlayerListItemDto $player): AdminPlayerDto => new AdminPlayerDto(
-            id: $player->id,
-            firstName: $player->firstName,
-            lastName: $player->lastName,
-            position: $player->position,
-            priceInTenths: $player->priceInTenths,
-            availabilityStatus: $player->availabilityStatus,
-            chanceOfPlaying: $player->chanceOfPlaying,
+            id: $player->id->toString(),
+            firstName: $player->name->firstName(),
+            lastName: $player->name->lastName(),
+            position: $player->position->value,
+            priceInTenths: $player->price->inTenths(),
+            availabilityStatus: $player->availabilityStatus->type(),
+            chanceOfPlaying: $player->availabilityStatus->chance(),
             clubName: $player->clubName,
         ), $paginatedPlayerListDto->players);
 
@@ -81,27 +85,29 @@ final class PlayersModuleAdapter implements AdminPlayerProviderInterface
     public function createPlayer(AdminPlayerDto $playerData): void
     {
         $this->commandBus->dispatch(new RegisterPlayerCommand(
-            firstName: $playerData->firstName,
-            lastName: $playerData->lastName,
-            positionCode: $playerData->position,
-            initialPrice: $playerData->priceInTenths,
-            statusType: $playerData->availabilityStatus,
-            chanceOfPlaying: $playerData->chanceOfPlaying,
-            clubId: $playerData->clubId,
+            name: PlayerName::fromStrings($playerData->firstName, $playerData->lastName),
+            position: Position::from($playerData->position),
+            initialPrice: Price::fromInt($playerData->priceInTenths),
+            availabilityStatus: AvailabilityStatus::custom(
+                $playerData->availabilityStatus,
+                $playerData->chanceOfPlaying,
+            ),
+            clubId: null !== $playerData->clubId ? Uuid::fromString($playerData->clubId) : null,
         ));
     }
 
     public function editPlayer(AdminPlayerDto $playerData): void
     {
         $this->commandBus->dispatch(new EditPlayerCommand(
-            id: $playerData->id,
-            firstName: $playerData->firstName,
-            lastName: $playerData->lastName,
-            position: $playerData->position,
-            priceInTenths: $playerData->priceInTenths,
-            availabilityStatus: $playerData->availabilityStatus,
-            chanceOfPlaying: $playerData->chanceOfPlaying,
-            clubId: $playerData->clubId,
+            id: Uuid::fromString($playerData->id),
+            name: PlayerName::fromStrings($playerData->firstName, $playerData->lastName),
+            position: Position::from($playerData->position),
+            price: Price::fromInt($playerData->priceInTenths),
+            availabilityStatus: AvailabilityStatus::custom(
+                $playerData->availabilityStatus,
+                $playerData->chanceOfPlaying,
+            ),
+            clubId: null !== $playerData->clubId ? Uuid::fromString($playerData->clubId) : null,
         ));
     }
 

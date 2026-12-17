@@ -8,12 +8,7 @@ use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Exception\PlayerNotFoundException;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\EditPlayerSpecificationChainInterface;
-use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
-use Fantasy\Players\Domain\ValueObject\PlayerName;
-use Fantasy\Players\Domain\ValueObject\Position;
-use Fantasy\Players\Domain\ValueObject\Price;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class EditPlayerHandler
@@ -26,28 +21,18 @@ final readonly class EditPlayerHandler
 
     public function __invoke(EditPlayerCommand $command): void
     {
-        $id = Uuid::fromString($command->id);
-        $player = $this->playerRepository->get($id);
+        $player = $this->playerRepository->get($command->id);
 
         if (!$player instanceof Player) {
-            throw PlayerNotFoundException::forId($id);
+            throw PlayerNotFoundException::forId($command->id);
         }
 
-        $name = PlayerName::fromStrings($command->firstName, $command->lastName);
-        $position = Position::from($command->position);
-        $price = Price::fromInt($command->priceInTenths);
-        $availabilityStatus = AvailabilityStatus::custom(
-            $command->availabilityStatus,
-            $command->chanceOfPlaying,
-        );
-        $clubId = null !== $command->clubId ? Uuid::fromString($command->clubId) : null;
-
         $player->edit(
-            $name,
-            $position,
-            $price,
-            $availabilityStatus,
-            $clubId,
+            $command->name,
+            $command->position,
+            $command->price,
+            $command->availabilityStatus,
+            $command->clubId,
         );
 
         $player->validateUpdate($this->specificationChain);

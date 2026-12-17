@@ -17,6 +17,10 @@ use Fantasy\Players\Application\Query\GetPlayer\GetPlayerHandler;
 use Fantasy\Players\Application\Query\GetPlayer\GetPlayerQuery;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListHandler;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -28,16 +32,15 @@ final class PlayersModuleAdapterTest extends TestCase
     public function testItGetsPlayerForAdminPanel(): void
     {
         // Arrange
-        $playerId = '123e4567-e89b-12d3-a456-426614174000';
+        // $playerId = Uuid::v7();
+        $playerId = Uuid::fromString('123e4567-e89b-12d3-a456-426614174000');
         $clubId = Uuid::v7();
         $playerDto = new PlayerDto(
             $playerId,
-            'Erling',
-            'Haaland',
-            'FWD',
-            150,
-            'Available',
-            100,
+            PlayerName::fromStrings('Erling', 'Haaland'),
+            Position::from('FWD'),
+            Price::fromInt(150),
+            AvailabilityStatus::available(),
             $clubId,
         );
         $messageBusMock = $this->createMock(MessageBusInterface::class);
@@ -46,7 +49,7 @@ final class PlayersModuleAdapterTest extends TestCase
         ]);
         $messageBusMock->expects($this->once())
             ->method('dispatch')
-            ->with($this->callback(fn (GetPlayerQuery $query): bool => $query->id === $playerId))
+            ->with($this->callback(fn (GetPlayerQuery $query): bool => $query->id->equals($playerId)))
             ->willReturn($envelope);
         $adapter = new PlayersModuleAdapter(
             $this->createStub(MessageBusInterface::class),
@@ -54,32 +57,30 @@ final class PlayersModuleAdapterTest extends TestCase
         );
 
         // Act
-        $result = $adapter->getPlayerForAdminPanel($playerId);
+        $result = $adapter->getPlayerForAdminPanel($playerId->toString());
 
         // Assert
         $this->assertInstanceOf(AdminPlayerDto::class, $result);
-        $this->assertSame($playerId, $result->id);
-        $this->assertSame($playerDto->firstName, $result->firstName);
-        $this->assertSame($playerDto->lastName, $result->lastName);
-        $this->assertSame($playerDto->position, $result->position);
-        $this->assertSame($playerDto->priceInTenths, $result->priceInTenths);
-        $this->assertSame($playerDto->availabilityStatus, $result->availabilityStatus);
-        $this->assertSame($playerDto->chanceOfPlaying, $result->chanceOfPlaying);
+        $this->assertSame($playerId->toString(), $result->id);
+        $this->assertSame($playerDto->name->firstName(), $result->firstName);
+        $this->assertSame($playerDto->name->lastName(), $result->lastName);
+        $this->assertSame($playerDto->position->value, $result->position);
+        $this->assertSame($playerDto->price->inTenths(), $result->priceInTenths);
+        $this->assertSame($playerDto->availabilityStatus->type(), $result->availabilityStatus);
+        $this->assertSame($playerDto->availabilityStatus->chance(), $result->chanceOfPlaying);
         $this->assertSame($playerDto->clubId?->toString(), $result->clubId);
     }
 
     public function testItGetsListForAdminPanel(): void
     {
         // Arrange
-        $playerId = '123e4567-e89b-12d3-a456-426614174000';
+        $playerId = Uuid::fromString('01a067ff-96bd-700e-a744-413e54072458');
         $playerListItemDto = new PlayerListItemDto(
             $playerId,
-            'Erling',
-            'Haaland',
-            'FWD',
-            150,
-            'Available',
-            100,
+            PlayerName::fromStrings('Erling', 'Haaland'),
+            Position::from('FWD'),
+            Price::fromInt(150),
+            AvailabilityStatus::available(),
             '01a067ff-96bd-700e-a744-413e54072458',
         );
         $paginatedPlayerListDto = new PaginatedPlayerListDto(
@@ -119,13 +120,13 @@ final class PlayersModuleAdapterTest extends TestCase
         $this->assertSame(10, $result->limit);
         $this->assertCount(1, $result->players);
         $this->assertInstanceOf(AdminPlayerDto::class, $mappedPlayer);
-        $this->assertSame($playerListItemDto->id, $mappedPlayer->id);
-        $this->assertSame($playerListItemDto->firstName, $mappedPlayer->firstName);
-        $this->assertSame($playerListItemDto->lastName, $mappedPlayer->lastName);
-        $this->assertSame($playerListItemDto->position, $mappedPlayer->position);
-        $this->assertSame($playerListItemDto->priceInTenths, $mappedPlayer->priceInTenths);
-        $this->assertSame($playerListItemDto->availabilityStatus, $mappedPlayer->availabilityStatus);
-        $this->assertSame($playerListItemDto->chanceOfPlaying, $mappedPlayer->chanceOfPlaying);
+        $this->assertSame($playerListItemDto->id->toString(), $mappedPlayer->id);
+        $this->assertSame($playerListItemDto->name->firstName(), $mappedPlayer->firstName);
+        $this->assertSame($playerListItemDto->name->lastName(), $mappedPlayer->lastName);
+        $this->assertSame($playerListItemDto->position->value, $mappedPlayer->position);
+        $this->assertSame($playerListItemDto->price->inTenths(), $mappedPlayer->priceInTenths);
+        $this->assertSame($playerListItemDto->availabilityStatus->type(), $mappedPlayer->availabilityStatus);
+        $this->assertSame($playerListItemDto->availabilityStatus->chance(), $mappedPlayer->chanceOfPlaying);
         $this->assertSame($playerListItemDto->clubName, $mappedPlayer->clubName);
     }
 
@@ -137,25 +138,24 @@ final class PlayersModuleAdapterTest extends TestCase
             lastName: 'Haaland',
             position: 'FWD',
             priceInTenths: 150,
-            availabilityStatus: 'AVAILABLE',
+            availabilityStatus: 'Available',
             chanceOfPlaying: 100,
             clubId: '01a067ff-96bd-700e-a744-413e54072458'
         );
         $commandBusMock = $this->createMock(MessageBusInterface::class);
 
-        // Act
+        // Assert
         $commandBusMock->expects($this->once())
             ->method('dispatch')
-            ->with($this->callback(fn (RegisterPlayerCommand $command): bool => $command->firstName === $dto->firstName
-                && $command->lastName === $dto->lastName
-                && $command->positionCode === $dto->position
-                && $command->initialPrice === $dto->priceInTenths
-                && $command->statusType === $dto->availabilityStatus
-                && $command->chanceOfPlaying === $dto->chanceOfPlaying
-                && $command->clubId === $dto->clubId))
+            ->with($this->callback(fn (RegisterPlayerCommand $command): bool => $command->name->firstName() === $dto->firstName
+                && $command->name->lastName() === $dto->lastName
+                && $command->position->value === $dto->position
+                && $command->initialPrice->inTenths() === $dto->priceInTenths
+                && $command->availabilityStatus->type() === $dto->availabilityStatus
+                && $command->availabilityStatus->chance() === $dto->chanceOfPlaying
+                && $command->clubId?->toString() === $dto->clubId))
             ->willReturn(new Envelope(new \stdClass()));
 
-        // Act
         $adapter = new PlayersModuleAdapter(
             $commandBusMock,
             $this->createStub(MessageBusInterface::class),
@@ -173,22 +173,22 @@ final class PlayersModuleAdapterTest extends TestCase
             lastName: 'Haaland',
             position: 'FWD',
             priceInTenths: 150,
-            availabilityStatus: 'AVAILABLE',
+            availabilityStatus: 'Available',
             chanceOfPlaying: 100,
             clubId: '01a067ff-96bd-700e-a744-413e54072458'
         );
         $commandBusMock = $this->createMock(MessageBusInterface::class);
 
-        // Act
+        // Assert
         $commandBusMock->expects($this->once())
             ->method('dispatch')
-            ->with($this->callback(fn (EditPlayerCommand $command): bool => $command->firstName === $dto->firstName
-                && $command->lastName === $dto->lastName
-                && $command->position === $dto->position
-                && $command->priceInTenths === $dto->priceInTenths
-                && $command->availabilityStatus === $dto->availabilityStatus
-                && $command->chanceOfPlaying === $dto->chanceOfPlaying
-                && $command->clubId === $dto->clubId))
+            ->with($this->callback(fn (EditPlayerCommand $command): bool => $command->name->firstName() === $dto->firstName
+                && $command->name->lastName() === $dto->lastName
+                && $command->position->value === $dto->position
+                && $command->price->inTenths() === $dto->priceInTenths
+                && $command->availabilityStatus->type() === $dto->availabilityStatus
+                && $command->availabilityStatus->chance() === $dto->chanceOfPlaying
+                && $command->clubId?->toString() === $dto->clubId))
             ->willReturn(new Envelope(new \stdClass()));
 
         // Act

@@ -9,8 +9,13 @@ use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerHandler;
 use Fantasy\Players\Domain\Aggregate\Player;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
 use Fantasy\Players\Domain\Specification\RegisterPlayerSpecificationChainInterface;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
 
 final class RegisterPlayerHandlerTest extends TestCase
 {
@@ -34,14 +39,11 @@ final class RegisterPlayerHandlerTest extends TestCase
     {
         // Arrange
         $command = new RegisterPlayerCommand(
-            firstName: 'Erling',
-            lastName: 'Haaland',
-            positionCode: 'FWD',
-            initialPrice: 140,
-            statusType: 'Available',
-            chanceOfPlaying: 100,
-            displayName: 'Haaland',
-            clubId: '01a140b3-fdf4-758b-9d46-251f41268a78',
+            name: PlayerName::fromStrings('Erling', 'Haaland'),
+            position: Position::from('FWD'),
+            initialPrice: Price::fromInt(140),
+            availabilityStatus: AvailabilityStatus::available(),
+            clubId: Uuid::fromString('01a140b3-fdf4-758b-9d46-251f41268a78'),
         );
 
         // Assert
@@ -62,14 +64,11 @@ final class RegisterPlayerHandlerTest extends TestCase
     {
         // Arrange
         $command = new RegisterPlayerCommand(
-            firstName: 'Erling',
-            lastName: 'Haaland',
-            positionCode: 'FWD',
-            initialPrice: 140,
-            statusType: 'Available',
-            chanceOfPlaying: 100,
-            displayName: 'Haaland',
-            clubId: '01a140b3-fdf4-758b-9d46-251f41268a78',
+            name: PlayerName::fromStrings('Erling', 'Haaland'),
+            position: Position::from('FWD'),
+            initialPrice: Price::fromInt(140),
+            availabilityStatus: AvailabilityStatus::available(),
+            clubId: Uuid::fromString('01a140b3-fdf4-758b-9d46-251f41268a78'),
         );
 
         $this->specificationChainMock

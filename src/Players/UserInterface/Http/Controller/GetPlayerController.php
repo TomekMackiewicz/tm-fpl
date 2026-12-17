@@ -16,6 +16,7 @@ use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
 #[AsController]
 final class GetPlayerController
@@ -65,7 +66,7 @@ final class GetPlayerController
     {
         try {
             /** @var PlayerDto $player */
-            $player = $this->handle(new GetPlayerQuery($id));
+            $player = $this->handle(new GetPlayerQuery(Uuid::fromString($id)));
 
             return new JsonResponse($player, Response::HTTP_OK);
         } catch (\Throwable $e) {

@@ -9,8 +9,13 @@ use Fantasy\Players\Application\Dto\PlayerListItemDto;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListHandler;
 use Fantasy\Players\Application\Query\GetPlayerList\GetPlayerListQuery;
 use Fantasy\Players\Domain\Repository\PlayerRepositoryInterface;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
 
 final class GetPlayerListHandlerTest extends TestCase
 {
@@ -61,23 +66,19 @@ final class GetPlayerListHandlerTest extends TestCase
         ];
         $this->playersDTOs = [
             new PlayerListItemDto(
-                '01a067ff-9703-7262-ba72-468186a1541d',
-                'Erling',
-                'Haaland',
-                'FWD',
-                150,
-                'Available',
-                100,
+                Uuid::fromString('01a067ff-9703-7262-ba72-468186a1541d'),
+                PlayerName::fromStrings('Erling', 'Haaland'),
+                Position::from('FWD'),
+                Price::fromInt(150),
+                AvailabilityStatus::available(),
                 'Manchester City',
             ),
             new PlayerListItemDto(
-                '01a0687b-e583-7748-b026-43687ccc68b1',
-                'Cole',
-                'Palmer',
-                'MID',
-                100,
-                'Available',
-                100,
+                Uuid::fromString('01a0687b-e583-7748-b026-43687ccc68b1'),
+                PlayerName::fromStrings('Cole', 'Palmer'),
+                Position::from('MID'),
+                Price::fromInt(100),
+                AvailabilityStatus::available(),
                 'Chelsea',
             ),
         ];

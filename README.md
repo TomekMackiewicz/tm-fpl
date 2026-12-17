@@ -1,5 +1,7 @@
 # WORK IN PROGRESS
 
+PlayerDto - PlayerListItemDto
+
 # USEFUL COMMANDS
 
 ## COMMAND

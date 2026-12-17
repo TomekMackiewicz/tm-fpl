@@ -11,6 +11,7 @@ use Fantasy\Fixtures\Application\Query\GetClubList\GetClubListQuery;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
 
 final class GetClubListHandlerTest extends TestCase
 {
@@ -46,12 +47,12 @@ final class GetClubListHandlerTest extends TestCase
         ];
         $this->clubsDTOs = [
             new ClubListItemDto(
-                '01a067ff-9703-7262-ba72-468186a1541d',
+                Uuid::fromString('01a067ff-9703-7262-ba72-468186a1541d'),
                 'Arsenal',
                 'ARS',
             ),
             new ClubListItemDto(
-                '01a0687b-e583-7748-b026-43687ccc68b1',
+                Uuid::fromString('01a0687b-e583-7748-b026-43687ccc68b1'),
                 'Chelsea',
                 'CHE',
             ),

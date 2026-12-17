@@ -11,6 +11,7 @@ use Fantasy\Fixtures\Domain\Exception\ClubNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
 
 final class EditClubHandlerTest extends TestCase
 {
@@ -30,7 +31,7 @@ final class EditClubHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditClubCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
             'Manchester United',
             'MUN',
         );
@@ -57,7 +58,7 @@ final class EditClubHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditClubCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
             'Manchestrer United',
             '',
         );
@@ -88,7 +89,7 @@ final class EditClubHandlerTest extends TestCase
     {
         // Arrange
         $command = new EditClubCommand(
-            '01a0cf8d-ce3c-71a8-bfe0-74e113fd113f',
+            Uuid::fromString('01a0cf8d-ce3c-71a8-bfe0-74e113fd113f'),
             'Manchestrer United',
             'MUN',
         );

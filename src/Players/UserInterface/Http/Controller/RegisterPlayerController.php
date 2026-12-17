@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Fantasy\Players\UserInterface\Http\Controller;
 
 use Fantasy\Players\Application\Command\RegisterPlayer\RegisterPlayerCommand;
+use Fantasy\Players\Domain\ValueObject\AvailabilityStatus;
+use Fantasy\Players\Domain\ValueObject\PlayerName;
+use Fantasy\Players\Domain\ValueObject\Position;
+use Fantasy\Players\Domain\ValueObject\Price;
 use OpenApi\Attributes as OA;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -13,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\Uuid;
 
 #[AsController]
 final readonly class RegisterPlayerController
@@ -87,16 +92,14 @@ final readonly class RegisterPlayerController
 
         try {
             $command = new RegisterPlayerCommand(
-                firstName: $data['firstName'],
-                lastName: $data['lastName'],
-                positionCode: $data['positionCode'],
-                initialPrice: (int) $data['initialPrice'],
-                statusType: $data['statusType'],
-                chanceOfPlaying: (int) $data['chanceOfPlaying'],
-                displayName: $data['displayName'],
-                clubId: $data['clubId'],
-                expectedReturnGW: (int) $data['expectedReturnGW'],
-                description: (string) $data['description'],
+                name: PlayerName::fromStrings($data['firstName'], $data['lastName']),
+                position: Position::from($data['positionCode']),
+                initialPrice: Price::fromInt($data['initialPrice']),
+                availabilityStatus: AvailabilityStatus::custom(
+                    $data['statusType'],
+                    $data['chanceOfPlaying'],
+                ),
+                clubId: null !== $data['clubId'] ? Uuid::fromString($data['clubId']) : null,
             );
 
             $this->commandBus->dispatch($command);

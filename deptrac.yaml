@@ -142,6 +142,7 @@ deptrac:
     Players_UserInterface:
       - Players_Application
       - Players_Domain
+      - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorOpenApi
@@ -173,8 +174,10 @@ deptrac:
       - VendorDoctrine
       - Players_Application
       - Players_Domain
+      - Players_Domain_VO
       - Fixtures_Application
       - Fixtures_Domain
+      - Fixtures_Domain_VO
 
     Admin_UserInterface:
       - Admin_Application

@@ -9,7 +9,6 @@ use Fantasy\Fixtures\Domain\Aggregate\Club;
 use Fantasy\Fixtures\Domain\Exception\ClubNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\ClubRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use Symfony\Component\Uid\Uuid;
 
 #[AsMessageHandler]
 final readonly class GetClubHandler
@@ -21,15 +20,14 @@ final readonly class GetClubHandler
 
     public function __invoke(GetClubQuery $query): ClubDto
     {
-        $id = Uuid::fromString($query->id);
-        $club = $this->repository->get($id);
+        $club = $this->repository->get($query->id);
 
         if (!$club instanceof Club) {
-            throw ClubNotFoundException::forId($id);
+            throw ClubNotFoundException::forId($query->id);
         }
 
         return new ClubDto(
-            $club->getId()->toString(),
+            $club->getId(),
             $club->getFullName(),
             $club->getShortName(),
         );
