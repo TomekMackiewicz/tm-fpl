@@ -23,7 +23,7 @@ services:
             - '../src/**/Domain/ValueObject/'
             - '../src/**/Domain/Event/'
             - '../src/**/Domain/Exception/'
-
+    # TODO - not needed?
     Fantasy\Players\Domain\Repository\PlayerRepositoryInterface: '@Fantasy\Players\Infrastructure\Repository\PlayerRepository'
 
     # add more service definitions when explicit configuration is needed

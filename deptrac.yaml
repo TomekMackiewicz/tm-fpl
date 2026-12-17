@@ -141,7 +141,7 @@ deptrac:
 
     Players_UserInterface:
       - Players_Application
-      - Players_Domain
+      - Players_Domain # TODO - exceptions as separate layer
       - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
@@ -216,10 +216,12 @@ deptrac:
 
     Fixtures_UserInterface:
       - Fixtures_Application
+      - Fixtures_Domain # TODO - exceptions as separate layer - like Fixtures_Domain_VO
       - SharedKernel
       - VendorSymfony
       - VendorOpenApi
       - VendorPsr
+      - VendorDoctrine
 
     SharedKernel: []
 

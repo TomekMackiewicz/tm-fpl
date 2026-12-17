@@ -22,7 +22,7 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Players/Infrastructure/Resources/config/doctrine'
                 prefix: 'Fantasy\Players\Domain'
                 alias: Players
-            Clubs:
+            Clubs: # TODO - split Clubs / Fixtures
                 type: xml
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Fixtures/Infrastructure/Resources/config/doctrine'
