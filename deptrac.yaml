@@ -14,6 +14,11 @@ deptrac:
         - type: directory
           value: src/Fixtures/Domain/ValueObject/.*
 
+    - name: Fixtures_Domain_Exception
+      collectors:
+        - type: directory
+          value: src/Fixtures/Domain/Exception/.*
+
     - name: Fixtures_Domain
       collectors:
         - type: bool
@@ -23,6 +28,8 @@ deptrac:
           must_not:
             - type: directory
               value: src/Fixtures/Domain/ValueObject/.*
+            - type: directory
+              value: src/Fixtures/Domain/Exception/.*
 
     - name: Fixtures_Application
       collectors:
@@ -44,6 +51,11 @@ deptrac:
         - type: directory
           value: src/Players/Domain/ValueObject/.*
 
+    - name: Players_Domain_Exception
+      collectors:
+        - type: directory
+          value: src/Players/Domain/Exception/.*
+
     - name: Players_Domain
       collectors:
         - type: bool
@@ -53,6 +65,8 @@ deptrac:
           must_not:
             - type: directory
               value: src/Players/Domain/ValueObject/.*
+            - type: directory
+              value: src/Players/Domain/Exception/.*
 
     - name: Players_Application
       collectors:
@@ -122,12 +136,18 @@ deptrac:
   ruleset:
     Players_Domain:
       - Players_Domain_VO
+      - Players_Domain_Exception
       - SharedKernel
       - VendorSymfony
+
+    Players_Domain_Exception:
+      - VendorSymfony
+      - Players_Domain_VO
 
     Players_Application:
       - Players_Domain
       - Players_Domain_VO
+      - Players_Domain_Exception
       - SharedKernel
       - VendorSymfony
 
@@ -135,13 +155,14 @@ deptrac:
       - Players_Application
       - Players_Domain
       - Players_Domain_VO
+      - Players_Domain_Exception
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine
 
     Players_UserInterface:
       - Players_Application
-      - Players_Domain # TODO - exceptions as separate layer
+      - Players_Domain_Exception
       - Players_Domain_VO
       - SharedKernel
       - VendorSymfony
@@ -188,13 +209,18 @@ deptrac:
 
     Fixtures_Domain:
       - Fixtures_Domain_VO
+      - Fixtures_Domain_Exception
       - SharedKernel
       - VendorSymfony
       - VendorPsr
 
+    Fixtures_Domain_Exception:
+      - VendorSymfony
+
     Fixtures_Application:
       - Fixtures_Domain
       - Fixtures_Domain_VO
+      - Fixtures_Domain_Exception
       - SharedKernel
       - VendorSymfony
       - VendorPsr
@@ -203,6 +229,7 @@ deptrac:
       - Fixtures_Application
       - Fixtures_Domain
       - Fixtures_Domain_VO
+      - Fixtures_Domain_Exception
       - SharedKernel
       - VendorSymfony
       - VendorDoctrine
@@ -217,7 +244,7 @@ deptrac:
 
     Fixtures_UserInterface:
       - Fixtures_Application
-      - Fixtures_Domain # TODO - exceptions as separate layer - like Fixtures_Domain_VO
+      - Fixtures_Domain_Exception
       - SharedKernel
       - VendorSymfony
       - VendorOpenApi
