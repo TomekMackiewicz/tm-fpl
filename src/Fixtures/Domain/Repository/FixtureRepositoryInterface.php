@@ -32,4 +32,14 @@ interface FixtureRepositoryInterface
     public function countForAdminPanel(): int;
 
     public function save(Fixture $fixture): void;
+
+    /**
+     * @return Fixture[]
+     */
+    public function findScheduledFixturesToStart(\DateTimeImmutable $now): array;
+
+    /**
+     * @return Fixture[]
+     */
+    public function findLiveFixturesToFinish(\DateTimeImmutable $threshold): array;
 }

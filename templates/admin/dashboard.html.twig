@@ -3,6 +3,21 @@
 {% block page_title %}Dashboard{% endblock %}
 
 {% block admin_content %}
+
+{% if alerts is not empty %}
+    <div class="mb-4">
+        <h5 class="mb-3">Info & Alerts</h5>
+        {% for alert in alerts %}
+            <div class="alert alert-{{ alert.type }} d-flex justify-content-between align-items-center shadow-sm" role="alert">
+                <span>{{ alert.message }}</span>
+                <a href="{{ path('fpl_admin_fixtures_edit', {id: alert.fixtureId}) }}" class="btn btn-sm btn-outline-dark">
+                    Edytuj mecz
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
 <div class="row g-4">
     <div class="col-md-4">
         <div class="card text-white bg-primary shadow-sm">

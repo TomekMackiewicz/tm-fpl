@@ -86,3 +86,7 @@ Compile: npm run dev
 ## GIT
 
 git push -u origin master
+
+## SCHEDULER
+
+bin/console messenger:consume scheduler_fixtures -vv

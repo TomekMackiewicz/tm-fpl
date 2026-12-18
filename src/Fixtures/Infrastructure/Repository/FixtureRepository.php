@@ -10,6 +10,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Fantasy\Fixtures\Domain\Aggregate\Fixture;
 use Fantasy\Fixtures\Domain\Exception\FixtureNotFoundException;
 use Fantasy\Fixtures\Domain\Repository\FixtureRepositoryInterface;
+use Fantasy\Fixtures\Domain\ValueObject\FixtureStatus;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -90,5 +91,31 @@ final class FixtureRepository extends ServiceEntityRepository implements Fixture
     {
         $this->entityManager->persist($fixture);
         $this->entityManager->flush();
+    }
+
+    public function findScheduledFixturesToStart(\DateTimeImmutable $now): array
+    {
+        // @phpstan-ignore-next-line
+        return $this->createQueryBuilder('f')
+            ->where('f.status = :status')
+            ->andWhere('f.matchDate <= :now')
+            ->setParameter('status', FixtureStatus::SCHEDULED)
+            ->setParameter('now', $now)
+            ->orderBy('f.matchDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findLiveFixturesToFinish(\DateTimeImmutable $threshold): array
+    {
+        // @phpstan-ignore-next-line
+        return $this->createQueryBuilder('f')
+            ->where('f.status = :status')
+            ->andWhere('f.matchDate <= :threshold')
+            ->setParameter('status', FixtureStatus::LIVE)
+            ->setParameter('threshold', $threshold)
+            ->orderBy('f.matchDate', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 }
