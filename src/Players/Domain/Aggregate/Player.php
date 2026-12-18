@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Fantasy\Players\Domain\Aggregate;
 
 use Fantasy\Players\Domain\Exception\ChanceOfPlayingOutOfAllowedPercentagesException;
+use Fantasy\Players\Domain\Exception\InvalidStatusTypeException;
 use Fantasy\Players\Domain\Exception\PlayerPriceOutOfRangeException;
 use Fantasy\Players\Domain\Exception\PlayerRegistrationException;
 use Fantasy\Players\Domain\Exception\PlayerUpdateException;
@@ -150,6 +151,8 @@ class Player
         try {
             $statusTypeSpecification->isSatisfiedBy($this);
             $chanceOfPlayingSpecification->isSatisfiedBy($this);
+        } catch (InvalidStatusTypeException $e) {
+            throw new InvalidStatusTypeException(sprintf('player.update_availability_status.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         } catch (\Exception $e) {
             throw new ChanceOfPlayingOutOfAllowedPercentagesException(sprintf('player.update_availability_status.error. Reason: %s', $e->getMessage()), $e->getCode(), $e);
         }
